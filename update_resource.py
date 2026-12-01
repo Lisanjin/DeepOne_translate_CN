@@ -224,11 +224,11 @@ def _patch_native_adv_update_check(source: str) -> str:
     return source[: match.start()] + injection + source[match.end() :]
 
 
-WEB_MASTERDATA_LOADER = r"""
+MASTERDATA_ROUTE = r"""
 function loadTranslatedMasterData(api, params, officialUrl, done, officialGet) {
     var base = %s;
-    var officialPrefix = "https://prod-web-r.tc.deepone-online.com/deep-one/api/";
-    if (cc.sys.isNative || api.type !== "binary" ||
+    var officialPrefix = %s;
+    if (%s || api.type !== "binary" ||
         officialUrl.split("?")[0] !== officialPrefix + api.path) {
         return officialGet();
     }
@@ -242,7 +242,9 @@ function loadTranslatedMasterData(api, params, officialUrl, done, officialGet) {
         url += "?v=" + encodeURIComponent(params[0].value);
     }
 
-    var xhr = new XMLHttpRequest();
+"""
+
+WEB_MASTERDATA_REQUEST = """    var xhr = new XMLHttpRequest();
     var settled = false;
     function fallback() {
         if (settled) return;
@@ -253,16 +255,7 @@ function loadTranslatedMasterData(api, params, officialUrl, done, officialGet) {
     xhr.onload = function () {
         if (settled) return;
         if (xhr.status !== 200 || !xhr.response || !xhr.response.byteLength) return fallback();
-        var data;
-        try {
-            data = msgpack.decode(new Uint8Array(xhr.response));
-        } catch (error) {
-            return fallback();
-        }
-        if (!data || (room
-            ? !Array.isArray(data.RoomMain) || !Array.isArray(data.SpecialRoomText)
-            : !Array.isArray(data["CharacterText" + character[1]]))) return fallback();
-        settled = true;
+%s        settled = true;
         done(null, xhr.response);
     };
     try {
@@ -278,43 +271,115 @@ function loadTranslatedMasterData(api, params, officialUrl, done, officialGet) {
 """
 
 
-def _patch_web_masterdata(source: str) -> str:
+# The native JSB loader delivers binary data through readyState and uses a JS
+# timer to abort stalled requests. Hand the original ArrayBuffer to the game.
+ANDROID_MASTERDATA_REQUEST = """    var xhr = cc.loader.getXMLHttpRequest();
+    var settled = false;
+    var timer;
+    function fallback(abort) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try {
+            if (abort) xhr.abort();
+        } finally {
+            officialGet();
+        }
+    }
+    xhr.onerror = xhr.onabort = function () { fallback(false); };
+    xhr.onreadystatechange = function () {
+        if (settled || xhr.readyState !== 4) return;
+        if (xhr.status !== 200 || !xhr.response || !xhr.response.byteLength) return fallback();
+%s        settled = true;
+        clearTimeout(timer);
+        done(null, xhr.response);
+    };
+    try {
+        xhr.open("GET", url, true);
+        xhr.responseType = "arraybuffer";
+        timer = setTimeout(function () { fallback(true); }, 8000);
+        xhr.send();
+    } catch (error) {
+        fallback(false);
+    }
+}
+"""
+
+MASTERDATA_VALIDATION = """        var data;
+        try {
+            data = msgpack.decode(new Uint8Array(xhr.response));
+        } catch (error) {
+            return fallback();
+        }
+        if (!data || (room
+            ? !Array.isArray(data.RoomMain) || !Array.isArray(data.SpecialRoomText)
+            : !Array.isArray(data["CharacterText" + character[1]]))) return fallback();
+"""
+
+
+def _patch_masterdata(source: str, *, android: bool) -> str:
     start = _expect_one(
-        re.compile(r"\bRESTClient:\[function\("), source, "RESTClient module"
+        re.compile(r"\bRESTClient\s*:\s*\[\s*function\s*\("), source, "RESTClient module"
     ).start()
     end = source.find("cc._RF.pop()", start)
     if end < 0:
         raise PatchError("Could not find end of RESTClient module")
     module = source[start:end]
     graft = _expect_one(
-        re.compile(rf'Object\.defineProperty\({IDENTIFIER},"graft",'), module, "RESTClient.graft"
+        re.compile(rf'Object\.defineProperty\(\s*{IDENTIFIER}\s*,\s*"graft"\s*,'),
+        module, "RESTClient.graft",
     )
     prepare = _expect_one(
-        re.compile(rf"(?P<url>{IDENTIFIER})=this\._prepareUrl\({IDENTIFIER},(?P<params>{IDENTIFIER})\)"),
+        re.compile(rf"(?P<url>{IDENTIFIER})\s*=\s*this\._prepareUrl\(\s*{IDENTIFIER}\s*,\s*"
+                   rf"(?P<params>{IDENTIFIER})\s*\)"),
         module, "RESTClient URL preparation",
     )
     # Retain the original signed GET expression as a deferred fallback. Capture
     # the minified bindings from this build so an identifier rename is harmless.
-    dispatch = _expect_one(
-        re.compile(
+    if android:
+        pattern = re.compile(
+            rf'if\s*\(\s*"GET"\s*===\s*(?P<api>{IDENTIFIER})\.method\s*\)\s*\{{'
+            rf'(?P<get>\s*\([^;]+?\.getAuthorization\([^;]+?;\s*return\s+"binary"\s*===\s*'
+            rf'(?P=api)\.type\s*\?\s*{IDENTIFIER}\.httpGetBinary\(\s*{re.escape(prepare["url"])}'
+            rf'\s*,\s*{IDENTIFIER}\s*,\s*(?P<callback>{IDENTIFIER})\s*\)\s*:\s*'
+            rf'{IDENTIFIER}\.httpGetJson\([^;()]*\)\s*;)\s*\}}'
+        )
+        platform_guard = "!cc.sys.isNative || cc.sys.os !== cc.sys.OS_ANDROID"
+        domain = "prod-app-r.tc.deepone-online.com"
+        transport = ANDROID_MASTERDATA_REQUEST
+    else:
+        pattern = re.compile(
             rf'return"GET"===(?P<api>{IDENTIFIER})\.method\?'
             rf'(?P<get>\(\([^;]+?\.httpGetBinary\({re.escape(prepare["url"])},{IDENTIFIER},'
             rf'(?P<callback>{IDENTIFIER})\):{IDENTIFIER}\.httpGetJson\([^;()]*\)\))'
             rf':"POST"===(?P=api)\.method\?'
-        ),
-        module, "RESTClient GET dispatch",
-    )
+        )
+        platform_guard = "cc.sys.isNative"
+        domain = "prod-web-r.tc.deepone-online.com"
+        transport = WEB_MASTERDATA_REQUEST
+
+    dispatch = _expect_one(pattern, module, "RESTClient GET dispatch")
+    # Android has a statement block including its return, Web a ternary expression.
+    original_get = dispatch["get"] if android else "return " + dispatch["get"]
     wrapped = (
         f'loadTranslatedMasterData({dispatch["api"]},{prepare["params"]},{prepare["url"]},'
-        f'{dispatch["callback"]},function(){{return {dispatch["get"]}}})'
+        f'{dispatch["callback"]},function(){{{original_get}}})'
     )
-    helper = WEB_MASTERDATA_LOADER % json.dumps(GITHUB_PAGES_BASE + "api/")
+    if android:
+        wrapped = "\nreturn " + wrapped + ";"
+    helper = MASTERDATA_ROUTE % (
+        json.dumps(GITHUB_PAGES_BASE + "api/"),
+        json.dumps(f"https://{domain}/deep-one/api/"),
+        platform_guard,
+    ) + transport % MASTERDATA_VALIDATION
     module = module[:dispatch.start("get")] + wrapped + module[dispatch.end("get"):]
     module = module[:graft.start()] + helper + module[graft.start():]
     return source[:start] + module + source[end:]
 
 
-def _patch_project_js(source: str, *, web_masterdata: bool = True) -> str:
+def _patch_project_js(
+    source: str, *, web_masterdata: bool = True, android_masterdata: bool = False,
+) -> str:
     if GITHUB_URL_FIELD in source or FALLBACK_URL_FIELD in source:
         raise PatchError("project.js already contains the direct-CDN patch")
 
@@ -327,7 +392,9 @@ def _patch_project_js(source: str, *, web_masterdata: bool = True) -> str:
     if patched.count(GITHUB_URL_FIELD) < 4:
         raise PatchError("Direct-CDN patch validation failed")
 
-    return _patch_web_masterdata(patched) if web_masterdata else patched
+    if android_masterdata or web_masterdata:
+        patched = _patch_masterdata(patched, android=android_masterdata)
+    return patched
 
 
 def _atomic_write(path: Path, data: bytes) -> None:
@@ -365,6 +432,7 @@ def update(
     output_path: str | os.PathLike[str],
     *,
     web_masterdata: bool = True,
+    android_masterdata: bool = False,
 ) -> bool:
     """Atomically write a patched copy; return False if only its date differs."""
 
@@ -379,7 +447,9 @@ def update(
     except UnicodeDecodeError as error:
         raise ValueError(f"{input_file} is not valid UTF-8") from error
 
-    patched_js = _patch_project_js(source, web_masterdata=web_masterdata)
+    patched_js = _patch_project_js(
+        source, web_masterdata=web_masterdata, android_masterdata=android_masterdata,
+    )
     patched = (_patch_comment(source_bytes) + patched_js).encode("utf-8")
     # The first line contains the patch time, not a change to the game script.
     # Compare the remaining metadata and code so repeated runs stay unchanged.
@@ -397,9 +467,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", nargs="?", default="project.js")
     parser.add_argument("output", nargs="?", default="project_patched.js")
-    parser.add_argument(
+    target = parser.add_mutually_exclusive_group()
+    target.add_argument(
         "--web-masterdata", action=argparse.BooleanOptionalAction, default=True,
         help="include the six translated FANZA Web masterdata routes (enabled by default)",
     )
+    target.add_argument(
+        "--android-masterdata", action="store_true",
+        help="build the six translated routes for the R Android native script",
+    )
     args = parser.parse_args()
-    update(args.input, args.output, web_masterdata=args.web_masterdata)
+    update(args.input, args.output, web_masterdata=args.web_masterdata,
+           android_masterdata=args.android_masterdata)

@@ -1,4 +1,4 @@
-// patch_data: 2026-12-01 18-59-37
+// patch_data: 2026-12-01 19-42-10
 // md5:4f883c00f6ed6f5221cabdac62abe962
 // [Lisanjin/DeepOne_translate_CN](https://github.com/Lisanjin/DeepOne_translate_CN)
 window.__require = function t(e, i, a) {
@@ -121168,6 +121168,63 @@ function d(t) {
 this.rootUrl = t;
 this._queue = [];
 }
+
+function loadTranslatedMasterData(api, params, officialUrl, done, officialGet) {
+    var base = "https://lisanjin.github.io/DeepOne_translate_CN/api/";
+    var officialPrefix = "https://prod-app-r.tc.deepone-online.com/deep-one/api/";
+    if (!cc.sys.isNative || cc.sys.os !== cc.sys.OS_ANDROID || api.type !== "binary" ||
+        officialUrl.split("?")[0] !== officialPrefix + api.path) {
+        return officialGet();
+    }
+    var room = api.path === "room/getMasterData";
+    var character = /^character\/getMasterTextData([2-5]?)$/.exec(api.path);
+    if (!room && !character) return officialGet();
+
+    var url = base + api.path;
+    if (params && params.length) {
+        if (params.length !== 1 || params[0].key !== "v") return officialGet();
+        url += "?v=" + encodeURIComponent(params[0].value);
+    }
+
+    var xhr = cc.loader.getXMLHttpRequest();
+    var settled = false;
+    var timer;
+    function fallback(abort) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try {
+            if (abort) xhr.abort();
+        } finally {
+            officialGet();
+        }
+    }
+    xhr.onerror = xhr.onabort = function () { fallback(false); };
+    xhr.onreadystatechange = function () {
+        if (settled || xhr.readyState !== 4) return;
+        if (xhr.status !== 200 || !xhr.response || !xhr.response.byteLength) return fallback();
+        var data;
+        try {
+            data = msgpack.decode(new Uint8Array(xhr.response));
+        } catch (error) {
+            return fallback();
+        }
+        if (!data || (room
+            ? !Array.isArray(data.RoomMain) || !Array.isArray(data.SpecialRoomText)
+            : !Array.isArray(data["CharacterText" + character[1]]))) return fallback();
+        settled = true;
+        clearTimeout(timer);
+        done(null, xhr.response);
+    };
+    try {
+        xhr.open("GET", url, true);
+        xhr.responseType = "arraybuffer";
+        timer = setTimeout(function () { fallback(true); }, 8000);
+        xhr.send();
+    } catch (error) {
+        fallback(false);
+    }
+}
 Object.defineProperty(d, "graft", {
 enumerable: !1,
 value: function(t) {
@@ -121195,10 +121252,11 @@ apkVersion: s.localData[c.USER_VERSION].apkVersion,
 apkHotUpdateVersion: s.localData[c.USER_VERSION].apkHotUpdateVersion
 };
 if ("GET" === t.method) {
+return loadTranslatedMasterData(t,i,m,h,function(){
 (g = {
 authorization: d.getAuthorization(t.method, m)
 })["x-deep-one-app-version"] = JSON.stringify(_);
-return "binary" === t.type ? n.httpGetBinary(m, g, h) : n.httpGetJson(m, g, h);
+return "binary" === t.type ? n.httpGetBinary(m, g, h) : n.httpGetJson(m, g, h);});
 }
 if ("POST" === t.method) {
 "object" === ("undefined" == typeof l ? "undefined" : a(l)) && (l = JSON.stringify(l));
