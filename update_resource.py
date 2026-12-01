@@ -181,6 +181,24 @@ def _patch_load_file_inner(source: str) -> str:
         + native_fallback
         + method[native_error.end() :]
     )
+
+    # Touch events use loadFileEx/TextAsset instead of loadAdvFileEx. Redirect
+    # after the original URL has been resolved so a missing translation can
+    # fall back to the exact same HD/LD resource on both browser and native.
+    native_branch = _expect_one(
+        re.compile(r"cc\.sys\.isNative"), method, "native/web loader branch"
+    )
+    logical_name = header.group("logical_name")
+    touch_path = r"/^\/?(?:download\/)?specialRoom\/[0-9]+\/event\/r\/[0-9]+\.txt$/"
+    normalized_path = f'{logical_name}.replace(/^\\/?(?:download\\/)?/,"")'
+    touch_redirect = (
+        f"({touch_path}.test({logical_name})?("
+        f"this.{FALLBACK_URL_FIELD}={active_url_var},"
+        f"this.{GITHUB_URL_FIELD}={json.dumps(GITHUB_PAGES_BASE)}+"
+        f'"download/"+{normalized_path},'
+        f"{active_url_var}=this.{GITHUB_URL_FIELD}):0,cc.sys.isNative)"
+    )
+    method = method[:native_branch.start()] + touch_redirect + method[native_branch.end():]
     return source[:start] + method + source[end:]
 
 
@@ -198,7 +216,8 @@ def _patch_native_adv_update_check(source: str) -> str:
     name_var = match.group("name")
     injection = (
         match.group(0)
-        + f'if({name_var}.startsWith("adv/text/")){{'
+        + f'if({name_var}.startsWith("adv/text/")||'
+        + rf"/^\/?specialRoom\/[0-9]+\/event\/r\/[0-9]+\.txt$/.test({name_var})){{"
         + f"{result_var}.need=true;"
         + "}"
     )
@@ -213,8 +232,8 @@ def _patch_project_js(source: str) -> str:
     patched = _patch_load_file_inner(patched)
     patched = _patch_native_adv_update_check(patched)
 
-    if patched.count(GITHUB_PAGES_BASE) != 1:
-        raise PatchError("GitHub Pages URL was not injected exactly once")
+    if patched.count(GITHUB_PAGES_BASE) != 2:
+        raise PatchError("GitHub Pages URLs were not injected for ADV and touch events")
     if patched.count(GITHUB_URL_FIELD) < 4:
         raise PatchError("Direct-CDN patch validation failed")
 
