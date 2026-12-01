@@ -1,0 +1,182 @@
+name,
+stopbgm,,,,,,,,,,,
+fadeinblack,0,,,,,,,,,,
+endwait,,,,,,,,,,,
+bg,download/bg/bg_11560300.jpg,0,,,,,,,,
+endwait,,,,,,,,,,,
+fadeoutblack,1.5,,,,,,,,,,
+endwait,,,,,,,,,,,
+playbgm,/download/sound/bgm/bgm105.mp3,0,
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/101615/adv/atlas/stand_a,body:normal,patrisia,0,-200,0.5,0.5,,,,
+endwait,,,,,,,,,,,
+playvoice,1,download/character/101615/adv/sound/fav101615_02_01.mp3
+name,<outline width=2 color=black>潘多莉西亚・波特曼</outline>,
+msg,1,<outline width=2 color=black>「这些灯饰，很漂亮吧」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/101615/adv/atlas/stand_a,body:normal,patrisia,0,-200,0.5,0,,,,
+playvoice,1,download/character/101615/adv/sound/fav101615_02_02.mp3
+msg,1,<outline width=2 color=black>「……不知为何，像这样走在一起，明明身处幻梦境中，\n却让我渐渐有了仿佛正在约会的感觉」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/101615/adv/atlas/stand_a,body:shy,patrisia,0,-200,0.5,0,,,,
+playvoice,1,download/character/101615/adv/sound/fav101615_02_03.mp3
+msg,1,<outline width=2 color=black>「怎、怎么会……对不起。我好像说了些奇怪的话呢」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/101615/adv/atlas/stand_a,body:shy,patrisia,0,-200,0.5,0,,,,
+playvoice,1,download/character/101615/adv/sound/fav101615_02_04.mp3
+msg,1,<outline width=2 color=black>「那个……突然听我说这种话，你也会感到困扰吧」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+select,选项1 「我很高兴」,选项2 「那就更像约会一点吧」
+if,select_===_1,,,,,,,,,
+spriteatlas,download/character/101615/adv/atlas/stand_a,body:shy,patrisia,0,-200,0.5,0,,,,
+playvoice,1,download/character/101615/adv/sound/fav101615_02_05.mp3
+name,<outline width=2 color=black>潘多莉西亚・波特曼</outline>,
+msg,1,<outline width=2 color=black>「……真是的。我觉得像这样若无其事地说出这种话，\n就是你不好的地方」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/101615/adv/atlas/stand_a,body:shy,patrisia,0,-200,0.5,0,,,,
+playvoice,1,download/character/101615/adv/sound/fav101615_02_06.mp3
+msg,1,<outline width=2 color=black>「就是因为你总说这种话，才会让许多女性，\n再也离不开你哦」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/101615/adv/atlas/stand_a,body:normal,patrisia,0,-200,0.5,0,,,,
+playvoice,1,download/character/101615/adv/sound/fav101615_02_07.mp3
+msg,1,<outline width=2 color=black>「你真是个坏人」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/101615/adv/atlas/stand_a,body:normal,patrisia,0,-200,0.5,0,,,,
+playvoice,1,download/character/101615/adv/sound/fav101615_02_08.mp3
+msg,1,<outline width=2 color=black>「……面对你这样的坏人，我，也不必再客气了吧」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/101615/adv/atlas/stand_a,body:shy,patrisia,0,-200,0.5,0,,,,
+playvoice,1,download/character/101615/adv/sound/fav101615_02_09.mp3
+msg,1,<outline width=2 color=black>「那个……如果你不讨厌的话，我们可以再稍微，更像约会一点，\n或者说……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+anm,scale,patrisia,0.6_0.6,0.5,0
+anm,move,patrisia,0_-260,0.5,0
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/101615/adv/atlas/stand_a,body:shy,patrisia,0,-260,0.6,0,,,,
+playvoice,1,download/character/101615/adv/sound/fav101615_02_10.mp3
+msg,1,<outline width=2 color=black>「…………我可以，牵你的手吗？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+elseif,select_===_2,,,,,,,,,
+spriteoff,all,0.2
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/101615/adv/atlas/stand_a,body:surprise,patrisia,0,-260,0.6,0.5,,,,
+endwait,,,,,,,,,,,
+playvoice,1,download/character/101615/adv/sound/fav101615_02_11.mp3
+name,<outline width=2 color=black>潘多莉西亚・波特曼</outline>,
+msg,1,<outline width=2 color=black>「啊……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/101615/adv/atlas/stand_a,body:shy,patrisia,0,-260,0.6,0,,,,
+playvoice,1,download/character/101615/adv/sound/fav101615_02_12.mp3
+msg,1,<outline width=2 color=black>「真是的……突然牵住我的手，吓了我一跳。\n像这样突然对女性展开攻势，可不太好哦」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/101615/adv/atlas/stand_a,body:shy,patrisia,0,-260,0.6,0,,,,
+playvoice,1,download/character/101615/adv/sound/fav101615_02_13.mp3
+msg,1,<outline width=2 color=black>「……当然，如果是你的话，我并不介意就是了」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+endif,,,,,,,,,,
+spriteatlas,download/character/101615/adv/atlas/stand_a,body:normal,patrisia,0,-260,0.6,0,,,,
+playvoice,1,download/character/101615/adv/sound/fav101615_02_14.mp3
+name,<outline width=2 color=black>潘多莉西亚・波特曼</outline>,
+msg,1,<outline width=2 color=black>「呵呵……这里虽然有些冷，但像这样与你相互依偎，\n仿佛连这份寒意都能忘却呢」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/101615/adv/atlas/stand_a,body:normal,patrisia,0,-260,0.6,0,,,,
+playvoice,1,download/character/101615/adv/sound/fav101615_02_15.mp3
+msg,1,<outline width=2 color=black>「从我们相牵的手，乃至我的内心深处，都在渐渐变得温暖……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/101615/adv/atlas/stand_a,body:normal,patrisia,0,-260,0.6,0,,,,
+playvoice,1,download/character/101615/adv/sound/fav101615_02_16.mp3
+msg,1,<outline width=2 color=black>「……明明只是牵着手，却很不可思议呢。\n仅仅如此，就能让我感受到这般……幸福」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/101615/adv/atlas/stand_a,body:normal,patrisia,0,-260,0.6,0,,,,
+playvoice,1,download/character/101615/adv/sound/fav101615_02_17.mp3
+msg,1,<outline width=2 color=black>「可是，自从与你相遇后，我或许变得\n有些任性了」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/101615/adv/atlas/stand_a,body:normal,patrisia,0,-260,0.6,0,,,,
+playvoice,1,download/character/101615/adv/sound/fav101615_02_18.mp3
+msg,1,<outline width=2 color=black>「因为……我觉得只有这样……还远远不够」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/101615/adv/atlas/stand_a,body:shy,patrisia,0,-260,0.6,0,,,,
+playvoice,1,download/character/101615/adv/sound/fav101615_02_19.mp3
+msg,1,<outline width=2 color=black>「提出这种要求，或许有些不知羞耻……那个，\n我不只想牵手……还、还想挽着你的手臂……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteoff,all,0.2
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/101615/adv/atlas/stand_a,body:surprise,patrisia,0,-340,0.7,0.5,,,,
+endwait,,,,,,,,,,,
+playvoice,1,download/character/101615/adv/sound/fav101615_02_20.mp3
+msg,1,<outline width=2 color=black>「啊……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/101615/adv/atlas/stand_a,body:smile,patrisia,0,-340,0.7,0,,,,
+playvoice,1,download/character/101615/adv/sound/fav101615_02_21.mp3
+msg,1,<outline width=2 color=black>「……感觉变得更温暖了」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/101615/adv/atlas/stand_a,body:normal,patrisia,0,-340,0.7,0,,,,
+playvoice,1,download/character/101615/adv/sound/fav101615_02_22.mp3
+msg,1,<outline width=2 color=black>「现在只有我们两个人……所以再让我独占这份温暖\n一会儿，也没关系吧？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/101615/adv/atlas/stand_a,body:smile,patrisia,0,-340,0.7,0,,,,
+playvoice,1,download/character/101615/adv/sound/fav101615_02_23.mp3
+msg,1,<outline width=2 color=black>「呵呵」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+fadeinblack,0.5,,,,,,,,,,
+endwait,,,,,,,,,,,
+name,,,,,,,,,,,
+msg,0,,,,,,,,,,,
+spriteoff,all,0.5,,,,,,,,,
+endwait,,,,,,,,,,,
+bgoff,1.0,,,,,,,,,,
+endwait,,,,,,,,,,,
