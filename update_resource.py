@@ -224,7 +224,97 @@ def _patch_native_adv_update_check(source: str) -> str:
     return source[: match.start()] + injection + source[match.end() :]
 
 
-def _patch_project_js(source: str) -> str:
+WEB_MASTERDATA_LOADER = r"""
+function loadTranslatedMasterData(api, params, officialUrl, done, officialGet) {
+    var base = %s;
+    var officialPrefix = "https://prod-web-r.tc.deepone-online.com/deep-one/api/";
+    if (cc.sys.isNative || api.type !== "binary" ||
+        officialUrl.split("?")[0] !== officialPrefix + api.path) {
+        return officialGet();
+    }
+    var room = api.path === "room/getMasterData";
+    var character = /^character\/getMasterTextData([2-5]?)$/.exec(api.path);
+    if (!room && !character) return officialGet();
+
+    var url = base + api.path;
+    if (params && params.length) {
+        if (params.length !== 1 || params[0].key !== "v") return officialGet();
+        url += "?v=" + encodeURIComponent(params[0].value);
+    }
+
+    var xhr = new XMLHttpRequest();
+    var settled = false;
+    function fallback() {
+        if (settled) return;
+        settled = true;
+        officialGet();
+    }
+    xhr.onerror = xhr.ontimeout = xhr.onabort = fallback;
+    xhr.onload = function () {
+        if (settled) return;
+        if (xhr.status !== 200 || !xhr.response || !xhr.response.byteLength) return fallback();
+        var data;
+        try {
+            data = msgpack.decode(new Uint8Array(xhr.response));
+        } catch (error) {
+            return fallback();
+        }
+        if (!data || (room
+            ? !Array.isArray(data.RoomMain) || !Array.isArray(data.SpecialRoomText)
+            : !Array.isArray(data["CharacterText" + character[1]]))) return fallback();
+        settled = true;
+        done(null, xhr.response);
+    };
+    try {
+        xhr.open("GET", url, true);
+        xhr.withCredentials = false;
+        xhr.responseType = "arraybuffer";
+        xhr.timeout = 8000;
+        xhr.send();
+    } catch (error) {
+        fallback();
+    }
+}
+"""
+
+
+def _patch_web_masterdata(source: str) -> str:
+    start = _expect_one(
+        re.compile(r"\bRESTClient:\[function\("), source, "RESTClient module"
+    ).start()
+    end = source.find("cc._RF.pop()", start)
+    if end < 0:
+        raise PatchError("Could not find end of RESTClient module")
+    module = source[start:end]
+    graft = _expect_one(
+        re.compile(rf'Object\.defineProperty\({IDENTIFIER},"graft",'), module, "RESTClient.graft"
+    )
+    prepare = _expect_one(
+        re.compile(rf"(?P<url>{IDENTIFIER})=this\._prepareUrl\({IDENTIFIER},(?P<params>{IDENTIFIER})\)"),
+        module, "RESTClient URL preparation",
+    )
+    # Retain the original signed GET expression as a deferred fallback. Capture
+    # the minified bindings from this build so an identifier rename is harmless.
+    dispatch = _expect_one(
+        re.compile(
+            rf'return"GET"===(?P<api>{IDENTIFIER})\.method\?'
+            rf'(?P<get>\(\([^;]+?\.httpGetBinary\({re.escape(prepare["url"])},{IDENTIFIER},'
+            rf'(?P<callback>{IDENTIFIER})\):{IDENTIFIER}\.httpGetJson\([^;()]*\)\))'
+            rf':"POST"===(?P=api)\.method\?'
+        ),
+        module, "RESTClient GET dispatch",
+    )
+    wrapped = (
+        f'loadTranslatedMasterData({dispatch["api"]},{prepare["params"]},{prepare["url"]},'
+        f'{dispatch["callback"]},function(){{return {dispatch["get"]}}})'
+    )
+    helper = WEB_MASTERDATA_LOADER % json.dumps(GITHUB_PAGES_BASE + "api/")
+    module = module[:dispatch.start("get")] + wrapped + module[dispatch.end("get"):]
+    module = module[:graft.start()] + helper + module[graft.start():]
+    return source[:start] + module + source[end:]
+
+
+def _patch_project_js(source: str, *, web_masterdata: bool = True) -> str:
     if GITHUB_URL_FIELD in source or FALLBACK_URL_FIELD in source:
         raise PatchError("project.js already contains the direct-CDN patch")
 
@@ -237,7 +327,7 @@ def _patch_project_js(source: str) -> str:
     if patched.count(GITHUB_URL_FIELD) < 4:
         raise PatchError("Direct-CDN patch validation failed")
 
-    return patched
+    return _patch_web_masterdata(patched) if web_masterdata else patched
 
 
 def _atomic_write(path: Path, data: bytes) -> None:
@@ -273,6 +363,8 @@ def _patch_comment(original: bytes) -> str:
 def update(
     input_path: str | os.PathLike[str],
     output_path: str | os.PathLike[str],
+    *,
+    web_masterdata: bool = True,
 ) -> bool:
     """Atomically write a patched copy; return False if only its date differs."""
 
@@ -287,9 +379,8 @@ def update(
     except UnicodeDecodeError as error:
         raise ValueError(f"{input_file} is not valid UTF-8") from error
 
-    patched = (_patch_comment(source_bytes) + _patch_project_js(source)).encode(
-        "utf-8"
-    )
+    patched_js = _patch_project_js(source, web_masterdata=web_masterdata)
+    patched = (_patch_comment(source_bytes) + patched_js).encode("utf-8")
     # The first line contains the patch time, not a change to the game script.
     # Compare the remaining metadata and code so repeated runs stay unchanged.
     if output_file.is_file():
@@ -299,5 +390,16 @@ def update(
     _atomic_write(output_file, patched)
     return True
 
+
 if __name__ == "__main__":
-    update("project.js", "project_patched.js")
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", nargs="?", default="project.js")
+    parser.add_argument("output", nargs="?", default="project_patched.js")
+    parser.add_argument(
+        "--web-masterdata", action=argparse.BooleanOptionalAction, default=True,
+        help="include the six translated FANZA Web masterdata routes (enabled by default)",
+    )
+    args = parser.parse_args()
+    update(args.input, args.output, web_masterdata=args.web_masterdata)
