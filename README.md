@@ -27,7 +27,7 @@
 
 ### 2026.12.1
 
-FANZA 网页版现已通过正式版 `js/project.js` 加载一份房间和五份角色语音汉化数据。测试版用户可把 gooreplacer 中的 `js/test/project.js` 改回 `js/project.js`。
+specialRoom和房间语音现在通过 `js/project.js` 进行重定向，已适配android端，web端 11.25的汉化规则可以删除。
 
 ### 2026.11.25
 
@@ -39,24 +39,24 @@ anosu不再负责project.js的重写和服务器端对剧本文件的重定向�
 project.js 更新实现，参看update_resource.py
 翻译模型主要使用gpt-sol
 
-### 2025.2.4
+### 2026.3.17
 
-更新之后项目改为使用游戏里的project.js重定向，不再需要更新浏览器扩展的规则  
-感谢anosu重写的project.js，具体代码参看js/project.js  
-从本次更新开始使用deepseek-v3进行翻译
+现在汉化由工作流自动进行，可以通过(https://collect.deeponer.online/) 查看翻译进度或是进行供档。
+
+### 2025.8.20
+
+添加了一个规则，对dmm版（全年龄版）进行支持
 
 ### 2025.2.18
 
 由于剧本获取接口的变动，导致现在少数氪金剧本无从获得，现在仓库readme页面添加一个待获取剧本列表，  
 如果你有待获取剧本列表中的卡，并且愿意帮助我们，请在issue区留言
 
-### 2025.8.20
+### 2025.2.4
 
-添加了一个规则，对dmm版（全年龄版）进行支持
-
-### 2026.3.17
-
-现在汉化由工作流自动进行，可以通过(https://collect.deeponer.online/) 查看翻译进度或是进行供档。
+更新之后项目改为使用游戏里的project.js重定向，不再需要更新浏览器扩展的规则  
+感谢anosu重写的project.js，具体代码参看js/project.js  
+从本次更新开始使用deepseek-v3进行翻译
 
 ## [使用说明](https://lisanjin.github.io/DeepOne_translate_CN/)
 
