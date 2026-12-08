@@ -1,5 +1,5 @@
-// patch_data: 2026-12-01 19-42-10
-// md5:4f883c00f6ed6f5221cabdac62abe962
+// patch_data: 2026-12-08 16-01-10
+// md5:767eff9041092ffa4623c980607e65f9
 // [Lisanjin/DeepOne_translate_CN](https://github.com/Lisanjin/DeepOne_translate_CN)
 window.__require = function t(e, i, a) {
 function n(r, s) {
@@ -188,11 +188,11 @@ PromoteCharacterDetailStatusParamViewBase: "PromoteCharacterDetailStatusParamVie
 (function(a) {
 var n = "object" == typeof i && i && !i.nodeType && i, o = "object" == typeof e && e && !e.nodeType && e, r = "object" == typeof t && t;
 r.global !== r && r.window !== r && r.self !== r || (a = r);
-var s, c, l = 2147483647, u = 36, h = 1, d = 26, p = 38, m = 700, _ = 72, g = 128, f = "-", E = /^xn--/, C = /[^\x20-\x7E]/, T = /[\x2E\u3002\uFF0E\uFF61]/g, S = {
+var s, c, l = 2147483647, u = 36, h = 1, d = 26, p = 38, _ = 700, m = 72, g = 128, f = "-", E = /^xn--/, C = /[^\x20-\x7E]/, T = /[\x2E\u3002\uFF0E\uFF61]/g, S = {
 overflow: "Overflow: input needs wider integers to process",
 "not-basic": "Illegal input >= 0x80 (not a basic code point)",
 "invalid-input": "Invalid input"
-}, R = u - h, A = Math.floor, M = String.fromCharCode;
+}, A = u - h, R = Math.floor, M = String.fromCharCode;
 function b(t) {
 throw new RangeError(S[t]);
 }
@@ -233,13 +233,13 @@ return t + 22 + 75 * (t < 26) - ((0 != e) << 5);
 }
 function B(t, e, i) {
 var a = 0;
-t = i ? A(t / m) : t >> 1;
-t += A(t / e);
-for (;t > R * d >> 1; a += u) t = A(t / R);
-return A(a + (R + 1) * t / (t + p));
+t = i ? R(t / _) : t >> 1;
+t += R(t / e);
+for (;t > A * d >> 1; a += u) t = R(t / A);
+return R(a + (A + 1) * t / (t + p));
 }
 function w(t) {
-var e, i, a, n, o, r, s, c, p, m, E = [], C = t.length, T = 0, S = g, R = _;
+var e, i, a, n, o, r, s, c, p, _, E = [], C = t.length, T = 0, S = g, A = m;
 (i = t.lastIndexOf(f)) < 0 && (i = 0);
 for (a = 0; a < i; ++a) {
 t.charCodeAt(a) >= 128 && b("not-basic");
@@ -248,42 +248,42 @@ E.push(t.charCodeAt(a));
 for (n = i > 0 ? i + 1 : 0; n < C; ) {
 for (o = T, r = 1, s = u; ;s += u) {
 n >= C && b("invalid-input");
-((c = N(t.charCodeAt(n++))) >= u || c > A((l - T) / r)) && b("overflow");
+((c = N(t.charCodeAt(n++))) >= u || c > R((l - T) / r)) && b("overflow");
 T += c * r;
-if (c < (p = s <= R ? h : s >= R + d ? d : s - R)) break;
-r > A(l / (m = u - p)) && b("overflow");
-r *= m;
+if (c < (p = s <= A ? h : s >= A + d ? d : s - A)) break;
+r > R(l / (_ = u - p)) && b("overflow");
+r *= _;
 }
-R = B(T - o, e = E.length + 1, 0 == o);
-A(T / e) > l - S && b("overflow");
-S += A(T / e);
+A = B(T - o, e = E.length + 1, 0 == o);
+R(T / e) > l - S && b("overflow");
+S += R(T / e);
 T %= e;
 E.splice(T++, 0, S);
 }
 return v(E);
 }
 function D(t) {
-var e, i, a, n, o, r, s, c, p, m, E, C, T, S, R, I = [];
+var e, i, a, n, o, r, s, c, p, _, E, C, T, S, A, I = [];
 C = (t = y(t)).length;
 e = g;
 i = 0;
-o = _;
+o = m;
 for (r = 0; r < C; ++r) (E = t[r]) < 128 && I.push(M(E));
 a = n = I.length;
 n && I.push(f);
 for (;a < C; ) {
 for (s = l, r = 0; r < C; ++r) (E = t[r]) >= e && E < s && (s = E);
-s - e > A((l - i) / (T = a + 1)) && b("overflow");
+s - e > R((l - i) / (T = a + 1)) && b("overflow");
 i += (s - e) * T;
 e = s;
 for (r = 0; r < C; ++r) {
 (E = t[r]) < e && ++i > l && b("overflow");
 if (E == e) {
-for (c = i, p = u; !(c < (m = p <= o ? h : p >= o + d ? d : p - o)); p += u) {
-R = c - m;
-S = u - m;
-I.push(M(L(m + R % S, 0)));
-c = A(R / S);
+for (c = i, p = u; !(c < (_ = p <= o ? h : p >= o + d ? d : p - o)); p += u) {
+A = c - _;
+S = u - _;
+I.push(M(L(_ + A % S, 0)));
+c = R(A / S);
 }
 I.push(M(L(c, 0)));
 o = B(i, T, a == n);
@@ -338,17 +338,17 @@ o && "number" == typeof o.maxKeys && (c = o.maxKeys);
 var l = t.length;
 c > 0 && l > c && (l = c);
 for (var u = 0; u < l; ++u) {
-var h, d, p, m, _ = t[u].replace(s, "%20"), g = _.indexOf(i);
+var h, d, p, _, m = t[u].replace(s, "%20"), g = m.indexOf(i);
 if (g >= 0) {
-h = _.substr(0, g);
-d = _.substr(g + 1);
+h = m.substr(0, g);
+d = m.substr(g + 1);
 } else {
-h = _;
+h = m;
 d = "";
 }
 p = decodeURIComponent(h);
-m = decodeURIComponent(d);
-a(r, p) ? n(r[p]) ? r[p].push(m) : r[p] = [ r[p], m ] : r[p] = m;
+_ = decodeURIComponent(d);
+a(r, p) ? n(r[p]) ? r[p].push(_) : r[p] = [ r[p], _ ] : r[p] = _;
 }
 return r;
 };
@@ -435,7 +435,7 @@ this.pathname = null;
 this.path = null;
 this.href = null;
 }
-var r = /^([a-z0-9.+-]+:)/i, s = /:[0-9]*$/, c = /^(\/\/?(?!\/)[^\?\s]*)(\?[^\s]*)?$/, l = [ "{", "}", "|", "\\", "^", "`" ].concat([ "<", ">", '"', "`", " ", "\r", "\n", "\t" ]), u = [ "'" ].concat(l), h = [ "%", "/", "?", ";", "#" ].concat(u), d = [ "/", "?", "#" ], p = /^[+a-z0-9A-Z_-]{0,63}$/, m = /^([+a-z0-9A-Z_-]{0,63})(.*)$/, _ = {
+var r = /^([a-z0-9.+-]+:)/i, s = /:[0-9]*$/, c = /^(\/\/?(?!\/)[^\?\s]*)(\?[^\s]*)?$/, l = [ "{", "}", "|", "\\", "^", "`" ].concat([ "<", ">", '"', "`", " ", "\r", "\n", "\t" ]), u = [ "'" ].concat(l), h = [ "%", "/", "?", ";", "#" ].concat(u), d = [ "/", "?", "#" ], p = /^[+a-z0-9A-Z_-]{0,63}$/, _ = /^([+a-z0-9A-Z_-]{0,63})(.*)$/, m = {
 javascript: !0,
 "javascript:": !0
 }, g = {
@@ -483,18 +483,18 @@ return this;
 }
 var S = r.exec(C);
 if (S) {
-var R = (S = S[0]).toLowerCase();
-this.protocol = R;
+var A = (S = S[0]).toLowerCase();
+this.protocol = A;
 C = C.substr(S.length);
 }
 if (i || S || C.match(/^\/\/[^@\/]+@[^@\/]+/)) {
-var A = "//" === C.substr(0, 2);
-if (A && (!S || !g[S])) {
+var R = "//" === C.substr(0, 2);
+if (R && (!S || !g[S])) {
 C = C.substr(2);
 this.slashes = !0;
 }
 }
-if (!g[S] && (A || S && !f[S])) {
+if (!g[S] && (R || S && !f[S])) {
 for (var M, b, I = -1, P = 0; P < d.length; P++) {
 -1 !== (y = C.indexOf(d[P])) && (-1 === I || y < I) && (I = y);
 }
@@ -519,7 +519,7 @@ var B = N[P];
 if (B && !B.match(p)) {
 for (var w = "", D = 0, U = B.length; D < U; D++) B.charCodeAt(D) > 127 ? w += "x" : w += B[D];
 if (!w.match(p)) {
-var F = N.slice(0, P), O = N.slice(P + 1), k = B.match(m);
+var F = N.slice(0, P), O = N.slice(P + 1), k = B.match(_);
 if (k) {
 F.push(k[1]);
 O.unshift(k[2]);
@@ -540,7 +540,7 @@ this.hostname = this.hostname.substr(1, this.hostname.length - 2);
 "/" !== C[0] && (C = "/" + C);
 }
 }
-if (!_[R]) for (P = 0, L = u.length; P < L; P++) {
+if (!m[A]) for (P = 0, L = u.length; P < L; P++) {
 var G = u[P];
 if (-1 !== C.indexOf(G)) {
 var H = encodeURIComponent(G);
@@ -548,23 +548,23 @@ H === G && (H = escape(G));
 C = C.split(G).join(H);
 }
 }
-var q = C.indexOf("#");
-if (-1 !== q) {
-this.hash = C.substr(q);
-C = C.slice(0, q);
-}
-var Y = C.indexOf("?");
+var Y = C.indexOf("#");
 if (-1 !== Y) {
-this.search = C.substr(Y);
-this.query = C.substr(Y + 1);
-e && (this.query = E.parse(this.query));
+this.hash = C.substr(Y);
 C = C.slice(0, Y);
+}
+var q = C.indexOf("?");
+if (-1 !== q) {
+this.search = C.substr(q);
+this.query = C.substr(q + 1);
+e && (this.query = E.parse(this.query));
+C = C.slice(0, q);
 } else if (e) {
 this.search = "";
 this.query = {};
 }
 C && (this.pathname = C);
-f[R] && this.hostname && !this.pathname && (this.pathname = "/");
+f[A] && this.hostname && !this.pathname && (this.pathname = "/");
 if (this.pathname || this.search) {
 x = this.pathname || "";
 var W = this.search || "";
@@ -635,12 +635,12 @@ return i;
 }
 i.protocol = t.protocol;
 if (t.host || g[t.protocol]) i.pathname = t.pathname; else {
-for (var m = (t.pathname || "").split("/"); m.length && !(t.host = m.shift()); ) ;
+for (var _ = (t.pathname || "").split("/"); _.length && !(t.host = _.shift()); ) ;
 t.host || (t.host = "");
 t.hostname || (t.hostname = "");
-"" !== m[0] && m.unshift("");
-m.length < 2 && m.unshift("");
-i.pathname = m.join("/");
+"" !== _[0] && _.unshift("");
+_.length < 2 && _.unshift("");
+i.pathname = _.join("/");
 }
 i.search = t.search;
 i.query = t.query;
@@ -649,43 +649,43 @@ i.auth = t.auth;
 i.hostname = t.hostname || t.host;
 i.port = t.port;
 if (i.pathname || i.search) {
-var _ = i.pathname || "", E = i.search || "";
-i.path = _ + E;
+var m = i.pathname || "", E = i.search || "";
+i.path = m + E;
 }
 i.slashes = i.slashes || t.slashes;
 i.href = i.format();
 return i;
 }
-var C = i.pathname && "/" === i.pathname.charAt(0), T = t.host || t.pathname && "/" === t.pathname.charAt(0), S = T || C || i.host && t.pathname, R = S, A = i.pathname && i.pathname.split("/") || [], M = (m = t.pathname && t.pathname.split("/") || [], 
+var C = i.pathname && "/" === i.pathname.charAt(0), T = t.host || t.pathname && "/" === t.pathname.charAt(0), S = T || C || i.host && t.pathname, A = S, R = i.pathname && i.pathname.split("/") || [], M = (_ = t.pathname && t.pathname.split("/") || [], 
 i.protocol && !f[i.protocol]);
 if (M) {
 i.hostname = "";
 i.port = null;
-i.host && ("" === A[0] ? A[0] = i.host : A.unshift(i.host));
+i.host && ("" === R[0] ? R[0] = i.host : R.unshift(i.host));
 i.host = "";
 if (t.protocol) {
 t.hostname = null;
 t.port = null;
-t.host && ("" === m[0] ? m[0] = t.host : m.unshift(t.host));
+t.host && ("" === _[0] ? _[0] = t.host : _.unshift(t.host));
 t.host = null;
 }
-S = S && ("" === m[0] || "" === A[0]);
+S = S && ("" === _[0] || "" === R[0]);
 }
 if (T) {
 i.host = t.host || "" === t.host ? t.host : i.host;
 i.hostname = t.hostname || "" === t.hostname ? t.hostname : i.hostname;
 i.search = t.search;
 i.query = t.query;
-A = m;
-} else if (m.length) {
-A || (A = []);
-A.pop();
-A = A.concat(m);
+R = _;
+} else if (_.length) {
+R || (R = []);
+R.pop();
+R = R.concat(_);
 i.search = t.search;
 i.query = t.query;
 } else if (!n.isNullOrUndefined(t.search)) {
 if (M) {
-i.hostname = i.host = A.shift();
+i.hostname = i.host = R.shift();
 if (N = !!(i.host && i.host.indexOf("@") > 0) && i.host.split("@")) {
 i.auth = N.shift();
 i.host = i.hostname = N.shift();
@@ -697,33 +697,33 @@ n.isNull(i.pathname) && n.isNull(i.search) || (i.path = (i.pathname ? i.pathname
 i.href = i.format();
 return i;
 }
-if (!A.length) {
+if (!R.length) {
 i.pathname = null;
 i.search ? i.path = "/" + i.search : i.path = null;
 i.href = i.format();
 return i;
 }
-for (var b = A.slice(-1)[0], I = (i.host || t.host || A.length > 1) && ("." === b || ".." === b) || "" === b, P = 0, y = A.length; y >= 0; y--) if ("." === (b = A[y])) A.splice(y, 1); else if (".." === b) {
-A.splice(y, 1);
+for (var b = R.slice(-1)[0], I = (i.host || t.host || R.length > 1) && ("." === b || ".." === b) || "" === b, P = 0, y = R.length; y >= 0; y--) if ("." === (b = R[y])) R.splice(y, 1); else if (".." === b) {
+R.splice(y, 1);
 P++;
 } else if (P) {
-A.splice(y, 1);
+R.splice(y, 1);
 P--;
 }
-if (!S && !R) for (;P--; P) A.unshift("..");
-!S || "" === A[0] || A[0] && "/" === A[0].charAt(0) || A.unshift("");
-I && "/" !== A.join("/").substr(-1) && A.push("");
-var v = "" === A[0] || A[0] && "/" === A[0].charAt(0);
+if (!S && !A) for (;P--; P) R.unshift("..");
+!S || "" === R[0] || R[0] && "/" === R[0].charAt(0) || R.unshift("");
+I && "/" !== R.join("/").substr(-1) && R.push("");
+var v = "" === R[0] || R[0] && "/" === R[0].charAt(0);
 if (M) {
-i.hostname = i.host = v ? "" : A.length ? A.shift() : "";
+i.hostname = i.host = v ? "" : R.length ? R.shift() : "";
 var N;
 if (N = !!(i.host && i.host.indexOf("@") > 0) && i.host.split("@")) {
 i.auth = N.shift();
 i.host = i.hostname = N.shift();
 }
 }
-(S = S || i.host && A.length) && !v && A.unshift("");
-if (A.length) i.pathname = A.join("/"); else {
+(S = S || i.host && R.length) && !v && R.unshift("");
+if (R.length) i.pathname = R.join("/"); else {
 i.pathname = null;
 i.path = null;
 }
@@ -776,7 +776,7 @@ checkTriggerCondition: function(t) {
 return l.checkTriggerConditions(t);
 },
 excuteAbility: function(t, e, i, l, h) {
-var d = a.GM.actionController, p = new r("show_ability"), m = !1, _ = new o(), g = !1;
+var d = a.GM.actionController, p = new r("show_ability"), _ = !1, m = new o(), g = !1;
 if (null === e || void 0 === e) return !1;
 var f = e.actionList;
 if (void 0 === f) return !1;
@@ -790,12 +790,12 @@ if (C.getActionType() === n.ActionType.ATTACK && h >= n.CounterTriggerType.MIN &
 if (this._checkReCounter(t)) continue;
 if (!t.checkCanAction()) continue;
 }
-var T = c.getUnitList(t.isEnemy), S = c.getUnitList(!t.isEnemy), R = c.getTargetList(C.getTargetType(), C, t, T, S, e);
-if (0 !== R.length && !t.isDead) {
-m = !0;
-var A = new r();
+var T = c.getUnitList(t.isEnemy), S = c.getUnitList(!t.isEnemy), A = c.getTargetList(C.getTargetType(), C, t, T, S, e);
+if (0 !== A.length && !t.isDead) {
+_ = !0;
+var R = new r();
 if (C.getActionType() === n.ActionType.ATTACK) {
-var M = d.setAbilityAttack(C, t, R, h), b = new r();
+var M = d.setAbilityAttack(C, t, A, h), b = new r();
 d.checkPlayAbilityEffect(t.isEnemy) && t.createQueryAbilityCutin(e, i, b);
 a.GM.effectQueue.addQuery(b);
 g = !0;
@@ -809,29 +809,29 @@ a.GM.effectQueue.addQuery(b);
 g = !0;
 t.doAbilityAttackRandomAnimation();
 var I = parseInt(C.getEffectLimit() / C.getEffectValue());
-for (E = 0; E < I; E += 1) if (0 !== (R = c.getTargetList(C.getTargetType(), C, t, T, S, e)).length) {
-M = d.setAbilityAttack(C, t, R, h);
+for (E = 0; E < I; E += 1) if (0 !== (A = c.getTargetList(C.getTargetType(), C, t, T, S, e)).length) {
+M = d.setAbilityAttack(C, t, A, h);
 t.doAbilityAttackRandom(M);
 }
 d.checkTriggerInGameLoop(n.TriggerType.BE_KILLED_OUR_UNIT, M);
 d.checkTriggerInGameLoop(n.TriggerType.BE_ATTACKED_BY_ALL_TARGET_ATTACK, M);
-} else for (var P in R) {
+} else for (var P in A) {
 var y = null;
-R.hasOwnProperty(P) && (y = R[P]);
+A.hasOwnProperty(P) && (y = A[P]);
 var v = {}, N = new o(), L = 100 * e.getAbilityId() + C.getIndex();
 d.excuteSubAction(N, C, t, y, L, n.BuffClass.ABILITY, !1, e, this.validAbilityNum);
 (v = {}).effectQueue = N;
-A.addAction(new s(v, d.playEffectqueue.bind(d)));
+R.addAction(new s(v, d.playEffectqueue.bind(d)));
 }
-_.addQuery(A);
+m.addQuery(R);
 }
 }
 }
-if (m) {
+if (_) {
 d.checkPlayAbilityEffect(t.isEnemy) && !g && t.createQueryAbilityCutin(e, i, p);
 a.currentTurnAbilityCount += 1;
 var B = {};
-B.effectQueue = _;
+B.effectQueue = m;
 p.addAction(new s(B, d.playEffectqueue.bind(d)));
 a.GM.effectQueue.addQuery(p);
 if (e.getInvokeLimitCount() > 0) {
@@ -839,7 +839,7 @@ var w = e.getAbilityId(), D = new u(t, w, n.BuffType.INVOKED_ABILITY, 0, 0, n.Bu
 t.addBuff(D, void 0, void 0, e);
 }
 }
-return m;
+return _;
 },
 checkTiming: function(t, e, i, o, r) {
 var s = t.getTriggerType(), c = t.getTriggerValue().split(","), l = Number(c[0]);
@@ -1110,19 +1110,19 @@ l += s[p].getAtk();
 u += s[p].getDef();
 d.push(s[p].getAttribute());
 }
-var m = new Array();
+var _ = new Array();
 t.buffList.forEach(function(t) {
-t.isBadConditionBuff() && m.push(t.type);
+t.isBadConditionBuff() && _.push(t.type);
 });
 a.curEnemyActionCount += 1;
-for (var _ = 0; _ < e.length; _++) {
-var g = e[_], f = !0, E = n.getRandomInt(0, h.ENEMY_ACTION_OCCURRENCERATE_MAX);
+for (var m = 0; m < e.length; m++) {
+var g = e[m], f = !0, E = n.getRandomInt(0, h.ENEMY_ACTION_OCCURRENCERATE_MAX);
 (i < g.conditionHpFrom || i > g.conditionHpTo) && (f = !1);
 c < g.conditionPlayerHpTotal && (f = !1);
 l < g.conditionPlayerAtkTotal && (f = !1);
 u < g.conditionPlayerDefTotal && (f = !1);
 g.conditionPlayerAttribute && !this._isDupulicateArrays(d, g.conditionPlayerAttribute) && (f = !1);
-g.conditionEnemyAbnormal && !this._isDupulicateArrays(m, g.conditionEnemyAbnormal) && (f = !1);
+g.conditionEnemyAbnormal && !this._isDupulicateArrays(_, g.conditionEnemyAbnormal) && (f = !1);
 g.actionCount > a.curEnemyActionCount && (f = !1);
 g.turnType === o.EnemyAITurnType.TURN_JUST && g.turnValue !== a.cur_TurnCount && (f = !1);
 g.turnType === o.EnemyAITurnType.TURN_AFTER && g.turnValue > a.cur_TurnCount && (f = !1);
@@ -1313,8 +1313,8 @@ return a = n.clamp(a, 1, a);
 },
 getCounterActionQuery: function(t, e, i, n, o) {
 cc.log("カウンターダメージ = " + n);
-var r = a.UI_M, u = a.GM.gameRoot.poolManager, h = t.attacker, d = t.damageType, p = new c(), m = new s(), _ = new c(), g = new Map(), f = {
-query: _,
+var r = a.UI_M, u = a.GM.gameRoot.poolManager, h = t.attacker, d = t.damageType, p = new c(), _ = new s(), m = new c(), g = new Map(), f = {
+query: m,
 damage: n,
 damageType: d,
 isCritical: !1,
@@ -1330,10 +1330,10 @@ h.processDamageShow(f);
 (g = {}).targetNode = e.get_EffectShowNode();
 g.parentNode = r.buffEffectNode;
 g.buffType = i.type;
-_.addAction(new l(g, u.playBuffInvokeEffect_Instant.bind(u)));
-m.addQuery(_);
-h.processAfterAttack(m, !1, !1);
-(g = {}).effectQueue = m;
+m.addAction(new l(g, u.playBuffInvokeEffect_Instant.bind(u)));
+_.addQuery(m);
+h.processAfterAttack(_, !1, !1);
+(g = {}).effectQueue = _;
 p.addAction(new l(g, h.playLocalEffectqueue.bind(h)));
 return p;
 },
@@ -1372,7 +1372,7 @@ u = i.get_PreventBadConditionChance();
 return c <= s + l - u;
 },
 excuteSubAction: function(t, e, i, n, r, s) {
-var u = arguments.length > 6 && void 0 !== arguments[6] && arguments[6], d = arguments[7], p = arguments[8], m = a.GM.gameRoot.poolManager, _ = new c(), g = {}, f = a.UI_M, E = e.getActionType();
+var u = arguments.length > 6 && void 0 !== arguments[6] && arguments[6], d = arguments[7], p = arguments[8], _ = a.GM.gameRoot.poolManager, m = new c(), g = {}, f = a.UI_M, E = e.getActionType();
 (g = {}).attackerUnit = i;
 g.targetUnit = n;
 g.parentNode = f.effectCenter;
@@ -1380,11 +1380,11 @@ g.waitTime = h.BUFF_EFFECT_SHOW_WAITTIME / a.cur_GameSpeed;
 g.actionType = E;
 g.power = e.getEffectValue();
 if (this.checkPlayAbilityEffect(i.isEnemy)) {
-_.addAction(new l(g, m.playActionInvoke1Effect.bind(m)));
-t.addQuery(_);
-(_ = new c()).addAction(new l(g, m.playActionInvoke3Effect.bind(m)));
-t.addQuery(_);
-_ = new c();
+m.addAction(new l(g, _.playActionInvoke1Effect.bind(_)));
+t.addQuery(m);
+(m = new c()).addAction(new l(g, _.playActionInvoke3Effect.bind(_)));
+t.addQuery(m);
+m = new c();
 }
 if (this.checkSuccess(e, i, n, u)) {
 var C = !1, T = E;
@@ -1395,38 +1395,38 @@ C = !0;
 T = S;
 }
 }
-if (C || this.isBuffAction(E) && this.isSuccessBuff(e, n, E)) this.addBuff(t, e, i, n, r, s, m, _, g, f, T, d, p); else switch (E) {
+if (C || this.isBuffAction(E) && this.isSuccessBuff(e, n, E)) this.addBuff(t, e, i, n, r, s, _, m, g, f, T, d, p); else switch (E) {
 case o.ActionType.HEAL:
-this.executeSubActionHeal(t, e, i, n, r, s, m, _, g, f, E);
+this.executeSubActionHeal(t, e, i, n, r, s, _, m, g, f, E);
 break;
 
 case o.ActionType.ARMOR_FLUCTUATE:
-this.executeSubActionArmorFluctuate(t, e, i, n, r, s, m, _, g, f, E);
+this.executeSubActionArmorFluctuate(t, e, i, n, r, s, _, m, g, f, E);
 break;
 
 case o.ActionType.BEAT_ICON_FLUCTUATE:
-this.executeSubActionBeatIconFluctuate(t, e, i, n, r, s, m, _, g, f, E);
+this.executeSubActionBeatIconFluctuate(t, e, i, n, r, s, _, m, g, f, E);
 break;
 
 case o.ActionType.HP_DRAIN:
-this.executeSubActionHpDrain(t, e, i, n, r, s, m, _, g, f, E);
+this.executeSubActionHpDrain(t, e, i, n, r, s, _, m, g, f, E);
 break;
 
 case o.ActionType.CANCEL_BUFF:
 case o.ActionType.CANCEL_DEBUFF:
-this.executeSubActionCancelBuff(t, e, i, n, r, s, m, _, g, f, E);
+this.executeSubActionCancelBuff(t, e, i, n, r, s, _, m, g, f, E);
 break;
 
 case o.ActionType.RESURRECTION:
-this.executeSubActionResurrection(t, e, i, n, r, s, m, _, g, f, E);
+this.executeSubActionResurrection(t, e, i, n, r, s, _, m, g, f, E);
 break;
 
 case o.ActionType.INCREASE_SKILL_RATE:
-this.executeSubActionIncreseSkillRate(t, e, i, n, r, s, m, _, g, f, E);
+this.executeSubActionIncreseSkillRate(t, e, i, n, r, s, _, m, g, f, E);
 break;
 
 case o.ActionType.SELF_HARM_DAMAGE:
-this.executeSubActionSelfHarmDamage(t, e, i, n, r, s, m, _, g);
+this.executeSubActionSelfHarmDamage(t, e, i, n, r, s, _, m, g);
 }
 }
 },
@@ -1498,8 +1498,8 @@ case o.BuffType.EROSION:
 return "erosion";
 }
 },
-addBuff: function(t, e, i, n, r, s, c, u, d, p, m, _, g) {
-var f = this.createBuffFromSubAction(e, i, m, r, s);
+addBuff: function(t, e, i, n, r, s, c, u, d, p, _, m, g) {
+var f = this.createBuffFromSubAction(e, i, _, r, s);
 if (f.endType === o.BuffEndType.SWITCH_W_UNIT) {
 f.validAbilityNum = g;
 i.pushValidBuff && i.pushValidBuff(f);
@@ -1522,16 +1522,16 @@ u.addAction(new l(d, c.playActionHitEffect.bind(c)));
 t.addQuery(u);
 }
 f.spriteFrameIcon = c.getSpriteFrameIcon(f);
-if (n.LinkUnits && _ && _.hasCondition()) {
-var E = _._battleUnit, C = a.GM.abilityController;
+if (n.LinkUnits && m && m.hasCondition()) {
+var E = m._battleUnit, C = a.GM.abilityController;
 n.LinkUnits.forEach(function(e) {
-_._battleUnit = e;
-C.checkTriggerCondition(_) && n.addBuff(f, t, e);
+m._battleUnit = e;
+C.checkTriggerCondition(m) && n.addBuff(f, t, e);
 });
-_._battleUnit = E;
+m._battleUnit = E;
 } else n.addBuff(f, t);
 },
-executeSubActionHeal: function(t, e, i, a, r, u, h, d, p, m, _) {
+executeSubActionHeal: function(t, e, i, a, r, u, h, d, p, _, m) {
 if (!a.isDead) {
 var g = 0;
 g = e.getEffectType() === o.PowerType.PER_BY_DEF ? a.getMaxHp() * e.getEffectValue() / 100 : e.getEffectValue();
@@ -1584,8 +1584,8 @@ t.addQuery(c);
 }
 },
 executeSubActionHpDrain: function(t, e, i, o, r, s, c, l, u, h, d) {
-var p = 0, m = a.curActionData;
-if (m) for (var _ in m.damageArr) m.damageArr.hasOwnProperty(_) && (p += m.damageArr[_]);
+var p = 0, _ = a.curActionData;
+if (_) for (var m in _.damageArr) _.damageArr.hasOwnProperty(m) && (p += _.damageArr[m]);
 var g = parseInt(p * e.getEffectValue() / 100);
 g *= 1 + o.get_RecoveryPowerOnHeal();
 g = n.clamp(g, 1, o.getMaxHp());
@@ -1604,22 +1604,22 @@ g.hasOwnProperty(C) && ((T = g[C]).endType !== o.BuffEndType.NO_END && T.endType
 }
 var S = e.getEffectConditionType();
 0 === S && (S = o.EffectConditionType.BUFF_TARGET_TYPE_ALL);
-if (S === o.EffectConditionType.BUFF_TARGET_TYPE_ALL) for (var R in f) this.executeCancelBuff(f[R], t, n, m); else if (S === o.EffectConditionType.BUFF_TARGET_TYPE_ONE_BY_FROM_RECENT) {
-var A = e.getEffectConditionValue(), M = f.reverse();
+if (S === o.EffectConditionType.BUFF_TARGET_TYPE_ALL) for (var A in f) this.executeCancelBuff(f[A], t, n, m); else if (S === o.EffectConditionType.BUFF_TARGET_TYPE_ONE_BY_FROM_RECENT) {
+var R = e.getEffectConditionValue(), M = f.reverse();
 m === o.ActionType.CANCEL_DEBUFF && (M = _.sortBy(M, function(t) {
 return t.isBadConditionBuff() ? -1 : 1;
 }));
-if (void 0 !== A && A > 0) for (var b in M) {
-if (A <= 0) break;
+if (void 0 !== R && R > 0) for (var b in M) {
+if (R <= 0) break;
 var I = null;
 M.hasOwnProperty(b) && (I = M[b]);
 this.executeCancelBuff(I, t, n, m);
-A--;
+R--;
 }
 } else if (S === o.EffectConditionType.BUFF_TARGET_TYPE_PARTICULAR) {
 var P = String(e.getEffectConditionValue()).split(",");
-for (var R in P) {
-var y = parseInt(P[R]);
+for (var A in P) {
+var y = parseInt(P[A]);
 if (void 0 !== y && y > 0) for (var v in f) {
 var N = null;
 f.hasOwnProperty(v) && (N = f[v]);
@@ -1651,42 +1651,42 @@ executeSubActionIncreseSkillRate: function(t, e, i, a, o, r, s, c, u, h, d) {
 var p = e.getEffectValue();
 a.curSkillRate += p;
 a.curSkillRate = n.clamp(a.curSkillRate, 0, 100);
-var m = {};
-m.skillRate = a.curSkillRate;
-c.addAction(new l(m, a.unitController.playSetSkillRate.bind(a.unitController)));
+var _ = {};
+_.skillRate = a.curSkillRate;
+c.addAction(new l(_, a.unitController.playSetSkillRate.bind(a.unitController)));
 t.addQuery(c);
 },
 executeSubActionSelfHarmDamage: function(t, e, i, a, r, u, h, d, p) {
 if (!a.isDead) {
-var m = 0;
+var _ = 0;
 switch (e.getEffectType()) {
 case o.PowerType.CHANGE_TO:
-m = e.getEffectValue();
+_ = e.getEffectValue();
 break;
 
 case o.PowerType.PER_BY_MAX_HP:
-m = a.getMaxHp() * e.getEffectValue() / 100;
+_ = a.getMaxHp() * e.getEffectValue() / 100;
 break;
 
 case o.PowerType.PER_BY_CUR_HP:
-m = a.curHp * e.getEffectValue() / 100;
+_ = a.curHp * e.getEffectValue() / 100;
 break;
 
 default:
-m = e.getEffectValue();
+_ = e.getEffectValue();
 }
-m = n.clamp(m, 1, a.getMaxHp());
-m = a.checkImmortal(m);
-var _ = {
+_ = n.clamp(_, 1, a.getMaxHp());
+_ = a.checkImmortal(_);
+var m = {
 query: d = new c(),
-damage: m,
+damage: _,
 damageType: o.DamageType.NONE,
 isCritical: !1,
 isRandomPosition: !1
 };
-a.decreaseHp(_);
-_.currentHp = a.curHp;
-a.selfHarmDamage(_);
+a.decreaseHp(m);
+m.currentHp = a.curHp;
+a.selfHarmDamage(m);
 var g = new s();
 a.processAfterAttack(g, !1, !1);
 (p = {}).effectQueue = g;
@@ -1714,16 +1714,16 @@ break;
 case o.PowerType.CONDITION_BURN:
 c = s * t.getEffectValue() / 100;
 }
-var d = String(t.getEndValue()).split("."), p = Number(d[0]), m = u.createBuffFromBuffType(e, h, r, l, c, n, t.getEndType(), p), _ = t.getEffectConditionType(), g = t.getEffectConditionValue();
-if (_) {
-m.invokeType = _;
-m.invokeVal = g;
+var d = String(t.getEndValue()).split("."), p = Number(d[0]), _ = u.createBuffFromBuffType(e, h, r, l, c, n, t.getEndType(), p), m = t.getEffectConditionType(), g = t.getEffectConditionValue();
+if (m) {
+_.invokeType = m;
+_.invokeVal = g;
 }
-d.length > 1 && (m.endValSub = Number(d[1]));
+d.length > 1 && (_.endValSub = Number(d[1]));
 var f = t.getEffectLimit();
-f && (m.powerValSub = f);
-m.OnCreateBuffFromSubAction(t);
-return m;
+f && (_.powerValSub = f);
+_.OnCreateBuffFromSubAction(t);
+return _;
 },
 addBuffFromSubAction: function(t, e, i, a, n) {
 var r = t.getActionType();
@@ -1824,7 +1824,7 @@ var T = _.map(e.addedBadConditionUnitParamList, function(t) {
 return t.target;
 });
 for (var p in T) {
-(A = T[p]).isDead || -1 !== i.indexOf(A) || (i = i.concat(A));
+(R = T[p]).isDead || -1 !== i.indexOf(R) || (i = i.concat(R));
 }
 break;
 
@@ -1834,13 +1834,13 @@ return t.target;
 });
 S = (S = S.concat(Array.from(r.getUnitList(!a.isNowPlayerTurn)))).concat(Array.from(r.getUnitList(a.isNowPlayerTurn)));
 for (var c in S) {
-var R = S[c];
+var A = S[c];
 T = _.map(e.addedBadConditionUnitParamList, function(t) {
 return t.target;
 });
 for (var p in T) {
-var A = T[p];
-R.isDead || R.isEnemy === A.isEnemy || -1 !== i.indexOf(R) || (i = i.concat(R));
+var R = T[p];
+A.isDead || A.isEnemy === R.isEnemy || -1 !== i.indexOf(A) || (i = i.concat(A));
 }
 }
 break;
@@ -1877,17 +1877,17 @@ r.checkTiming(u, t, C, void 0, e) && r.excuteAbility(C, u, d.ROLE_TYPE.MAIN, !0,
 if (C.battleAbilitySupportList && C.deckUnit.supportChara) {
 var h = C.battleAbilitySupportList;
 if (h) for (var p = 0; p < h.length; p++) {
-var m = h[p];
-if (r.checkTiming(m, t, C, void 0, e)) {
+var _ = h[p];
+if (r.checkTiming(_, t, C, void 0, e)) {
 cc.log("support Ability");
-r.excuteAbility(C, m, d.ROLE_TYPE.SUPPORT, !0, t);
+r.excuteAbility(C, _, d.ROLE_TYPE.SUPPORT, !0, t);
 }
 }
 }
 if (C.battleAbilityMemorialList && C.deckUnit.memorial) {
-var _ = C.battleAbilityMemorialList;
-if (_) for (var g = 0; g < _.length; g++) {
-var f = _[g];
+var m = C.battleAbilityMemorialList;
+if (m) for (var g = 0; g < m.length; g++) {
+var f = m[g];
 if (r.checkTiming(f, t, C, void 0, e)) {
 cc.log("memorial Ability");
 r.excuteAbility(C, f, d.ROLE_TYPE.MAIN, !0, t);
@@ -1903,8 +1903,8 @@ if (!(C = n[s]).isDead && C.unitType === o.UnitType.PLAYER_UNIT) {
 var T = new Array();
 T.concat(C.deckUnit.mainChara.myEquipmentList);
 for (var S in T) {
-var R = T[S];
-E.checkTiming(R, t, C) && (E.excuteEquipmentEffect(C, R, S, !1) && !0);
+var A = T[S];
+E.checkTiming(A, t, C) && (E.excuteEquipmentEffect(C, A, S, !1) && !0);
 }
 }
 }
@@ -2008,7 +2008,7 @@ Buff: "Buff"
 AdvCommandTypeList: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "c071duVhexMoo748EGs/YvA", "AdvCommandTypeList");
-var a = t("CommandMessage"), n = t("CommandFadeInBlack"), o = t("CommandFadeOutBlack"), r = t("CommandFadeInWhite"), s = t("CommandFadeOutWhite"), c = t("CommandSlideInBlack"), l = t("CommandSlideOutBlack"), u = t("CommandBg"), h = t("CommandBgOff"), d = t("CommandSpine"), p = t("CommandSpineOff"), m = t("CommandSprite"), _ = t("CommandSpriteAtlas"), g = t("CommandSpriteOff"), f = t("CommandShake"), E = t("CommandFlash"), C = t("CommandName"), T = t("CommandCharacter"), S = t("CommandCharacterOff"), R = t("CommandPlayBgm"), A = t("CommandStopBgm"), M = t("CommandPlaySe"), b = t("CommandStopSe"), I = t("CommandPlayVoice"), P = t("CommandStopVoice"), y = t("CommandPlayMovie"), v = t("CommandPlayMovieOff"), N = t("CommandAnimation"), L = t("CommandClickWait"), B = t("CommandWait"), w = t("CommandEndWait"), D = t("CommandSelect"), U = t("CommandIf"), F = t("CommandElseIf"), O = t("CommandEndIf"), k = t("CommandVal"), x = t("CommandImageConfig"), V = t("CommandMask"), G = t("CommandWindowUI"), H = t("CommandSkip");
+var a = t("CommandMessage"), n = t("CommandFadeInBlack"), o = t("CommandFadeOutBlack"), r = t("CommandFadeInWhite"), s = t("CommandFadeOutWhite"), c = t("CommandSlideInBlack"), l = t("CommandSlideOutBlack"), u = t("CommandBg"), h = t("CommandBgOff"), d = t("CommandSpine"), p = t("CommandSpineOff"), _ = t("CommandSprite"), m = t("CommandSpriteAtlas"), g = t("CommandSpriteOff"), f = t("CommandShake"), E = t("CommandFlash"), C = t("CommandName"), T = t("CommandCharacter"), S = t("CommandCharacterOff"), A = t("CommandPlayBgm"), R = t("CommandStopBgm"), M = t("CommandPlaySe"), b = t("CommandStopSe"), I = t("CommandPlayVoice"), P = t("CommandStopVoice"), y = t("CommandPlayMovie"), v = t("CommandPlayMovieOff"), N = t("CommandAnimation"), L = t("CommandClickWait"), B = t("CommandWait"), w = t("CommandEndWait"), D = t("CommandSelect"), U = t("CommandIf"), F = t("CommandElseIf"), O = t("CommandEndIf"), k = t("CommandVal"), x = t("CommandImageConfig"), V = t("CommandMask"), G = t("CommandWindowUI"), H = t("CommandSkip");
 e.exports = {
 msg: a,
 fadeinblack: n,
@@ -2021,16 +2021,16 @@ bg: u,
 bgoff: h,
 spine: d,
 spineoff: p,
-sprite: m,
-spriteatlas: _,
+sprite: _,
+spriteatlas: m,
 spriteoff: g,
 shake: f,
 flash: E,
 name: C,
 character: T,
 characteroff: S,
-playbgm: R,
-stopbgm: A,
+playbgm: A,
+stopbgm: R,
 playse: M,
 stopse: b,
 playvoice: I,
@@ -3778,8 +3778,8 @@ d -= this.lineHeight * a;
 break;
 
 case cc.macro.TextAlignment.CENTER:
-for (var p = this._dispLength - o, m = 0, _ = o; _ < o + p; _ += 1) m += this._textFontSizeArrayByIndex[_];
-h = (this.maxWidth - m) / 2 + s + u / 2;
+for (var p = this._dispLength - o, _ = 0, m = o; m < o + p; m += 1) _ += this._textFontSizeArrayByIndex[m];
+h = (this.maxWidth - _) / 2 + s + u / 2;
 d -= this.lineHeight * a;
 }
 return cc.v2(h, d);
@@ -4928,22 +4928,22 @@ if (d && d.getSpriteFrame(e[0])) {
 var p = d.getSpriteFrame(e[0]).getOriginalSize();
 h.setContentSize(p);
 h.scale = n;
-var m = new cc.Node(), _ = null;
+var _ = new cc.Node(), m = null;
 d = null;
 for (var g = 0; g < e.length; g += 1) {
-_ = new cc.Node().addComponent(cc.Sprite);
+m = new cc.Node().addComponent(cc.Sprite);
 if ((d = s.getResource(t)) && d.getSpriteFrame(e[g])) {
-_.spriteFrame = d.getSpriteFrame(e[g]);
-_.node.position = _.spriteFrame.getOffset();
-m.addChild(_.node);
+m.spriteFrame = d.getSpriteFrame(e[g]);
+m.node.position = m.spriteFrame.getOffset();
+_.addChild(m.node);
 }
-_ = null;
+m = null;
 d = null;
 }
-h.addChild(m);
+h.addChild(_);
 if (c.downManifestManager) {
 n = c.downManifestManager.getFileScaleData(t);
-m.scale *= 1 / n;
+_.scale *= 1 / n;
 }
 this._findParentNodeByChildTagName(i).addChild(h);
 h.setPosition(a);
@@ -5216,7 +5216,7 @@ AdvSubRoot: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "d3ccdqIJt5Bao+kmYzvraf5", "AdvSubRoot");
 var a = t("AdvSubRootBase"), n = t("CommonButton"), o = t("ExtensionAdvUtils"), r = t("AdvManager"), s = t("AdvConstants"), c = t("AdvSingleton"), l = t("CustomCommandTypeList"), u = t("CustomCommandTypeResourceList"), h = t("ResourceUtils"), d = t("RoomUtils"), p = t("Singleton"), m = (t("BattleData"), 
-t("BattleFunction")), g = t("SoundManager"), f = t("FileLoaderManager"), E = t("MemoryManager"), C = t("DownManifestManager"), T = t("PopupUtils"), S = t("TutorialConst"), R = t("LocalDataConst"), A = t("AdvCustomConstants"), M = (t("AdvSingletonConst"), 
+t("BattleFunction")), g = t("SoundManager"), f = t("FileLoaderManager"), E = t("MemoryManager"), C = t("DownManifestManager"), T = t("PopupUtils"), S = t("TutorialConst"), A = t("LocalDataConst"), R = t("AdvCustomConstants"), M = (t("AdvSingletonConst"), 
 t("StaticResourceConst"), t("GameConst"), 1.2), b = 1;
 cc.Class({
 extends: a,
@@ -5426,7 +5426,7 @@ if (a.length > 0) {
 var n = cc.instantiate(this.roomWholeFurnitureViewPrefab).getComponent("RoomWholeFurnitureView");
 n.initRoomWholeFurnitureViewFromFurnitures(a);
 this.bgImageSprite.node.addChild(n.node);
-} else this._setBgImageByFileName(A.DEBUG_ROOM_BG_FILE_NAME);
+} else this._setBgImageByFileName(R.DEBUG_ROOM_BG_FILE_NAME);
 this.bgImageSprite.node.color = cc.Color.WHITE;
 this.bgImageSprite.node.opacity = 0;
 this.bgImageSprite.node.runAction(cc.sequence(cc.fadeIn(e), cc.callFunc(function() {
@@ -5532,10 +5532,10 @@ t.setTouchEnable(!0);
 },
 _onEndTutorialEvent: function(t, e, i) {
 if (e.getCompleteStep() > 0) {
-p.localData[R.TUTORIAL_SUB_STEP] = S.SUB_STEP_DISABLE;
+p.localData[A.TUTORIAL_SUB_STEP] = S.SUB_STEP_DISABLE;
 this._callbackToEndAdv(c.soundManager.getSoundConfig());
 } else if (e.getCompleteSubStep() > S.SUB_STEP_DISABLE) {
-p.localData[R.TUTORIAL_SUB_STEP] = e.getCompleteSubStep() + 1;
+p.localData[A.TUTORIAL_SUB_STEP] = e.getCompleteSubStep() + 1;
 this.scheduleOnce(i);
 } else this.scheduleOnce(i);
 t.setTouchEnable(!1);
@@ -5573,22 +5573,22 @@ this._contentTagMap[i] = t;
 var p = d.getSpriteFrame(e[0]).getOriginalSize();
 h.setContentSize(p);
 h.scale = n;
-var m = new cc.Node(), _ = null;
+var _ = new cc.Node(), m = null;
 d = null;
 for (var g = 0; g < e.length; g += 1) {
-_ = new cc.Node().addComponent(cc.Sprite);
+m = new cc.Node().addComponent(cc.Sprite);
 if ((d = o.getResource(t)) && d.getSpriteFrame(e[g])) {
-_.spriteFrame = d.getSpriteFrame(e[g]);
-_.node.position = _.spriteFrame.getOffset();
-m.addChild(_.node);
+m.spriteFrame = d.getSpriteFrame(e[g]);
+m.node.position = m.spriteFrame.getOffset();
+_.addChild(m.node);
 }
-_ = null;
+m = null;
 d = null;
 }
-h.addChild(m);
+h.addChild(_);
 if (c.downManifestManager) {
 var f = c.downManifestManager.getFileScaleData(t);
-m.scale *= 1 / f;
+_.scale *= 1 / f;
 }
 this._findParentNodeByChildTagName(i).addChild(h);
 h.setPosition(a);
@@ -6039,10 +6039,10 @@ function l() {
 return u() + h();
 }
 function u() {
-return d() + p() + m();
+return d() + p() + _();
 }
 function h() {
-return _() + g() + f();
+return m() + g() + f();
 }
 function d() {
 return a.localData[n.NOW_DATETIME].getFullYear();
@@ -6050,10 +6050,10 @@ return a.localData[n.NOW_DATETIME].getFullYear();
 function p() {
 return ("0" + (a.localData[n.NOW_DATETIME].getMonth() + 1)).slice(-2);
 }
-function m() {
+function _() {
 return ("0" + a.localData[n.NOW_DATETIME].getDate()).slice(-2);
 }
-function _() {
+function m() {
 return ("0" + a.localData[n.NOW_DATETIME].getHours()).slice(-2);
 }
 function g() {
@@ -6076,10 +6076,10 @@ return parseInt(t / 6e4);
 function S(t) {
 return parseInt(t / 1e3);
 }
-function R(t, e) {
+function A(t, e) {
 return ("0000000000" + t).slice(-e);
 }
-function A() {
+function R() {
 return a.localData[n.NOW_DATETIME].getDay();
 }
 e.exports = {
@@ -6091,8 +6091,8 @@ parseTimeToYmd: r,
 parseTimeToHm: s,
 parseTimeToHms: c,
 parseSecondToHms: function(t) {
-var e = new Date(1900, 0, 0, 0, 0, t), i = R(e.getSeconds(), 2), a = R(e.getMinutes(), 2);
-return R(e.getHours() + 24 * e.getDay(), 2) + ":" + a + ":" + i;
+var e = new Date(1900, 0, 0, 0, 0, t), i = A(e.getSeconds(), 2), a = A(e.getMinutes(), 2);
+return A(e.getHours() + 24 * e.getDay(), 2) + ":" + a + ":" + i;
 },
 parseToYmdhmsMap: function(t) {
 return {
@@ -6109,14 +6109,14 @@ getNowDate: u,
 getNowTime: h,
 getNowYear: d,
 getNowMonth: p,
-getNowDay: m,
-getNowHour: _,
+getNowDay: _,
+getNowHour: m,
 getNowMinute: g,
 getNowSecond: f,
 getDiffMS: E,
 getDiffHms: function(t) {
 var e = E(t), i = parseInt(C(e) % 24), a = parseInt(T(e) % 60), n = parseInt(S(e) % 60);
-return R(i, 2) + ":" + R(a, 2) + ":" + R(n, 2);
+return A(i, 2) + ":" + A(a, 2) + ":" + A(n, 2);
 },
 parseMsToDay: function(t) {
 return parseInt(t / 864e5);
@@ -6127,12 +6127,12 @@ parseMsToSecond: S,
 parseSecondToMinute: function(t) {
 return parseInt(t / 60);
 },
-getNowWeek: A,
+getNowWeek: R,
 isDateInRange: function(t, e, i) {
 return e <= t && t <= i;
 },
 getNextWeekDifferenceTime: function(t) {
-var e = A(), i = e === t ? 1440 : 0, a = (t + 7 - e) % 7 * 1440 - (60 * parseInt(_()) + parseInt(g())) + i, n = parseInt(a / 60) + 1;
+var e = R(), i = e === t ? 1440 : 0, a = (t + 7 - e) % 7 * 1440 - (60 * parseInt(m()) + parseInt(g())) + i, n = parseInt(a / 60) + 1;
 return {
 totalDay: parseInt(a / 60 / 24) + 1,
 totalHour: n,
@@ -6356,7 +6356,7 @@ EnumTypes: "EnumTypes"
 AllResourceDownloadConfirmPopup: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "3aac1dPdLxI/bJjs9pho2hA", "AllResourceDownloadConfirmPopup");
-var a = t("PopupBase"), n = t("Singleton"), o = t("CommonButton"), r = t("CommonUtils"), s = t("GameConst"), c = t("LocalDataConst"), l = t("UserPrefConst"), u = t("MemoryManager"), h = t("DownManifestManager"), d = t("SceneConst"), p = t("SingletonConst"), m = t("PopupUtils"), _ = t("FileLoaderConsts");
+var a = t("PopupBase"), n = t("Singleton"), o = t("CommonButton"), r = t("CommonUtils"), s = t("GameConst"), c = t("LocalDataConst"), l = t("UserPrefConst"), u = t("MemoryManager"), h = t("DownManifestManager"), d = t("SceneConst"), p = t("SingletonConst"), _ = t("PopupUtils"), m = t("FileLoaderConsts");
 cc.Class({
 extends: a,
 properties: {
@@ -6408,14 +6408,14 @@ var t, e = n[p.ENVIRONMENT], i = jsb.reflection.callStaticMethod(e.getAndroidDom
 switch (r.getUserPref(l.PREF_KEY.RESOURCE_QUALITY, l.USER_PREF_GET_TYPE.INTEGER, 1)) {
 case s.RESOURCE_QUALITY.LOW:
 o = a[0];
-t = cc.sys.localStorage.getItem(_.CURRENT_LD_ALL_RES_VERSION);
+t = cc.sys.localStorage.getItem(m.CURRENT_LD_ALL_RES_VERSION);
 break;
 
 case s.RESOURCE_QUALITY.HIGH:
 o = a[1];
-t = cc.sys.localStorage.getItem(_.CURRENT_HD_ALL_RES_VERSION);
+t = cc.sys.localStorage.getItem(m.CURRENT_HD_ALL_RES_VERSION);
 }
-if (t != _.ALL_RES_VERSION.ZIP) if (i >= o) {
+if (t != m.ALL_RES_VERSION.ZIP) if (i >= o) {
 cc.log("MemoryManager start release AllResDownload...");
 n.localData[c.IS_CAPACITY_ZIP_AMPLE] = !1;
 n.soundManager.stopAll();
@@ -6424,7 +6424,7 @@ r.getRoot().clearScene();
 r.getRoot().pushScene("ResourceDownloadScene", d.SCENE.FILE_NAME.HOME);
 } else {
 n.localData[c.IS_CAPACITY_ZIP_AMPLE] = !0;
-m.openCommonPopupOk("確認", "容量が不足しているため、ダウンロードできません", "", !1, function() {});
+_.openCommonPopupOk("確認", "容量が不足しているため、ダウンロードできません", "", !1, function() {});
 }
 cc.log("freeBytes = " + i);
 cc.log("mbValue = " + o);
@@ -6540,33 +6540,33 @@ AnimationUtils: [ function(t, e, i) {
 cc._RF.push(e, "c71f0YWxrtPKr1fqOQqXg2S", "AnimationUtils");
 var a = t("ResourceUtils"), n = t("StaticResourceConst"), o = t("GameConst");
 function r(t, e, i, r, s) {
-var u, h, d, p = cc.instantiate(a.getResource(n.GRADATION_PREFAB_PATH)), m = p.getContentSize().height;
+var u, h, d, p = cc.instantiate(a.getResource(n.GRADATION_PREFAB_PATH)), _ = p.getContentSize().height;
 switch (e) {
 case o.DIRECTION_TYPE.UP:
 u = 180;
 h = cc.v2(0, -360);
-d = cc.v2(0, 360 + m);
+d = cc.v2(0, 360 + _);
 break;
 
 case o.DIRECTION_TYPE.DOWN:
 u = 0;
 h = cc.v2(0, 360);
-d = cc.v2(0, -360 - m);
+d = cc.v2(0, -360 - _);
 break;
 
 case o.DIRECTION_TYPE.LEFT:
 u = 90;
 h = cc.v2(-640, 0);
-d = cc.v2(640 + m, 0);
+d = cc.v2(640 + _, 0);
 break;
 
 case o.DIRECTION_TYPE.RIGHT:
 u = 270;
 h = cc.v2(640, 0);
-d = cc.v2(-640 - m, 0);
+d = cc.v2(-640 - _, 0);
 }
-var _ = p.getPosition().x - d.x, g = p.getPosition().y - d.y;
-c(cc.v2(_, g), i, s, function(t) {
+var m = p.getPosition().x - d.x, g = p.getPosition().y - d.y;
+c(cc.v2(m, g), i, s, function(t) {
 if (p.isValid) {
 var e = p.getPosition().x - d.x, i = p.getPosition().y - d.y;
 t.setPosition(cc.v2(e, i));
@@ -6575,30 +6575,30 @@ t.setPosition(cc.v2(e, i));
 l(p, t, 0, h, d, u, i, s, r);
 }
 function s(t, e, i, r, s) {
-var u, h, d, p = cc.instantiate(a.getResource(n.GRADATION_PREFAB_PATH)), m = p.getContentSize().height;
+var u, h, d, p = cc.instantiate(a.getResource(n.GRADATION_PREFAB_PATH)), _ = p.getContentSize().height;
 switch (e) {
 case o.DIRECTION_TYPE.UP:
 u = 0;
 h = cc.v2(0, -360);
-d = cc.v2(0, 360 + m);
+d = cc.v2(0, 360 + _);
 break;
 
 case o.DIRECTION_TYPE.DOWN:
 u = 180;
 h = cc.v2(0, 360);
-d = cc.v2(0, -360 - m);
+d = cc.v2(0, -360 - _);
 break;
 
 case o.DIRECTION_TYPE.LEFT:
 u = 270;
 h = cc.v2(-640, 0);
-d = cc.v2(640 + m, 0);
+d = cc.v2(640 + _, 0);
 break;
 
 case o.DIRECTION_TYPE.RIGHT:
 u = 90;
 h = cc.v2(640, 0);
-d = cc.v2(-640 - m, 0);
+d = cc.v2(-640 - _, 0);
 }
 c(cc.v2(0, 0), i, s, function(t) {
 if (p.isValid) {
@@ -7172,7 +7172,7 @@ cc._RF.pop();
 ApplicationServiceManager: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "17a1dITDaRGOb9dGjEPMj1N", "ApplicationServiceManager");
-var a = t("ServiceManager"), n = t("Singleton"), o = t("MasterDataConstants"), r = t("UserDataConstants"), s = t("BoostService"), c = t("CharacterService"), l = t("EquipmentService"), u = t("SolidEquipmentService"), h = t("QuestService"), d = t("MissionService"), p = t("UserService"), m = t("PresentService"), _ = t("DeckService"), g = t("RoomService"), f = t("PvPService"), E = t("TowerService"), C = t("PictureBookService"), T = t("ShopService"), S = t("GachaService"), R = t("StoryService"), A = t("ItemService"), M = t("MyPageService"), b = t("EventService"), I = t("RaidService"), P = t("LoginBonusService"), y = t("LoginPackService"), v = t("TutorialService"), N = t("PaymentService"), L = t("WarehouseService"), B = t("MinigameService"), w = t("QuestionnaireService"), D = t("LinearMissionService"), U = t("NoticeService"), F = t("SerialCodeService"), O = t("RaceService"), k = t("MemorialService"), x = t("CabinService"), V = t("PracticeService"), G = {};
+var a = t("ServiceManager"), n = t("Singleton"), o = t("MasterDataConstants"), r = t("UserDataConstants"), s = t("BoostService"), c = t("CharacterService"), l = t("EquipmentService"), u = t("SolidEquipmentService"), h = t("QuestService"), d = t("MissionService"), p = t("UserService"), _ = t("PresentService"), m = t("DeckService"), g = t("RoomService"), f = t("PvPService"), E = t("TowerService"), C = t("PictureBookService"), T = t("ShopService"), S = t("GachaService"), A = t("StoryService"), R = t("ItemService"), M = t("MyPageService"), b = t("EventService"), I = t("RaidService"), P = t("LoginBonusService"), y = t("LoginPackService"), v = t("TutorialService"), N = t("PaymentService"), L = t("WarehouseService"), B = t("MinigameService"), w = t("QuestionnaireService"), D = t("LinearMissionService"), U = t("NoticeService"), F = t("SerialCodeService"), O = t("RaceService"), k = t("MemorialService"), x = t("CabinService"), V = t("PracticeService"), G = {};
 Object.keys(o.DATA_MODEL).map(function(t) {
 return o.DATA_MODEL[t];
 }).forEach(function(e) {
@@ -7189,20 +7189,20 @@ _initializeServices: function() {
 this._super();
 n.BoostService = new s();
 n.CharacterService = new c();
-n.DeckService = new _();
+n.DeckService = new m();
 n.EquipmentService = new l();
 n.SolidEquipmentService = new u();
 n.QuestService = new h();
 n.UserService = new p();
 n.NoticeService = new U();
 n.RoomService = new g();
-n.PresentService = new m();
+n.PresentService = new _();
 n.PvPService = new f();
 n.TowerService = new E();
 n.GachaService = new S();
 n.PictureBookService = new C();
-n.StoryService = new R();
-n.ItemService = new A();
+n.StoryService = new A();
+n.ItemService = new R();
 n.MissionService = new d();
 n.ShopService = new T();
 n.MyPageService = new M();
@@ -7863,10 +7863,10 @@ for (var i = this.battleOBJ_Prefabs.pvpEnemyUnit, a = this.battleOBJ_Prefabs.mon
 this.getCurEnemyList()), r = l.ENEMY_PARAMETER_POSITION[n.length], s = l.ENEMY_AVATAR_POSITION[n.length], c = l.ENEMY_AVATAR_SCALE[n.length], u = 0; u < n.length; u++) {
 var h = n[u];
 cc.log("currentBattleUnit = ", h);
-var d = cc.instantiate(i), p = cc.instantiate(a), m = new cc.Node();
-m.parent = o.GM.gameRoot.enemyUnitLayout;
-m.setPosition(r[u]);
-d.parent = m;
+var d = cc.instantiate(i), p = cc.instantiate(a), _ = new cc.Node();
+_.parent = o.GM.gameRoot.enemyUnitLayout;
+_.setPosition(r[u]);
+d.parent = _;
 h.initBattleUnit(d, p);
 p.parent = this.gameRoot.bgBattleNode;
 p.setPosition(s[u]);
@@ -8599,7 +8599,7 @@ BattleData: "BattleData"
 AsyncFileLoader: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "37d7fGNMhhL35/CNcy5UGz1", "AsyncFileLoader");
-var a = t("Singleton"), n = t("SingletonConst"), o = t("GenerateMd5"), r = t("DownManifestManager"), s = t("GameConst"), c = t("CommonUtils"), l = t("LocalDataConst"), u = t("FileLoaderConsts"), h = t("UserPrefConst"), d = t("ErrorCode"), p = t("Async"), m = cc.Class({
+var a = t("Singleton"), n = t("SingletonConst"), o = t("GenerateMd5"), r = t("DownManifestManager"), s = t("GameConst"), c = t("CommonUtils"), l = t("LocalDataConst"), u = t("FileLoaderConsts"), h = t("UserPrefConst"), d = t("ErrorCode"), p = t("Async"), _ = cc.Class({
 properties: {
 downloader: null,
 maxDownLoadTime: 0,
@@ -8649,8 +8649,8 @@ if (e == sp.SkeletonData) {
 var s = !1;
 o.loadFileExInner(t + ".atlas.txt", "atlas", null, null, function(e, a, n) {
 if (e) return i(e, null, t);
-for (var r = [ n ], c = t.lastIndexOf("/"), l = t.substr(0, c + 1), u = a.match(new RegExp(/^.*.png*$/gim)), h = [], d = [], m = 0; m < u.length; m++) {
-u[m] = u[m].trim();
+for (var r = [ n ], c = t.lastIndexOf("/"), l = t.substr(0, c + 1), u = a.match(new RegExp(/^.*.png*$/gim)), h = [], d = [], _ = 0; _ < u.length; _++) {
+u[_] = u[_].trim();
 d.push(function(e, a) {
 var n = l + u[a];
 o.loadFileExInner(n, "tex", null, null, function(n, o, c, l) {
@@ -8713,10 +8713,10 @@ if (e) return i(e, null, t, null);
 o.loadFileExInner(t + ".plist", "plist", null, null, function(e, o, r) {
 var s = new cc.SpriteAtlas(), c = s._spriteFrames;
 for (var l in o.frames) {
-var u = l.lastIndexOf("."), h = l.substr(0, u), d = o.frames[l], p = d.textureRect, m = (p = (p = p.replace(/{/g, "")).replace(/}/g, "")).split(","), _ = d.spriteOffset, g = (_ = (_ = _.replace(/{/g, "")).replace(/}/g, "")).split(","), f = d.spriteSourceSize, E = (f = (f = f.replace(/{/g, "")).replace(/}/g, "")).split(","), C = cc.rect(parseInt(m[0]), parseInt(m[1]), parseInt(m[2]), parseInt(m[3])), T = 1 == d.textureRotated, S = cc.v2(parseInt(g[0]), parseInt(g[1])), R = cc.size(parseInt(E[0]), parseInt(E[1])), A = new cc.SpriteFrame();
-A.name = h;
-A.setTexture(a, C, T, S, R);
-c[h] = A;
+var u = l.lastIndexOf("."), h = l.substr(0, u), d = o.frames[l], p = d.textureRect, _ = (p = (p = p.replace(/{/g, "")).replace(/}/g, "")).split(","), m = d.spriteOffset, g = (m = (m = m.replace(/{/g, "")).replace(/}/g, "")).split(","), f = d.spriteSourceSize, E = (f = (f = f.replace(/{/g, "")).replace(/}/g, "")).split(","), C = cc.rect(parseInt(_[0]), parseInt(_[1]), parseInt(_[2]), parseInt(_[3])), T = 1 == d.textureRotated, S = cc.v2(parseInt(g[0]), parseInt(g[1])), A = cc.size(parseInt(E[0]), parseInt(E[1])), R = new cc.SpriteFrame();
+R.name = h;
+R.setTexture(a, C, T, S, A);
+c[h] = R;
 }
 return i(e, s, t, [ s, n, r ]);
 });
@@ -8735,23 +8735,23 @@ o(t, e, i);
 });
 },
 loadFileExInner: function(e, i, o, c, h) {
-var p = this, m = e.replace("download/", ""), _ = m = m.replace(/(^\/+)/, ""), g = m, f = _.lastIndexOf("."), E = _.substr(0, f), C = _.substr(f + 1);
--1 !== _.indexOf(".atlas.txt") && (C = "atlas.txt");
-var T, S = i, R = C;
-if (r.instance.getServerFileIsEtcByName(m)) {
-R = i = "pkm";
+var p = this, _ = e.replace("download/", ""), m = _ = _.replace(/(^\/+)/, ""), g = _, f = m.lastIndexOf("."), E = m.substr(0, f), C = m.substr(f + 1);
+-1 !== m.indexOf(".atlas.txt") && (C = "atlas.txt");
+var T, S = i, A = C;
+if (r.instance.getServerFileIsEtcByName(_)) {
+A = i = "pkm";
 g = E + "." + i;
 }
-T = null == o || a[n.ENVIRONMENT].getPlainDynamicFileFlg() ? this.getResServerPath(e, R) : o;
+T = null == o || a[n.ENVIRONMENT].getPlainDynamicFileFlg() ? this.getResServerPath(e, A) : o;
 if ((/^\/?(?:download\/)?specialRoom\/[0-9]+\/event\/r\/[0-9]+\.txt$/.test(e)?(this.__deeponeModFallbackUrl=T,this.__deeponeModGithubUrl="https://lisanjin.github.io/DeepOne_translate_CN/"+"download/"+e.replace(/^\/?(?:download\/)?/,""),T=this.__deeponeModGithubUrl):0,cc.sys.isNative)) {
-var A, M = function() {
-p.ifDoLoadLogic ? "txt" == i || "atlas" == i || "json" == i ? h(null, jsb.fileUtils.getStringFromFile(A), A) : "mp3" == i || "mp4" == i ? cc.loader.load(A, function(t, e) {
-h(t, e, A);
-}) : "tex" == i ? cc.loader.load(A, function(t, e) {
-h(t, e, A);
-}) : "plist" == i ? cc.loader.load(A, function(t, e) {
-h(t, e, A);
-}) : "pkm" == i ? cc.loader.load(A, function(t, e) {
+var R, M = function() {
+p.ifDoLoadLogic ? "txt" == i || "atlas" == i || "json" == i ? h(null, jsb.fileUtils.getStringFromFile(R), R) : "mp3" == i || "mp4" == i ? cc.loader.load(R, function(t, e) {
+h(t, e, R);
+}) : "tex" == i ? cc.loader.load(R, function(t, e) {
+h(t, e, R);
+}) : "plist" == i ? cc.loader.load(R, function(t, e) {
+h(t, e, R);
+}) : "pkm" == i ? cc.loader.load(R, function(t, e) {
 var i, a = new cc.Texture2D();
 if ("jpg" == C) {
 a._format = cc.Texture2D.PixelFormat.RGB_ETC1;
@@ -8761,14 +8761,14 @@ a._format = cc.Texture2D.PixelFormat.RGBA_ETC1;
 i = cc.rect(0, 0, e.width, e.height / 2);
 }
 a._nativeAsset = e;
-"tex" == S ? h(t, a, A, !0) : h(t, new cc.SpriteFrame(a, i), A);
-}) : cc.loader.load(A, function(t, e) {
-h(t, new cc.SpriteFrame(e), A);
+"tex" == S ? h(t, a, R, !0) : h(t, new cc.SpriteFrame(a, i), R);
+}) : cc.loader.load(R, function(t, e) {
+h(t, new cc.SpriteFrame(e), R);
 }) : h();
 }, b = jsb.fileUtils.getWritablePath() + this._qualityPath + g;
-A = this.isAdvFile ? jsb.fileUtils.getWritablePath() + u.DOWNLOAD_GAME_ANDROID + g : b;
-var I = this.isResNeedUpdate(A, b, m, c);if(m.startsWith("adv/text/")||/^\/?specialRoom\/[0-9]+\/event\/r\/[0-9]+\.txt$/.test(m)){I.need=true;}
-A = I.storagePath;
+R = this.isAdvFile ? jsb.fileUtils.getWritablePath() + u.DOWNLOAD_GAME_ANDROID + g : b;
+var I = this.isResNeedUpdate(R, b, _, c);if(_.startsWith("adv/text/")||/^\/?specialRoom\/[0-9]+\/event\/r\/[0-9]+\.txt$/.test(_)){I.need=true;}
+R = I.storagePath;
 if (!I.need) {
 M();
 return;
@@ -8779,31 +8779,31 @@ countOfMaxProcessingTasks: 6,
 timeoutInSeconds: 50,
 tempFileNameSuffix: ".tmp"
 }));
-this.downloader.createDownloadFileTask(T, A);
+this.downloader.createDownloadFileTask(T, R);
 this.downloader.setOnTaskProgress(function(t, e, i, a) {});
 this.downloader.setOnFileTaskSuccess(function(t) {
 M();
 });
-this.downloader.setOnTaskError(function(o, r, c, u) {if(T===p.__deeponeModGithubUrl&&p.__deeponeModFallbackUrl){T=p.__deeponeModFallbackUrl,p.__deeponeModFallbackUrl=null,p.curDownLoadTime=1;return void p.downloader.createDownloadFileTask(T,A);}
+this.downloader.setOnTaskError(function(o, r, c, u) {if(T===p.__deeponeModGithubUrl&&p.__deeponeModFallbackUrl){T=p.__deeponeModFallbackUrl,p.__deeponeModFallbackUrl=null,p.curDownLoadTime=1;return void p.downloader.createDownloadFileTask(T,R);}
 cc.log("setOnTaskError..." + u);
 cc.log("Failed to load: " + T + ", orgUrl:" + e);
 if (-1 === u.indexOf(s.SPACE_NOT_ENOUGH_ERR1) && -1 === u.indexOf(s.SPACE_NOT_ENOUGH_ERR2)) if (p.curDownLoadTime < p.maxDownLoadTime) {
 p.curDownLoadTime++;
 cc.log("retry: " + T);
-p.downloader.createDownloadFileTask(T, A);
+p.downloader.createDownloadFileTask(T, R);
 } else {
 if ("mp3" == i || "mp4" == i) {
-h(u, null, A);
+h(u, null, R);
 return;
 }
 p.isWaitingRetry = !0;
 p.retryRemoteUrl = T;
-p.retryLocalPath = A;
-var m = t("FileLoaderManager");
-if (!m.instance.hasAsyncFileError) {
-m.instance.hasAsyncFileError = !0;
+p.retryLocalPath = R;
+var _ = t("FileLoaderManager");
+if (!_.instance.hasAsyncFileError) {
+_.instance.hasAsyncFileError = !0;
 return a[n.ERROR_MANAGER].throwError(d.DYNAMIC_RES_ERROR, function() {
-m.instance.retryAllFailed();
+_.instance.retryAllFailed();
 });
 }
 } else {
@@ -8818,7 +8818,7 @@ t("PopupUtils").openSystemPopup("確認", "容量が足りなくなったため�
 cc.game.end();
 });
 }
-h(u, null, A);
+h(u, null, R);
 }
 });
 } else {
@@ -8899,7 +8899,7 @@ setIfDoLoadLogic: function(t) {
 this.ifDoLoadLogic = t;
 }
 });
-e.exports = m;
+e.exports = _;
 cc._RF.pop();
 }, {
 Async: "Async",
@@ -9731,7 +9731,7 @@ UserPrefConst: "UserPrefConst"
 AutoDetailPopup: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "412800J2atCNJnak0WX6TlD", "AutoDetailPopup");
-var a = t("PopupBase"), n = t("Singleton"), o = t("CommonButton"), r = t("CommonCountView"), s = t("BattleData"), c = t("QuestUtils"), l = t("CommonUtils"), u = t("CampaignUtils"), h = t("ResourceUtils"), d = t("EventUtils"), p = t("ShopUtils"), m = t("UserPrefConst"), _ = t("StaticResourceConst"), g = t("GameConst");
+var a = t("PopupBase"), n = t("Singleton"), o = t("CommonButton"), r = t("CommonCountView"), s = t("BattleData"), c = t("QuestUtils"), l = t("CommonUtils"), u = t("CampaignUtils"), h = t("ResourceUtils"), d = t("EventUtils"), p = t("ShopUtils"), _ = t("UserPrefConst"), m = t("StaticResourceConst"), g = t("GameConst");
 cc.Class({
 extends: a,
 properties: {
@@ -9759,7 +9759,7 @@ this._setParameter(e);
 this.cancelBtn.setTapEvent(this._closeBtnEvent.bind(this), o.SE_NAME.CANCEL);
 this.decisionBtn.setTapEvent(this._onTapDecisionBtn.bind(this));
 this.saveBattleProcessInfoBtn.setTapEvent(this._onTapSaveBattleProcessInfoBtn.bind(this));
-this.saveBattleProcessCheckBox.isChecked = l.getUserPref(m.PREF_KEY.SAVE_BATTLE_PROCESS, m.USER_PREF_GET_TYPE.BOOLEAN, !0);
+this.saveBattleProcessCheckBox.isChecked = l.getUserPref(_.PREF_KEY.SAVE_BATTLE_PROCESS, _.USER_PREF_GET_TYPE.BOOLEAN, !0);
 this.open();
 },
 _setParameter: function(t) {
@@ -9800,7 +9800,7 @@ s.autoCount = t;
 } : null);
 },
 _onTapSaveBattleProcessInfoBtn: function() {
-cc.instantiate(h.getResource(_.SAVE_BATTLE_PROCESS_INFO_POPUP_PREFAB_PATH)).getComponent("SimplePopup").openSimplePopup();
+cc.instantiate(h.getResource(m.SAVE_BATTLE_PROCESS_INFO_POPUP_PREFAB_PATH)).getComponent("SimplePopup").openSimplePopup();
 },
 _closeBtnEvent: function() {
 this.close();
@@ -9809,7 +9809,7 @@ _updateReductionAfter: function() {
 this.consumeApAfterNum.string = this._consumeApBaseNum - this._costNum * this._sortiesCount;
 },
 onSwitchSaveBattleProcessCheckBox: function() {
-l.setTempUserPref(m.PREF_KEY.SAVE_BATTLE_PROCESS, this.saveBattleProcessCheckBox.isChecked);
+l.setTempUserPref(_.PREF_KEY.SAVE_BATTLE_PROCESS, this.saveBattleProcessCheckBox.isChecked);
 },
 _getIsShowSpotShopLabel: function(t) {
 if (t.getCategory() !== g.WORLD_CATEGORY.TRIAL_EVENT) return !1;
@@ -10535,7 +10535,7 @@ BaseGameManager: [ function(t, e, i) {
 cc._RF.push(e, "4ad5bmL095AwahlFA2GVsJr", "BaseGameManager");
 var a = t("GameEffectQueue").GameEffectQueue, n = t("GameEffectQueue").EffectQuery, o = t("GameEffectQueue").EffectData, r = t("GameLoop").GameLoop, s = t("BattleData"), c = (t("GameRoot"), 
 t("ActionController").ActionController), l = t("EnumTypes"), u = t("AbilityController").AbilityController, h = t("SoundManager"), d = t("ShaderController"), p = t("SkillController"), m = t("BattleFunction"), g = t("BattleBossFunction"), f = t("EquipmentController"), E = (t("CameraController"), 
-t("BattleEventController"), t("Singleton")), C = t("UserDataMapConstants"), T = t("BattleConstants"), S = t("UserUtils"), R = t("CharacterConst"), A = t("MemoryManager"), M = t("BattleDebugLogManager"), b = t("CommonUtils"), I = t("UserPrefConst"), P = t("SingletonConst"), y = t("GameConst"), v = t("BattlePlayerDoubleUnit"), N = t("QuestConst"), L = cc.Class({
+t("BattleEventController"), t("Singleton")), C = t("UserDataMapConstants"), T = t("BattleConstants"), S = t("UserUtils"), A = t("CharacterConst"), R = t("MemoryManager"), M = t("BattleDebugLogManager"), b = t("CommonUtils"), I = t("UserPrefConst"), P = t("SingletonConst"), y = t("GameConst"), v = t("BattlePlayerDoubleUnit"), N = t("QuestConst"), L = cc.Class({
 gameRoot: null,
 effectQueue: null,
 loop: null,
@@ -10589,7 +10589,7 @@ var o = cc.instantiate(e);
 o.parent = n;
 n.zIndex = 10 - i;
 a.initBattleUnit(o);
-A.instance.localPrefabStore(e);
+R.instance.localPrefabStore(e);
 }
 },
 initLoop: function() {
@@ -10645,17 +10645,17 @@ this.getCurEnemyList()), r = T.ENEMY_PARAMETER_POSITION[o.length], c = T.ENEMY_A
 var h = o[u], d = null;
 if (h.isBoss()) {
 d = cc.instantiate(a);
-A.instance.localPrefabStore(a);
+R.instance.localPrefabStore(a);
 } else {
 d = cc.instantiate(i);
-A.instance.localPrefabStore(i);
+R.instance.localPrefabStore(i);
 }
 var p = cc.instantiate(n);
-A.instance.localPrefabStore(n);
-var m = new cc.Node();
-m.parent = s.GM.gameRoot.enemyUnitLayout;
-m.setPosition(r[u]);
-d.parent = m;
+R.instance.localPrefabStore(n);
+var _ = new cc.Node();
+_.parent = s.GM.gameRoot.enemyUnitLayout;
+_.setPosition(r[u]);
+d.parent = _;
 h.initBattleUnit(d, p);
 p.parent = s.GM.gameRoot.bgBattleNode;
 p.setPosition(c[u]);
@@ -10975,12 +10975,12 @@ var t = m.getUnitList(!1), e = _.sample(_.filter(t, function(t) {
 return !1 === t.isDead;
 }));
 e || (e = _.sample(t));
-m.playRandomBattleVoice(e.textMasterArray, R.TEXT_GROUP_TYPE.BATTLE.WIN);
+m.playRandomBattleVoice(e.textMasterArray, A.TEXT_GROUP_TYPE.BATTLE.WIN);
 },
 playLoseVoice: function() {
 var t = s.latestDeadUnit;
 t || (t = _.sample(m.getUnitList(!1)));
-m.playRandomBattleVoice(t.textMasterArray, R.TEXT_GROUP_TYPE.BATTLE.LOSE);
+m.playRandomBattleVoice(t.textMasterArray, A.TEXT_GROUP_TYPE.BATTLE.LOSE);
 },
 updateTotalDamage: function(t) {
 var e = s.UI_M.totalDamageParentNode;
@@ -11869,11 +11869,11 @@ this.spineRageBack = u;
 c.instance.storeRes(u.skeletonData, sp.SkeletonData);
 var h = this.battleMonsterModel.getSpineScale();
 this.avatarController.mainUnitAdjustPos.setScale(cc.v2(h, h));
-var m = r.clamp(this.getAttribute() - 1, 0, n.UI_M.elementImages.length - 1);
-this.unitController.elementIcon.spriteFrame = n.UI_M.elementImages[m];
+var _ = r.clamp(this.getAttribute() - 1, 0, n.UI_M.elementImages.length - 1);
+this.unitController.elementIcon.spriteFrame = n.UI_M.elementImages[_];
 if (this.getSubAttribute() > 0) {
-var _ = r.clamp(this.getSubAttribute() - 1, 0, n.UI_M.elementImages.length - 1);
-this.unitController.subElementIcon.spriteFrame = n.UI_M.elementImages[_];
+var m = r.clamp(this.getSubAttribute() - 1, 0, n.UI_M.elementImages.length - 1);
+this.unitController.subElementIcon.spriteFrame = n.UI_M.elementImages[m];
 }
 c.instance.storeRes(this.unitController.elementIcon.spriteFrame, cc.SpriteFrame);
 this.unitController.nameLabel.string = "<outline color=#1b1b1b width=2>" + this.battleMonsterModel.getName() + "</outline>";
@@ -12535,7 +12535,7 @@ cc._RF.pop();
 BattleDataLoader: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "f052apIbEdODLH6V7V+Wjbr", "BattleDataLoader");
-var a = t("BattleChara"), n = t("BattleDeckUnit"), o = t("BattleData"), r = t("BattlePlayerUnit"), s = t("BattlePlayerDoubleUnit"), c = t("TowerBattlePlayerDoubleUnit"), l = t("BattleMemorial"), u = t("TowerBattlePlayerUnit"), h = t("BattleBossUnit"), d = t("RaidBattleBossUnit"), p = t("ArenaPlayerUnit"), m = t("BattleMonsterUnit"), g = t("EnumTypes"), f = t("ResourceManager"), E = t("TutorialGameManager"), C = t("QuestGameManager"), T = t("TowerGameManager"), S = t("TowerBattleMonsterUnit"), R = t("TowerBattleBossUnit"), A = t("RaidGameManager"), M = t("ArenaGameManager"), b = t("BattleFunction"), I = t("CommonFunction"), P = t("BattleQuest"), y = t("CommonUtils"), v = t("DeckUtils"), N = (t("CharacterUtils"), 
+var a = t("BattleChara"), n = t("BattleDeckUnit"), o = t("BattleData"), r = t("BattlePlayerUnit"), s = t("BattlePlayerDoubleUnit"), c = t("TowerBattlePlayerDoubleUnit"), l = t("BattleMemorial"), u = t("TowerBattlePlayerUnit"), h = t("BattleBossUnit"), d = t("RaidBattleBossUnit"), p = t("ArenaPlayerUnit"), m = t("BattleMonsterUnit"), g = t("EnumTypes"), f = t("ResourceManager"), E = t("TutorialGameManager"), C = t("QuestGameManager"), T = t("TowerGameManager"), S = t("TowerBattleMonsterUnit"), A = t("TowerBattleBossUnit"), R = t("RaidGameManager"), M = t("ArenaGameManager"), b = t("BattleFunction"), I = t("CommonFunction"), P = t("BattleQuest"), y = t("CommonUtils"), v = t("DeckUtils"), N = (t("CharacterUtils"), 
 t("Singleton")), L = t("LocalDataConst"), B = t("UserPrefConst"), w = t("DeckConst"), D = t("QuestUtils"), U = t("CharacterEquipmentUtils"), F = t("TutorialUtils"), O = t("BattleConstants"), k = t("Async"), x = t("SingletonConst"), V = t("GameConst");
 cc.Class({
 extends: cc.Component,
@@ -12547,7 +12547,7 @@ this._callbackToLoadedResource = t;
 this._loadResourceMaxCount = 0;
 this._resourceLoadTasks = [];
 this.initBattleData();
-F.isTutorialEnded() ? o.battleType === g.BattleType.TOWER ? o.GM = new T() : o.battleType === g.BattleType.RAID ? o.GM = new A() : o.battleType === g.BattleType.ARENA_PVP ? o.GM = new M() : o.GM = new C() : o.GM = new E();
+F.isTutorialEnded() ? o.battleType === g.BattleType.TOWER ? o.GM = new T() : o.battleType === g.BattleType.RAID ? o.GM = new R() : o.battleType === g.BattleType.ARENA_PVP ? o.GM = new M() : o.GM = new C() : o.GM = new E();
 var e = o.battleType;
 if (e === g.BattleType.STORY_QUEST || e === g.BattleType.EVENT || e === g.BattleType.TOWER || e === g.BattleType.RAID) {
 this.makeBattleDeckUnitFromMyDeck();
@@ -12736,7 +12736,7 @@ cc.log("BattleDataLoader wave = ", t);
 var a;
 if (i.isBoss) switch (o.battleType) {
 case g.BattleType.TOWER:
-a = new R(i);
+a = new A(i);
 break;
 
 case g.BattleType.RAID:
@@ -12770,7 +12770,7 @@ for (var T in E) {
 C = T;
 break;
 }
-var A = E[C], M = this.makeBattleDeckUnit(A);
+var R = E[C], M = this.makeBattleDeckUnit(R);
 cc.log(M);
 M.forEach(function(t) {
 var e = new p(t);
@@ -13086,8 +13086,8 @@ return "▲【" + t.getId() + "】基本ATK：" + t.getAtk() + "\n▼【" + e.ge
 function T(t) {
 var e = "";
 t.baseConditions && (e = S(e, t.baseConditions));
-t.uniqueConditions && (e = R(e, t.uniqueConditions));
-t.buffs && (e = A(e, t.buffs));
+t.uniqueConditions && (e = A(e, t.uniqueConditions));
+t.buffs && (e = R(e, t.buffs));
 return e;
 }
 function S(t, e) {
@@ -13097,7 +13097,7 @@ t += "\n>【ベースダメージ】 " + e.baseDamage + "\n = (基本ATK/2-基�
 e.attrCompRatio && (e.attrCompRatio > 0 ? t += "\n>【有利属性】 " + 100 * e.attrCompRatio + "%ダメージ上昇" : t += "\n>【不利属性】 " + 100 * Math.abs(e.attrCompRatio) + "%ダメージ減少");
 return t;
 }
-function R(t, e) {
+function A(t, e) {
 if (Array.isArray(e[s.EffectConditionType.SPECIFY_BUFF])) {
 t += "\n>" + s.EffectConditionType.SPECIFY_BUFF + "【指定バフ状態時ダメージUP】";
 _.forEach(e[s.EffectConditionType.SPECIFY_BUFF], function(e) {
@@ -13106,7 +13106,7 @@ t += "\n>>【" + e.buffType + "】状態のため " + 100 * e.ratio + "%ダメ�
 }
 return t;
 }
-function A(t, e) {
+function R(t, e) {
 e[s.BuffType.ATK_CHANGE_BY_ELEMENT] && (t += "\n>" + s.BuffType.ATK_CHANGE_BY_ELEMENT + "【属性攻撃力UP】" + 100 * e[s.BuffType.ATK_CHANGE_BY_ELEMENT] + "%");
 if (Array.isArray(e[s.BuffType.LOW_HP_ATK_UP]) && e[s.BuffType.LOW_HP_ATK_UP].length > 0) {
 t += "\n>" + s.BuffType.LOW_HP_ATK_UP + "【HP低いほど攻撃力UP】";
@@ -13133,6 +13133,12 @@ if (Array.isArray(e[s.BuffType.LOW_HP_DEF_UP]) && e[s.BuffType.LOW_HP_DEF_UP].le
 t += "\n>" + s.BuffType.LOW_HP_DEF_UP + "【HP低いほど防御力UP】";
 _.forEach(e[s.BuffType.LOW_HP_DEF_UP], function(e) {
 t += "\n  = " + 100 * e.ratio + "%軽減 " + e.currentHp + " / " + e.maxHp;
+});
+}
+if (Array.isArray(e[s.BuffType.HIGH_HP_DEF_UP]) && e[s.BuffType.HIGH_HP_DEF_UP].length > 0) {
+t += "\n>" + s.BuffType.HIGH_HP_DEF_UP + "【HP高いほど防御力UP】";
+_.forEach(e[s.BuffType.HIGH_HP_DEF_UP], function(e) {
+t += "\n  = " + 100 * e.ratio + "%上昇 " + e.currentHp + " / " + e.maxHp;
 });
 }
 e[s.BuffType.DAMAGE_BARRIER] && (t += "\n>" + s.BuffType.DAMAGE_BARRIER + "【バリア】によってダメージを" + e[s.BuffType.DAMAGE_BARRIER] + "軽減");
@@ -13537,9 +13543,9 @@ var S = Number(u[T]);
 M.getAttribute() !== S && M.getSubAttribute() !== S || l.push(M);
 }
 } else if (t === o.TargetRange.OUR_SIDE_EXCEPT_ME) for (var g in n) {
-var R, A = n[g];
-R = i.isEnemy ? i === A : i.deckUnit.deckPosition === A.deckUnit.deckPosition;
-A.isDead || !A.initComplete || R || l.push(A);
+var A, R = n[g];
+A = i.isEnemy ? i === R : i.deckUnit.deckPosition === R.deckUnit.deckPosition;
+R.isDead || !R.initComplete || A || l.push(R);
 } else if (t === o.TargetRange.ENEMY_SIDE_DEAD_ONE) {
 m = [];
 for (var g in r) (M = r[g]).isDead && M.initComplete && m.push(M);
@@ -13565,19 +13571,19 @@ u[T];
 l.push(i);
 } else if (t === o.TargetRange.ENEMY_SIDE_HIGH_HP) {
 var b = [];
-for (var g in r) (A = r[g]).isDead || !1 === A.initComplete || (b.length < 1 || A.curHp > b[0].curHp ? b = [ A ] : A.curHp === b[0].curHp && b.push(A));
+for (var g in r) (R = r[g]).isDead || !1 === R.initComplete || (b.length < 1 || R.curHp > b[0].curHp ? b = [ R ] : R.curHp === b[0].curHp && b.push(R));
 b.length >= 1 && l.push(b[Math.floor(Math.random() * b.length)]);
 } else if (t === o.TargetRange.ENEMY_SIDE_LOW_HP) {
 b = [];
-for (var g in r) (A = r[g]).isDead || !1 === A.initComplete || (b.length < 1 || A.curHp < b[0].curHp ? b = [ A ] : A.curHp === b[0].curHp && b.push(A));
+for (var g in r) (R = r[g]).isDead || !1 === R.initComplete || (b.length < 1 || R.curHp < b[0].curHp ? b = [ R ] : R.curHp === b[0].curHp && b.push(R));
 b.length >= 1 && l.push(b[Math.floor(Math.random() * b.length)]);
 } else if (t === o.TargetRange.ENEMY_SIDE_HIGH_DEF) {
 b = [];
-for (var g in r) (A = r[g]).isDead || !1 === A.initComplete || (b.length < 1 || A.getDef() > b[0].getDef() ? b = [ A ] : A.getDef() === b[0].getDef() && b.push(A));
+for (var g in r) (R = r[g]).isDead || !1 === R.initComplete || (b.length < 1 || R.getDef() > b[0].getDef() ? b = [ R ] : R.getDef() === b[0].getDef() && b.push(R));
 b.length >= 1 && l.push(b[Math.floor(Math.random() * b.length)]);
 } else if (t === o.TargetRange.ENEMY_SIDE_LOW_DEF) {
 b = [];
-for (var g in r) (A = r[g]).isDead || !1 === A.initComplete || (b.length < 1 || A.getDef() < b[0].getDef() ? b = [ A ] : A.getDef() === b[0].getDef() && b.push(A));
+for (var g in r) (R = r[g]).isDead || !1 === R.initComplete || (b.length < 1 || R.getDef() < b[0].getDef() ? b = [ R ] : R.getDef() === b[0].getDef() && b.push(R));
 b.length >= 1 && l.push(b[Math.floor(Math.random() * b.length)]);
 } else t !== o.TargetRange.ME_AND_ENEMY_SIDE_HIGH_HP && t !== o.TargetRange.ME_AND_ENEMY_SIDE_LOW_HP && t !== o.TargetRange.ME_AND_ENEMY_SIDE_HIGH_DEF && t !== o.TargetRange.ME_AND_ENEMY_SIDE_LOW_DEF || i.isDead || l.push(i);
 return l;
@@ -13617,10 +13623,10 @@ var l = t[c].getTargetWeight(e);
 o.push(l);
 }
 for (var u = 0; u < i && !(o.length <= 0); u++) {
-var h = t[_ = this.getRandomIdxFromChanceList(o)];
+var h = t[m = this.getRandomIdxFromChanceList(o)];
 r.push(h);
-t.splice(_, 1);
-o.splice(_, 1);
+t.splice(m, 1);
+o.splice(m, 1);
 }
 var d = [];
 for (var c in t) {
@@ -13635,13 +13641,13 @@ o.push(l);
 }
 for (var c in r) {
 if (o.length <= 0) break;
-var m = r[c];
-if (!(this.getAttributeRatio(a, n, m.getAttribute()) > 0 || m.getTargetWeight(e) > s.BASE_TARGETING_WEIGHT)) {
-var _;
-h = d[_ = this.getRandomIdxFromChanceList(o)];
+var _ = r[c];
+if (!(this.getAttributeRatio(a, n, _.getAttribute()) > 0 || _.getTargetWeight(e) > s.BASE_TARGETING_WEIGHT)) {
+var m;
+h = d[m = this.getRandomIdxFromChanceList(o)];
 r[c] = h;
-d.splice(_, 1);
-o.splice(_, 1);
+d.splice(m, 1);
+o.splice(m, 1);
 }
 }
 return r;
@@ -13892,16 +13898,16 @@ for (var h in u) {
 var d = u[h];
 if (h === o) {
 var p = d.events;
-for (var m in p) "evt_damage" === (f = p[m]).name && (l >= (E = parseInt(f.string)) ? c.push(E) : l > 0 && c.push(l));
+for (var _ in p) "evt_damage" === (f = p[_]).name && (l >= (E = parseInt(f.string)) ? c.push(E) : l > 0 && c.push(l));
 }
 }
 t.nAttackDamageRatioList = c;
-var _ = t.mySkill;
-if (_) {
+var m = t.mySkill;
+if (m) {
 c = [];
 l = 100;
-n = _.getHitEffectName();
-o = t.getHitEffectAniNameFromMultiple(_);
+n = m.getHitEffectName();
+o = t.getHitEffectAniNameFromMultiple(m);
 cc.log(n);
 cc.log(o);
 var g = this.getRefName(t.getId(), n);
@@ -13914,9 +13920,9 @@ for (var h in u) {
 d = u[h];
 if (h === o) {
 p = d.events;
-for (var m in p) {
+for (var _ in p) {
 var f;
-if ("evt_damage" === (f = p[m]).name) {
+if ("evt_damage" === (f = p[_]).name) {
 var E;
 l >= (E = parseInt(f.string)) ? c.push(E) : l > 0 && c.push(l);
 }
@@ -14123,12 +14129,12 @@ var e = 0;
 t === o.GameResult.PLAYER_WIN ? e = 1 : t === o.GameResult.ENEMY_WIN || t === o.GameResult.DRAW ? e = 2 : cc.log("not exist result");
 var i = [], n = this.getUnitList(!1), r = 100, s = 100, c = 100;
 for (var l in n) {
-var p = n[l], m = p.deckUnit.mainChara.getCharaterModel().getCharacterCd();
+var p = n[l], _ = p.deckUnit.mainChara.getCharaterModel().getCharacterCd();
 if (!p.isDead) {
-var _ = p.deckUnit.supportChara;
-i.push(m);
-if (_) {
-var g = _.getCharaterModel().getCharacterCd();
+var m = p.deckUnit.supportChara;
+i.push(_);
+if (m) {
+var g = m.getCharaterModel().getCharacterCd();
 i.push(g);
 }
 }
@@ -14139,7 +14145,7 @@ E.type === o.BuffType.ITEM_DROP_RATE_UP ? r += E.power : E.type === o.BuffType.G
 }
 var C = i.join(","), T = 0, S = a.curActionData;
 S && S.attacker && (T = !1 === S.attacker.isEnemy && S.commandType === o.CommandType.USE_SKILL ? 1 : 0);
-var R = {
+var A = {
 dropDestination: u.getUserPref(h.PREF_KEY.DROP_EQUIPMENT_DESTINATION, h.USER_PREF_GET_TYPE.INTEGER, d.QUEST_DROP_EQUIPMENT_DESTINATION_TYPE.ONLY_UNIQUE_ON_HAND),
 commonAutoSell: u.getUserPref(h.PREF_KEY.DROP_COMMON_EQUIPMENT_AUTO_SELL, h.USER_PREF_GET_TYPE.BOOLEAN, !1)
 };
@@ -14155,7 +14161,7 @@ allAttackCount: a.playerAllAttackCount,
 totalHitCount: a.playerTotalHitCount,
 totalDamageGiven: Math.floor(a.playerTotalDamageGiven),
 totalDamageTaken: Math.floor(a.playerTotalDamageTaken),
-dropSetting: R,
+dropSetting: A,
 bossLatestHp: a.bossData ? a.bossData.latestHp : 0,
 itemDropRate: r,
 goldDropRate: s,
@@ -14490,7 +14496,7 @@ cc._RF.pop();
 BattleMonsterUnit: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "fbc3cY23G1ItYaXbhAEGJK0", "BattleMonsterUnit");
-var a = t("BattleData"), n = t("GameEffectQueue").GameEffectQueue, o = t("GameEffectQueue").EffectQuery, r = t("GameEffectQueue").EffectData, s = t("CommonFunction"), c = t("BattleMonsterModel"), l = t("BattleNormalAttack"), u = t("BattleFunction"), h = t("BattleConstants"), d = t("EnumTypes"), p = t("BattleUnit"), m = t("GameConst"), _ = t("MemorialConst"), g = t("BattleSkill"), f = t("BattleAbility"), E = t("MemoryManager"), C = cc.Class({
+var a = t("BattleData"), n = t("GameEffectQueue").GameEffectQueue, o = t("GameEffectQueue").EffectQuery, r = t("GameEffectQueue").EffectData, s = t("CommonFunction"), c = t("BattleMonsterModel"), l = t("BattleNormalAttack"), u = t("BattleFunction"), h = t("BattleConstants"), d = t("EnumTypes"), p = t("BattleUnit"), _ = t("GameConst"), m = t("MemorialConst"), g = t("BattleSkill"), f = t("BattleAbility"), E = t("MemoryManager"), C = t("CheckTargetTriggerAbilityUtil").TriggeredAbilitiesResponseByRole, T = cc.Class({
 extends: p,
 properties: {
 battleMonsterModel: {
@@ -14586,7 +14592,7 @@ return !1;
 },
 isTrialBattle: function() {
 var t = u.getStageData().getCategory();
-return !!t && t === m.WORLD_CATEGORY.TRIAL_EVENT;
+return !!t && t === _.WORLD_CATEGORY.TRIAL_EVENT;
 },
 getAttribute: function() {
 return this.battleMonsterModel.getAttribute();
@@ -14692,37 +14698,68 @@ i.addAction(new r(n, a.GM.gameRoot.poolManager.playAbilityShow.bind(a.GM.gameRoo
 canUseSkill: function(t) {
 return !!(t && this.curSkillRate >= h.CANUSESKILL_SKILLRATE);
 },
-checkTriggerInvoke: function(t, e, i, n) {
-var o = !1;
+checkTriggerInvoke: function(t, e, i, n, o) {
+var r = !1;
 arguments[1] || (e = null);
 arguments[2] || (i = !0);
-var r = a.GM;
+arguments[3] || (n = null);
+var s = a.GM;
 if (!this.isDead) {
-for (var s = 0; s < this.battleAbilityMainList.length; s++) if (r.abilityController.checkAbility_inAction(this, this.battleAbilityMainList[s], t, e, n)) {
+if (o) {
+if (!o.hasTriggered) return r;
+if (o.triggerdAbilityMain) {
+var c = !0, l = !1, u = void 0;
+try {
+for (var h, d = o.triggerdAbilityMain[Symbol.iterator](); !(c = (h = d.next()).done); c = !0) {
+var p = h.value;
+if (s.abilityController.checkAbility_inAction(this, p, t, e, n)) {
 cc.log("main checkAbility_inAction   return true  timing :" + t);
-a.GM.abilityController.excuteAbility(this, this.battleAbilityMainList[s], void 0, i, t);
-o = !0;
+a.GM.abilityController.excuteAbility(this, p, void 0, i, t);
+r = !0;
 }
-return o;
 }
+} catch (t) {
+l = !0;
+u = t;
+} finally {
+try {
+!c && d.return && d.return();
+} finally {
+if (l) throw u;
+}
+}
+}
+return r;
+}
+for (var _ = 0; _ < this.battleAbilityMainList.length; _++) if (s.abilityController.checkAbility_inAction(this, this.battleAbilityMainList[_], t, e, n)) {
+cc.log("main checkAbility_inAction   return true  timing :" + t);
+a.GM.abilityController.excuteAbility(this, this.battleAbilityMainList[_], void 0, i, t);
+r = !0;
+}
+return r;
+}
+},
+_checkTargetTriggerHelper: function(t) {
+var e = this.checkTargetTriggerStatusHelperDetailed(this.battleAbilityMainList, t);
+return new C(e.hasTriggered, e.triggeredAbilities, null);
 },
 checkTargetOnAttackCondition: function(t, e) {
-if (!t) return !1;
-for (var i = a.GM, n = 0; n < this.battleAbilityMainList.length; n++) if (i.abilityController.checkTargetOnAttackCondition(t, e, this.battleAbilityMainList[n])) return !0;
-return !1;
+return !!t && this._checkTargetTriggerHelper(function(i) {
+return a.GM.abilityController.checkTargetOnAttackCondition(t, e, i);
+});
 },
 checkTargetOnAttackGoodCondition: function(t, e) {
-if (!t) return !1;
-for (var i = a.GM, n = 0; n < this.battleAbilityMainList.length; n++) if (i.abilityController.checkTargetOnAttackGoodCondition(t, e, this.battleAbilityMainList[n])) return !0;
-return !1;
+return !!t && this._checkTargetTriggerHelper(function(i) {
+return a.GM.abilityController.checkTargetOnAttackGoodCondition(t, e, i);
+});
 },
 checkTargetHpRatio: function(t, e) {
-if (!t) return !1;
-for (var i = a.GM, n = 0; n < this.battleAbilityMainList.length; n++) if (i.abilityController.checkTargetHpRatio(t, e, this.battleAbilityMainList[n])) return !0;
-return !1;
+return !!t && this._checkTargetTriggerHelper(function(i) {
+return a.GM.abilityController.checkTargetHpRatio(t, e, i);
+});
 },
 getUnisonType: function() {
-return _.INVALID_UNISON_TYPE;
+return m.INVALID_UNISON_TYPE;
 },
 isWaitingRage: function() {
 return !1;
@@ -14731,7 +14768,7 @@ isWaitingBeat: function() {
 return !1;
 }
 });
-e.exports = C;
+e.exports = T;
 cc._RF.pop();
 }, {
 BattleAbility: "BattleAbility",
@@ -14742,6 +14779,7 @@ BattleMonsterModel: "BattleMonsterModel",
 BattleNormalAttack: "BattleNormalAttack",
 BattleSkill: "BattleSkill",
 BattleUnit: "BattleUnit",
+CheckTargetTriggerAbilityUtil: "CheckTargetTriggerAbilityUtil",
 CommonFunction: "CommonFunction",
 EnumTypes: "EnumTypes",
 GameConst: "GameConst",
@@ -15638,7 +15676,7 @@ return i;
 }
 return Array.from(t);
 }
-var n = t("BattleUnit"), o = t("BattlePlayerUnit"), r = t("EnumTypes").UnitType, s = t("GameEffectQueue").GameEffectQueue, c = t("CharacterUtils"), l = t("UserPrefConst"), u = t("CharacterConst"), h = t("DeckConst"), d = t("BattleData"), p = t("GameEffectQueue").EffectQuery, m = t("GameEffectQueue").EffectData, g = t("CommonFunction"), f = t("EnumTypes"), E = t("Buff"), C = t("BattleFunction"), T = t("BattleConstants"), S = t("MemoryManager"), R = t("BattleAbility"), A = cc.Class({
+var n = t("BattleUnit"), o = t("BattlePlayerUnit"), r = t("EnumTypes").UnitType, s = t("GameEffectQueue").GameEffectQueue, c = t("CharacterUtils"), l = t("UserPrefConst"), u = t("CharacterConst"), h = t("DeckConst"), d = t("BattleData"), p = t("GameEffectQueue").EffectQuery, m = t("GameEffectQueue").EffectData, g = t("CommonFunction"), f = t("EnumTypes"), E = t("Buff"), C = t("BattleFunction"), T = t("BattleConstants"), S = t("MemoryManager"), A = t("BattleAbility"), R = cc.Class({
 extends: n,
 properties: {
 LinkUnits: {
@@ -15860,7 +15898,7 @@ ability: e
 var e = null;
 this.deckUnit.supportChara && (e = this.deckUnit.supportChara.getAbilityData());
 if (e) {
-var i = new R(this);
+var i = new A(this);
 i.initWithObjectData(e);
 this.battleAbilitySupportList = i;
 } else {
@@ -15884,7 +15922,7 @@ this.battleAbilitySupportList = [];
 if (t) {
 var e = t.getAbilityGroupId(), i = t.getAvailableAbilityId(e, u.SUB_ABILITY_INDEX);
 if (i) for (var a = 0; a < i.length; a++) {
-var n = new R(this);
+var n = new A(this);
 n.initWithCharacterModel(i[a], t);
 this.battleAbilitySupportList.push(n);
 }
@@ -15897,7 +15935,7 @@ var e = _.map(t.getMemorialMainMaster().getMemorialAbilityGroupMasterArray(), fu
 return t.getAbilityMainMaster();
 });
 if (e && e.length > 0) for (var i = 0; i < e.length; i++) {
-var a = new R(this);
+var a = new A(this);
 a.initWithMemorialAbilityMain(e[i], t.getRarity());
 this.battleAbilityMemorialList.push(a);
 }
@@ -16116,40 +16154,89 @@ n.skillRate = this.curSkillRate;
 i.addAction(new m(n, e.playSetSkillRate.bind(e)));
 t.addQuery(i);
 },
-checkTriggerInvoke: function(t, e, i, a) {
-var n = !1;
+checkTriggerInvoke: function(t, e, i, a, n) {
+var o = !1;
 arguments[1] || (e = null);
 arguments[2] || (i = !0);
-var o = d.GM;
+arguments[3] || (a = null);
+var r = d.GM;
 if (!this.isDead) {
-for (var r = 0; r < this.battleAbilityMainList.length; r++) if (o.abilityController.checkAbility_inAction(this, this.battleAbilityMainList[r], t, e) || t === f.TriggerType.ON_W_UNIT_SWITCH && this.battleAbilityMainList[r].getBattleActionList()[0].getEndType() === f.BuffEndType.SWITCH_W_UNIT) {
+if (n) {
+if (!n.hasTriggered) return o;
+if (n.triggerdAbilityMain) {
+var s = !0, c = !1, l = void 0;
+try {
+for (var u, p = n.triggerdAbilityMain[Symbol.iterator](); !(s = (u = p.next()).done); s = !0) {
+var _ = u.value;
+if (r.abilityController.checkAbility_inAction(this, _, t, e, a)) {
 cc.log("main checkAbility_inAction   return true  timing :" + t);
-d.GM.abilityController.excuteAbility(this, this.battleAbilityMainList[r], h.ROLE_TYPE.MAIN, i, t);
-n = !0;
+d.GM.abilityController.excuteAbility(this, _, h.ROLE_TYPE.MAIN, i, t);
+o = !0;
 }
-if (t === f.TriggerType.ON_W_UNIT_SWITCH) return n;
+}
+} catch (t) {
+c = !0;
+l = t;
+} finally {
+try {
+!s && p.return && p.return();
+} finally {
+if (c) throw l;
+}
+}
+}
+if (n.triggerdAbilitySupport) {
+var m = !0, g = !1, E = void 0;
+try {
+for (var C, T = n.triggerdAbilitySupport[Symbol.iterator](); !(m = (C = T.next()).done); m = !0) {
+_ = C.value;
+if (r.abilityController.checkAbility_inAction(this, _, t, e, a)) {
+cc.log("main checkAbility_inAction   return true  timing :" + t);
+d.GM.abilityController.excuteAbility(this, _, h.ROLE_TYPE.SUPPORT, i, t);
+o = !0;
+}
+}
+} catch (t) {
+g = !0;
+E = t;
+} finally {
+try {
+!m && T.return && T.return();
+} finally {
+if (g) throw E;
+}
+}
+}
+return o;
+}
+for (var S = 0; S < this.battleAbilityMainList.length; S++) if (r.abilityController.checkAbility_inAction(this, this.battleAbilityMainList[S], t, e) || t === f.TriggerType.ON_W_UNIT_SWITCH && this.battleAbilityMainList[S].getBattleActionList()[0].getEndType() === f.BuffEndType.SWITCH_W_UNIT) {
+cc.log("main checkAbility_inAction   return true  timing :" + t);
+d.GM.abilityController.excuteAbility(this, this.battleAbilityMainList[S], h.ROLE_TYPE.MAIN, i, t);
+o = !0;
+}
+if (t === f.TriggerType.ON_W_UNIT_SWITCH) return o;
 if (this.deckUnit.supportChara) {
 cc.log("hasSupport");
-for (var s = 0; s < this.battleAbilitySupportList.length; s++) if (o.abilityController.checkAbility_inAction(this, this.battleAbilitySupportList[s], t, e)) {
+for (var A = 0; A < this.battleAbilitySupportList.length; A++) if (r.abilityController.checkAbility_inAction(this, this.battleAbilitySupportList[A], t, e)) {
 cc.log("support checkAbility_inAction   return true  timing :" + t);
-d.GM.abilityController.excuteAbility(this, this.battleAbilitySupportList[s], h.ROLE_TYPE.SUPPORT, i, t);
-n = !0;
+d.GM.abilityController.excuteAbility(this, this.battleAbilitySupportList[A], h.ROLE_TYPE.SUPPORT, i, t);
+o = !0;
 }
 }
 if (this.deckUnit.memorial) {
 cc.log("hasMemorial");
 cc.log("this.battleAbilityMemorialList", this.battleAbilityMemorialList);
-for (var c = 0; c < this.battleAbilityMemorialList.length; c++) if (o.abilityController.checkAbility_inAction(this, this.battleAbilityMemorialList[c], t, e)) {
+for (var R = 0; R < this.battleAbilityMemorialList.length; R++) if (r.abilityController.checkAbility_inAction(this, this.battleAbilityMemorialList[R], t, e)) {
 cc.log("memorial checkAbility_inAction   return true  timing :" + t);
-d.GM.abilityController.excuteAbility(this, this.battleAbilityMemorialList[c], h.ROLE_TYPE.MAIN, i, t);
-n = !0;
+d.GM.abilityController.excuteAbility(this, this.battleAbilityMemorialList[R], h.ROLE_TYPE.MAIN, i, t);
+o = !0;
 }
 }
-if (o.equipmentController.checkEquipmentTriggerInAction(this, t, e)) {
+if (r.equipmentController.checkEquipmentTriggerInAction(this, t, e)) {
 cc.log("checkEquipmentTriggerInAction   return true    timing :" + t);
-n = !0;
+o = !0;
 }
-return n;
+return o;
 }
 },
 checkTargetOnAttackCondition: function(t, e) {
@@ -16260,6 +16347,8 @@ case f.BuffType.ATK_CHANGE_STOCKABEL:
 case f.BuffType.DEF_CHANGE_STOCKABLE:
 case f.BuffType.LOW_HP_ATK_UP:
 case f.BuffType.LOW_HP_DEF_UP:
+case f.BuffType.HIGH_HP_ATK_UP:
+case f.BuffType.HIGH_HP_DEF_UP:
 case f.BuffType.PLUS_UNISON_ATTACK_CHANCE:
 case f.BuffType.PLUS_CAST_BAD_CONDITION_CHANCE:
 case f.BuffType.RECOVERY_POWER_UP:
@@ -16486,11 +16575,11 @@ this.thumbnailAvatar.node.color = new cc.Color(255, 255, 255);
 this.thumbnailAtlas && (this.thumbnailAtlas.node.color = new cc.Color(255, 255, 255));
 this.unitController.cardEffectAnm.play("Revive_Anim");
 t.opacity = 0;
-var a = T.W_UNIT_SWITCH_DURATION / d.cur_GameSpeed, n = .25 * a, o = .75 * a, r = cc.moveTo(a / 2, t.position.add(cc.v2(100, 0))).easing(cc.easeSineOut()), s = cc.moveTo(a / 2, t.position).easing(cc.easeSineIn()), c = cc.fadeIn(n), l = cc.moveTo(a / 2, e.position.add(cc.v2(-100, 0))).easing(cc.easeSineOut()), u = cc.moveTo(a / 2, e.position).easing(cc.easeSineIn()), h = cc.fadeOut(o), p = cc.spawn(c, r), m = s, _ = l, g = cc.spawn(h, u), f = cc.callFunc(function() {
+var a = T.W_UNIT_SWITCH_DURATION / d.cur_GameSpeed, n = .25 * a, o = .75 * a, r = cc.moveTo(a / 2, t.position.add(cc.v2(100, 0))).easing(cc.easeSineOut()), s = cc.moveTo(a / 2, t.position).easing(cc.easeSineIn()), c = cc.fadeIn(n), l = cc.moveTo(a / 2, e.position.add(cc.v2(-100, 0))).easing(cc.easeSineOut()), u = cc.moveTo(a / 2, e.position).easing(cc.easeSineIn()), h = cc.fadeOut(o), p = cc.spawn(c, r), _ = s, m = l, g = cc.spawn(h, u), f = cc.callFunc(function() {
 e.zIndex = t.zIndex - 1;
-}), E = cc.sequence(_, f, g, cc.callFunc(function() {
+}), E = cc.sequence(m, f, g, cc.callFunc(function() {
 e.destroy();
-})), C = cc.sequence(p, m, cc.callFunc(function() {
+})), C = cc.sequence(p, _, cc.callFunc(function() {
 i && i();
 }));
 t.runAction(C);
@@ -16524,7 +16613,7 @@ checkWUnit: function() {
 return !0;
 }
 });
-e.exports = A;
+e.exports = R;
 cc._RF.pop();
 }, {
 BattleAbility: "BattleAbility",
@@ -16598,7 +16687,7 @@ BattlePlayerUnit: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "d59a9YegvBBI5NpTdzbWVh9", "BattlePlayerUnit");
 t("Singleton");
-var a = t("BattleDeckUnit"), n = t("BattleData"), o = t("GameEffectQueue").GameEffectQueue, r = t("GameEffectQueue").EffectQuery, s = t("GameEffectQueue").EffectData, c = t("CommonFunction"), l = t("EnumTypes"), u = t("Buff"), h = t("BattleSkill"), d = t("BattleAbility"), p = t("BattleNormalAttack"), m = t("CharacterNormalAttackModel"), g = t("BattleFunction"), f = t("BattleConstants"), E = t("BattleUnit"), C = t("CharacterConst"), T = t("DeckConst"), S = t("MemoryManager"), R = t("BattleResourceFunction"), A = cc.Class({
+var a = t("BattleDeckUnit"), n = t("BattleData"), o = t("GameEffectQueue").GameEffectQueue, r = t("GameEffectQueue").EffectQuery, s = t("GameEffectQueue").EffectData, c = t("CommonFunction"), l = t("EnumTypes"), u = t("Buff"), h = t("BattleSkill"), d = t("BattleAbility"), p = t("BattleNormalAttack"), m = t("CharacterNormalAttackModel"), g = t("BattleFunction"), f = t("BattleConstants"), E = t("BattleUnit"), C = t("CharacterConst"), T = t("DeckConst"), S = t("MemoryManager"), A = t("BattleResourceFunction"), R = t("CheckTargetTriggerAbilityUtil").TriggeredAbilitiesResponseByRole, M = cc.Class({
 extends: E,
 properties: {
 deckUnit: {
@@ -16922,58 +17011,113 @@ o.skillRate = this.curSkillRate;
 i.addAction(new s(o, e.playSetSkillRate.bind(e)));
 t.addQuery(i);
 },
-checkTriggerInvoke: function(t, e, i) {
-var a = !1;
+checkTriggerInvoke: function(t, e, i, a, o) {
+var r = !1;
 arguments[1] || (e = null);
 arguments[2] || (i = !0);
-var o = n.GM;
+arguments[3] || (a = null);
+var s = n.GM;
 if (!this.isDead) {
-for (var r = 0; r < this.battleAbilityMainList.length; r++) if (o.abilityController.checkAbility_inAction(this, this.battleAbilityMainList[r], t, e)) {
+if (o) {
+if (!o.hasTriggered) return r;
+if (o.triggerdAbilityMain) {
+var c = !0, l = !1, u = void 0;
+try {
+for (var h, d = o.triggerdAbilityMain[Symbol.iterator](); !(c = (h = d.next()).done); c = !0) {
+var p = h.value;
+if (s.abilityController.checkAbility_inAction(this, p, t, e, a)) {
 cc.log("main checkAbility_inAction   return true  timing :" + t);
-n.GM.abilityController.excuteAbility(this, this.battleAbilityMainList[r], T.ROLE_TYPE.MAIN, i, t);
-a = !0;
+n.GM.abilityController.excuteAbility(this, p, T.ROLE_TYPE.MAIN, i, t);
+r = !0;
+}
+}
+} catch (t) {
+l = !0;
+u = t;
+} finally {
+try {
+!c && d.return && d.return();
+} finally {
+if (l) throw u;
+}
+}
+}
+if (o.triggerdAbilitySupport) {
+var _ = !0, m = !1, g = void 0;
+try {
+for (var f, E = o.triggerdAbilitySupport[Symbol.iterator](); !(_ = (f = E.next()).done); _ = !0) {
+p = f.value;
+if (s.abilityController.checkAbility_inAction(this, p, t, e, a)) {
+cc.log("main checkAbility_inAction   return true  timing :" + t);
+n.GM.abilityController.excuteAbility(this, p, T.ROLE_TYPE.SUPPORT, i, t);
+r = !0;
+}
+}
+} catch (t) {
+m = !0;
+g = t;
+} finally {
+try {
+!_ && E.return && E.return();
+} finally {
+if (m) throw g;
+}
+}
+}
+return r;
+}
+for (var C = 0; C < this.battleAbilityMainList.length; C++) if (s.abilityController.checkAbility_inAction(this, this.battleAbilityMainList[C], t, e)) {
+cc.log("main checkAbility_inAction   return true  timing :" + t);
+n.GM.abilityController.excuteAbility(this, this.battleAbilityMainList[C], T.ROLE_TYPE.MAIN, i, t);
+r = !0;
 }
 if (this.deckUnit.supportChara) {
 cc.log("hasSupport");
-for (var s = 0; s < this.battleAbilitySupportList.length; s++) if (o.abilityController.checkAbility_inAction(this, this.battleAbilitySupportList[s], t, e)) {
+for (var S = 0; S < this.battleAbilitySupportList.length; S++) if (s.abilityController.checkAbility_inAction(this, this.battleAbilitySupportList[S], t, e)) {
 cc.log("support checkAbility_inAction   return true  timing :" + t);
-n.GM.abilityController.excuteAbility(this, this.battleAbilitySupportList[s], T.ROLE_TYPE.SUPPORT, i, t);
-a = !0;
+n.GM.abilityController.excuteAbility(this, this.battleAbilitySupportList[S], T.ROLE_TYPE.SUPPORT, i, t);
+r = !0;
 }
 }
 if (this.deckUnit.memorial) {
 cc.log("hasMemorial");
 cc.log("this.battleAbilityMemorialList", this.battleAbilityMemorialList);
-for (var c = 0; c < this.battleAbilityMemorialList.length; c++) if (o.abilityController.checkAbility_inAction(this, this.battleAbilityMemorialList[c], t, e)) {
+for (var A = 0; A < this.battleAbilityMemorialList.length; A++) if (s.abilityController.checkAbility_inAction(this, this.battleAbilityMemorialList[A], t, e)) {
 cc.log("memorial checkAbility_inAction   return true  timing :" + t);
-n.GM.abilityController.excuteAbility(this, this.battleAbilityMemorialList[c], T.ROLE_TYPE.MAIN, i, t);
-a = !0;
+n.GM.abilityController.excuteAbility(this, this.battleAbilityMemorialList[A], T.ROLE_TYPE.MAIN, i, t);
+r = !0;
 }
 }
-if (o.equipmentController.checkEquipmentTriggerInAction(this, t, e)) {
+if (s.equipmentController.checkEquipmentTriggerInAction(this, t, e)) {
 cc.log("checkEquipmentTriggerInAction   return true    timing :" + t);
-a = !0;
+r = !0;
 }
-return a;
+return r;
 }
+},
+_checkTargetTriggerHelper: function(t) {
+var e = this.checkTargetTriggerStatusHelperDetailed(this.battleAbilityMainList, t), i = new R(e.hasTriggered, e.triggeredAbilities, null);
+if (this.deckUnit && this.deckUnit.supportChara) {
+var a = this.checkTargetTriggerStatusHelperDetailed(this.battleAbilitySupportList, t);
+i.hasTriggered |= a.hasTriggered;
+i.triggerdAbilitySupport = a.triggeredAbilities;
+}
+return i;
 },
 checkTargetOnAttackCondition: function(t, e) {
-if (!t) return !1;
-for (var i = n.GM, a = 0; a < this.battleAbilityMainList.length; a++) if (i.abilityController.checkTargetOnAttackCondition(t, e, this.battleAbilityMainList[a])) return !0;
-if (this.deckUnit.supportChara) for (var o = 0; o < this.battleAbilitySupportList.length; o++) if (i.abilityController.checkTargetOnAttackCondition(t, e, this.battleAbilitySupportList[o])) return !0;
-return !1;
+return !!t && this._checkTargetTriggerHelper(function(i) {
+return n.GM.abilityController.checkTargetOnAttackCondition(t, e, i);
+});
 },
 checkTargetOnAttackGoodCondition: function(t, e) {
-if (!t) return !1;
-for (var i = n.GM, a = 0; a < this.battleAbilityMainList.length; a++) if (i.abilityController.checkTargetOnAttackGoodCondition(t, e, this.battleAbilityMainList[a])) return !0;
-if (this.deckUnit.supportChara) for (var o = 0; o < this.battleAbilitySupportList.length; o++) if (i.abilityController.checkTargetOnAttackGoodCondition(t, e, this.battleAbilitySupportList[o])) return !0;
-return !1;
+return !!t && this._checkTargetTriggerHelper(function(i) {
+return n.GM.abilityController.checkTargetOnAttackGoodCondition(t, e, i);
+});
 },
 checkTargetHpRatio: function(t, e) {
-if (!t) return !1;
-for (var i = n.GM, a = 0; a < this.battleAbilityMainList.length; a++) if (i.abilityController.checkTargetHpRatio(t, e, this.battleAbilityMainList[a])) return !0;
-if (this.deckUnit.supportChara) for (var o = 0; o < this.battleAbilitySupportList.length; o++) if (i.abilityController.checkTargetHpRatio(t, e, this.battleAbilitySupportList[o])) return !0;
-return !1;
+return !!t && this._checkTargetTriggerHelper(function(i) {
+return n.GM.abilityController.checkTargetHpRatio(t, e, i);
+});
 },
 makeBattleTransactionData: function() {
 var t = {};
@@ -17060,15 +17204,15 @@ u.addAction(new s(d, n.GM.gameRoot.poolManager.playUnisonCutin.bind(n.GM.gameRoo
 a.addQuery(u);
 var p = n.GM.actionController.checkCriticalByUnison(this);
 u = new r();
-var m = {}, _ = this.deckUnit.supportChara.getNormalAttackData().getHitEffectName();
-m.resourceName = g.getRefName(this.deckUnit.supportChara.getCharaId(), _);
-m.animationName = this.deckUnit.supportChara.getNormalAttackData().getHitEffectAniName();
-for (var E = R.isMemorialUnisonAttack(this, !0), C = 0; C < e.length; C++) {
+var _ = {}, m = this.deckUnit.supportChara.getNormalAttackData().getHitEffectName();
+_.resourceName = g.getRefName(this.deckUnit.supportChara.getCharaId(), m);
+_.animationName = this.deckUnit.supportChara.getNormalAttackData().getHitEffectAniName();
+for (var E = A.isMemorialUnisonAttack(this, !0), C = 0; C < e.length; C++) {
 var T;
 T = E ? t.power + this.getSupportSubAttributeAtk() : this.deckUnit.supportChara.getCharaterModel().getAtk() + this.getSupportSubAttributeAtk();
-var S = e[C].getDef(), A = g.caluculateNormalAttackDamage(T, S, p), M = f.UNISON_ATTACK_BASE_RATIO, b = M + g.getAttributeRatio(this.deckUnit.supportChara.getCharaterModel().getAttribute(), this.deckUnit.supportChara.getCharaterModel().getSubAttribute(), e[C].getAttribute());
-A = parseInt(A * b);
-A = parseInt(A * f.UNISON_ATTACK_DAMAGE_RATIO);
+var S = e[C].getDef(), R = g.caluculateNormalAttackDamage(T, S, p), M = f.UNISON_ATTACK_BASE_RATIO, b = M + g.getAttributeRatio(this.deckUnit.supportChara.getCharaterModel().getAttribute(), this.deckUnit.supportChara.getCharaterModel().getSubAttribute(), e[C].getAttribute());
+R = parseInt(R * b);
+R = parseInt(R * f.UNISON_ATTACK_DAMAGE_RATIO);
 for (var I = {
 plusRate: 0
 }, P = Array.from(this.buffList), y = 0; y < P.length; y++) {
@@ -17076,13 +17220,13 @@ P[y].OnExecuteUnison(I);
 }
 I.plusRate += this._getUnisonAttackPlusPowerBySupportEquipment();
 var v = 1 + I.plusRate / 100;
-A = parseInt(A * v);
+R = parseInt(R * v);
 var N = l.DamageType.NONE;
 b < M ? N = l.DamageType.RESIST : b > M && (N = l.DamageType.WEAK);
-A = c.clamp(A, 1, A);
+R = c.clamp(R, 1, R);
 var L = {
 query: u,
-damage: A = e[C].checkImmortal(A),
+damage: R = e[C].checkImmortal(R),
 damageType: N,
 isCritical: p,
 isRandomPosition: !1,
@@ -17092,7 +17236,7 @@ curActionData: t
 e[C].decreaseHp(L);
 L.currentHp = e[C].curHp;
 e[C].processDamageShow(L);
-u.addAction(new s(m, e[C].unitController.playSpineOnNode.bind(e[C].unitController)));
+u.addAction(new s(_, e[C].unitController.playSpineOnNode.bind(e[C].unitController)));
 }
 this.tryIncrementTrialMissionCount(t);
 a.addQuery(u);
@@ -17120,7 +17264,7 @@ checkWUnit: function() {
 return this.getCharaterModel().checkWUnit();
 }
 });
-e.exports = A;
+e.exports = M;
 cc._RF.pop();
 }, {
 BattleAbility: "BattleAbility",
@@ -17135,6 +17279,7 @@ BattleUnit: "BattleUnit",
 Buff: "Buff",
 CharacterConst: "CharacterConst",
 CharacterNormalAttackModel: "CharacterNormalAttackModel",
+CheckTargetTriggerAbilityUtil: "CheckTargetTriggerAbilityUtil",
 CommonFunction: "CommonFunction",
 DeckConst: "DeckConst",
 EnumTypes: "EnumTypes",
@@ -17206,7 +17351,7 @@ BattleConstants: "BattleConstants"
 BattleResultSubRoot: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "e43e91uX95Baou5mwMFXNZV", "BattleResultSubRoot");
-var a = t("BattleData"), n = t("BattleFunction"), o = t("Singleton"), r = t("GameConst"), s = t("ItemConst"), c = t("BattleBossFunction"), l = t("CharacterUtils"), u = t("EquipmentUtils"), h = t("EnumTypes"), d = t("EventUtils"), p = t("EventQuestConst"), m = t("LocalDataConst"), g = t("QuestConst"), f = t("CommonButton"), E = t("Async"), C = t("ResultPlayerRankView"), T = t("ResultDropItemWindow"), S = t("ResultEventPointWindow"), R = t("BattleConstants"), A = t("QuestUtils"), M = t("TutorialUtils"), b = t("ResultSubMissionStarView"), I = t("PopupUtils"), P = t("ResourceUtils"), y = t("ExtensionAdvUtils"), v = t("QuestConditionUtils"), N = t("ShopUtils");
+var a = t("BattleData"), n = t("BattleFunction"), o = t("Singleton"), r = t("GameConst"), s = t("ItemConst"), c = t("BattleBossFunction"), l = t("CharacterUtils"), u = t("EquipmentUtils"), h = t("EnumTypes"), d = t("EventUtils"), p = t("EventQuestConst"), m = t("LocalDataConst"), g = t("QuestConst"), f = t("CommonButton"), E = t("Async"), C = t("ResultPlayerRankView"), T = t("ResultDropItemWindow"), S = t("ResultEventPointWindow"), A = t("BattleConstants"), R = t("QuestUtils"), M = t("TutorialUtils"), b = t("ResultSubMissionStarView"), I = t("PopupUtils"), P = t("ResourceUtils"), y = t("ExtensionAdvUtils"), v = t("QuestConditionUtils"), N = t("ShopUtils");
 cc.Class({
 extends: cc.Component,
 properties: {
@@ -17263,7 +17408,7 @@ this._battleUnitList = n.getUnitList(!1);
 _.forEach(this._battleUnitList, function(t) {
 t.removeAllBuffAnimation();
 });
-this._worldCategory = A.getWorldMasterByStageId(a.selectedQuestModel.getStageId()).getCategory();
+this._worldCategory = R.getWorldMasterByStageId(a.selectedQuestModel.getStageId()).getCategory();
 this._createCharacterExpView();
 this._createAddEventItem();
 this._createAddEventFriendshipItem();
@@ -17384,7 +17529,7 @@ for (var e = this.updateCallbacks.length - 1; e >= 0; e -= 1) this.updateCallbac
 _isAvaiableQuestStage: function(t) {
 var e = g.QUEST_PRACTICE_KEY + a.selectedQuestModel.getStageId().toString();
 if (o.localData[e]) return !0;
-var i = o.dao[o.USER].getCurrentStaminaInfo().currentStamina, n = A.getCostAp(t.getQuestStageMaster()), r = v.isTodayPlayCountEnabled(t);
+var i = o.dao[o.USER].getCurrentStaminaInfo().currentStamina, n = R.getCostAp(t.getQuestStageMaster()), r = v.isTodayPlayCountEnabled(t);
 return i >= n && !this._isLimitOver() && r;
 },
 _initNormalQuestStageButtons: function() {
@@ -17395,7 +17540,7 @@ _initEventStageButtons: function() {
 var t = a.selectedQuestModel.getQuestWorldMaster().getWorldId(), e = d.getEventMainMasterByWorldId(t);
 switch (e.getEventType()) {
 case p.EVENT_TYPE.EQUIPMENT_FORTIFY:
-if (A.getTodayUserStageClearCountByWorldId(t) >= A.getWorldMasterByWorldId(t).getMaxBattleCountWithBoost() - e.getMaxUnlockCount()) {
+if (R.getTodayUserStageClearCountByWorldId(t) >= R.getWorldMasterByWorldId(t).getMaxBattleCountWithBoost() - e.getMaxUnlockCount()) {
 this.retryButton.switchBtnImage(!1);
 this.retryButton.setTouchEnable(!1);
 } else {
@@ -17422,7 +17567,7 @@ this.nextButton.setTapEvent(this._nextResult.bind(this));
 this.exitButton.setTapEvent(this._exitQuest.bind(this, !1));
 this.retryButton.setTapEvent(this._retryQuest.bind(this));
 var t = a.selectedQuestModel._questStageMaster.getStageId(), e = a.selectedQuestModel._questStageMaster.getAreaId(), i = a.selectedQuestModel.getCategory();
-this._nextStageModel = A.getReleasedNextStage(t, e, i);
+this._nextStageModel = R.getReleasedNextStage(t, e, i);
 this.nextStageButton.setTapEvent(this._nextStage.bind(this));
 this.nextStageLabel.string = this._nextHasStory() ? "ストーリーへ" : "次のクエストへ";
 switch (a.battleType) {
@@ -17586,7 +17731,7 @@ a.transitionEndBattleFunc = null;
 } else cc.director.loadScene("QuestScene.fire");
 },
 _nextStageStart: function() {
-var t = a.selectedQuestModel._questStageMaster.getStageId(), e = a.selectedQuestModel._questStageMaster.getAreaId(), i = a.selectedQuestModel.getCategory(), n = A.getReleasedNextStage(t, e, i);
+var t = a.selectedQuestModel._questStageMaster.getStageId(), e = a.selectedQuestModel._questStageMaster.getAreaId(), i = a.selectedQuestModel.getCategory(), n = R.getReleasedNextStage(t, e, i);
 this._nextStageStartBattle(n.getStageId(), n, a.isAuto, this._nextStageStartStory.bind(this, n));
 },
 _retryQuest: function() {
@@ -17903,7 +18048,7 @@ a.autoCount -= 1;
 if (a.autoCount > 0 && !this._isLimitOver() && a.gameResult === h.GameResult.PLAYER_WIN) this._automateStartBattle(); else {
 a.isAuto = !1;
 o.soundManager.bgmStop();
-this._isLimitOver() ? a.GM.gameRoot.poolManager.openAutoEndPopup(R.AUTO_END_POPUP_CONST.ITEM_LIMIT) : a.gameResult === h.GameResult.PLAYER_WIN ? a.GM.gameRoot.poolManager.openAutoEndPopup(R.AUTO_END_POPUP_CONST.COMPLETE) : a.GM.gameRoot.poolManager.openAutoEndPopup(R.AUTO_END_POPUP_CONST.DEFEAT);
+this._isLimitOver() ? a.GM.gameRoot.poolManager.openAutoEndPopup(A.AUTO_END_POPUP_CONST.ITEM_LIMIT) : a.gameResult === h.GameResult.PLAYER_WIN ? a.GM.gameRoot.poolManager.openAutoEndPopup(A.AUTO_END_POPUP_CONST.COMPLETE) : a.GM.gameRoot.poolManager.openAutoEndPopup(A.AUTO_END_POPUP_CONST.DEFEAT);
 a.autoBattleResultDropItemMap = null;
 a.autoBattleResultEventItemMap = null;
 a.autoBattleResultEventFriendshipItemMap = null;
@@ -17985,12 +18130,12 @@ var d = u[h], p = o.getAddExpOnChara(d, i);
 n.push(p);
 }
 e.mainU_getExpList = n;
-var m, _ = a.selectedQuestModel;
-m = r.dao.userQuests.find(function(t) {
-return _.getStageId() == t.userData.getStageId();
+var _, m = a.selectedQuestModel;
+_ = r.dao.userQuests.find(function(t) {
+return m.getStageId() == t.userData.getStageId();
 }.bind(this));
-e._beforeClearQuestData = _;
-e._clearQuestData = m;
+e._beforeClearQuestData = m;
+e._clearQuestData = _;
 e.dropItemList = new Array();
 var g = t.dropItems;
 if (g) for (var h in g) for (var f in g[h]) {
@@ -18012,10 +18157,10 @@ e.addEventFriendshipItems = t.addEventFriendshipItems;
 e.addEventPointItemMap = {};
 for (var C in c.EVENT_TYPE) e.addEventPointItemMap[c.EVENT_TYPE[C]] || (e.addEventPointItemMap[c.EVENT_TYPE[C]] = {});
 if (Array.isArray(t.addEventPointItems)) for (var T = t.addEventPointItems, S = 0; S < T.length; S += 1) {
-var R = s.getEventMainMasterByItemId(T[S].itemId);
-if (R) {
-var A = parseInt(R.getEventType(), 10);
-e.addEventPointItemMap[A][T[S].itemId] ? e.addEventPointItemMap[A][T[S].itemId].count += T[S].count : e.addEventPointItemMap[A][T[S].itemId] = {
+var A = s.getEventMainMasterByItemId(T[S].itemId);
+if (A) {
+var R = parseInt(A.getEventType(), 10);
+e.addEventPointItemMap[R][T[S].itemId] ? e.addEventPointItemMap[R][T[S].itemId].count += T[S].count : e.addEventPointItemMap[R][T[S].itemId] = {
 itemId: T[S].itemId,
 itemType: T[S].itemType,
 count: T[S].count
@@ -18055,9 +18200,9 @@ return d.getStageId() === t.userData.getStageId();
 e._beforeClearQuestData = d;
 e._clearQuestData = p;
 e.dropItemList = new Array();
-var m = t.dropItems;
-if (m) for (var c in m) for (var _ in m[c]) {
-var g = m[c][_];
+var _ = t.dropItems;
+if (_) for (var c in _) for (var m in _[c]) {
+var g = _[c][m];
 e.dropItemList.push(g);
 }
 e.pvp = t.pvp;
@@ -18934,8 +19079,8 @@ r.destroy();
 t();
 }.bind(this), this);
 var p = d.getClips();
-for (var m in p) if (p.hasOwnProperty(m)) {
-p[m].speed = a.cur_GameSpeed;
+for (var _ in p) if (p.hasOwnProperty(_)) {
+p[_].speed = a.cur_GameSpeed;
 }
 a.GM.soundManager.playSE(a.RM.soundResourceList.BattleStart);
 },
@@ -19288,7 +19433,7 @@ return i;
 }
 return Array.from(t);
 }
-var n = t("EnumTypes").UnitType, o = t("BattleData"), r = t("GameEffectQueue").GameEffectQueue, s = t("GameEffectQueue").EffectQuery, c = t("GameEffectQueue").EffectData, l = t("CommonFunction"), u = t("EnumTypes"), h = t("BattleFunction"), d = t("BattleConstants"), p = t("EquipmentConst"), m = t("GameConst"), g = t("ResourceConst"), f = t("BattleDebugLogManager"), E = cc.Class({
+var n = t("EnumTypes").UnitType, o = t("BattleData"), r = t("GameEffectQueue").GameEffectQueue, s = t("GameEffectQueue").EffectQuery, c = t("GameEffectQueue").EffectData, l = t("CommonFunction"), u = t("EnumTypes"), h = t("BattleFunction"), d = t("BattleConstants"), p = t("EquipmentConst"), m = t("GameConst"), g = t("ResourceConst"), f = t("BattleDebugLogManager"), E = t("CheckTargetTriggerAbilityUtil"), C = E.TriggeredAbilitiesResponse, T = E.TriggeredAbilitiesResponseByRole, S = cc.Class({
 properties: {
 unitType: n.PLAYER_UNIT,
 isEnemy: !1,
@@ -19813,6 +19958,7 @@ case u.BuffType.DEF_CHANGE_STOCKABLE:
 case u.BuffType.LOW_HP_ATK_UP:
 case u.BuffType.LOW_HP_DEF_UP:
 case u.BuffType.HIGH_HP_ATK_UP:
+case u.BuffType.HIGH_HP_DEF_UP:
 case u.BuffType.PLUS_UNISON_ATTACK_CHANCE:
 case u.BuffType.PLUS_CAST_BAD_CONDITION_CHANCE:
 case u.BuffType.RECOVERY_POWER_UP:
@@ -20036,67 +20182,66 @@ h.addAction(new c(d, this.action_updateAllBuff.bind(this)));
 t.effectQueue.addQuery(h);
 },
 doAttack: function(t) {
-var e = o.RM, i = o.GM.effectQueue, a = o.GM.actionController, l = new s(), h = new Map(), d = !1, p = [], m = o.GM.gameRoot.poolManager;
+var e = o.RM, i = o.GM.effectQueue, a = o.GM.actionController, l = new s(), h = new Map(), d = !1, p = [], _ = o.GM.gameRoot.poolManager, m = this.checkTargetOnAttackConditionTrigger(t.target), g = this.checkTargetOnAttackGoodConditionTrigger(t.target), f = this.checkTargetHpRatioTrigger(t.target);
 this.badConditionInvokedAction(t);
 if (!t.attacker.isEnemy) {
 (h = new Map()).targetList = t.target;
 h.isEnemyAttacker = t.attacker.isEnemy;
-(l = new s()).addAction(new c(h, m.playHighlightOn.bind(m)));
+(l = new s()).addAction(new c(h, _.playHighlightOn.bind(_)));
 i.addQuery(l);
 }
-for (var _ = 0; _ < t.target.length; _++) {
-var g = (S = t.target[_]).checkNormalAttackHit();
-if (!1 === g.isHit) {
-cc.log(g);
-p.push(g.afterActionQuery);
-t.isHitList[_] = !1;
+for (var E = 0; E < t.target.length; E++) {
+var C = (M = t.target[E]).checkNormalAttackHit();
+if (!1 === C.isHit) {
+cc.log(C);
+p.push(C.afterActionQuery);
+t.isHitList[E] = !1;
 }
 }
-var f = this.myNormalAttack, E = f.getEffectShowValue();
+var T = this.myNormalAttack, S = T.getEffectShowValue();
 h = new Map();
 if (this.nAttackDamageRatioList.length > 0) {
-var C = this.createDamageShowActionList(t, this.nAttackDamageRatioList);
-h.set("damageActionArr", C);
-h.set("hitEffName", f.getHitEffectName());
-h.set("hitEffectAniName", f.getHitEffectAniName());
+var A = this.createDamageShowActionList(t, this.nAttackDamageRatioList);
+h.set("damageActionArr", A);
+h.set("hitEffName", T.getHitEffectName());
+h.set("hitEffectAniName", T.getHitEffectAniName());
 d = !0;
 }
 h.set("groggy", this.checkGroggy());
 h.set("particleFolder", e.particleResFolder);
-h.set("aniName", f.getAniName() + this.unitController.getAnimationAddName());
+h.set("aniName", T.getAniName() + this.unitController.getAnimationAddName());
 h.set("bgmVolumeAmount", 1);
 h.set("changeBGMVolume", !1);
 h.set("battleUnit", this);
 h.set("selfEffectNode", this.get_EffectShowNode());
-var T = [];
-for (_ = 0; _ < t.target.length; _++) {
-var S = t.target[_];
-T.push(S.get_EffectShowNode());
+var R = [];
+for (E = 0; E < t.target.length; E++) {
+var M = t.target[E];
+R.push(M.get_EffectShowNode());
 }
-h.set("targetEffectNodeList", T);
-h.set("startDelay", E / o.cur_GameSpeed);
+h.set("targetEffectNodeList", R);
+h.set("startDelay", S / o.cur_GameSpeed);
 (l = new s()).addAction(new c(h, this.unitController.playAttack.bind(this.unitController)));
 i.addQuery(l);
 this.executeAbilityBeforeBeAttack(t);
-var R = this.checkTargetOnAttackConditionTrigger(t.target), A = this.checkTargetOnAttackGoodConditionTrigger(t.target), M = this.checkTargetHpRatioTrigger(t.target);
 l = new s();
-for (_ = 0; _ < t.target.length; _++) {
-S = t.target[_];
-var b = t.isHitList[_];
+for (E = 0; E < t.target.length; E++) {
+M = t.target[E];
+var b = t.isHitList[E];
 if (b && !1 === d) {
-l.addAction(S.beAttacked(t));
+l.addAction(M.beAttacked(t));
 i.addQuery(l);
-S.checkErosion();
+M.checkErosion();
 l = new s();
 var I = new r();
-S.processAfterAttack(I, !0, !0);
+M.processAfterAttack(I, !0, !0);
 (h = {}).effectQueue = I;
 l.addAction(new c(h, a.playEffectqueue.bind(a)));
 this.tryIncrementTrialMissionCount(t);
 } else if (b) {
-S.checkErosion();
+M.checkErosion();
 I = new r();
-S.processAfterAttack(I, !0, !0);
+M.processAfterAttack(I, !0, !0);
 (h = {}).effectQueue = I;
 l.addAction(new c(h, a.playEffectqueue.bind(a)));
 this.tryIncrementTrialMissionCount(t);
@@ -20114,8 +20259,8 @@ this.executeAbilityAfterBeAttack(t);
 l = new s();
 h = new Map();
 var N = Array.from(this.buffList);
-for (_ = 0; _ < N.length; _++) {
-var L = N[_], B = {
+for (E = 0; E < N.length; E++) {
+var L = N[E], B = {
 invoked: !1
 };
 L.OnNormalAttack(this, B, l, t, i);
@@ -20131,13 +20276,13 @@ this.executeUnisonAttack(t);
 this.checkTriggerInvoke(u.TriggerType.ON_NORMAL_ATTACK);
 this.executeAbilityAfterBeUnisonAttack(t);
 }
-this.checkTriggerAfterAttack(t.target, t.isCriti, R, A, M);
+this.checkTriggerAfterAttack(t.target, t.isCriti, m, g, f);
 this.unitType === n.PLAYER_UNIT && !1 === this.isEnemy && o.playerNormalAttackCount++;
 if (!t.attacker.isEnemy) {
 l = new s();
 (h = new Map()).targetList = t.target;
 h.isEnemyAttacker = t.attacker.isEnemy;
-l.addAction(new c(h, m.playHighlightOff.bind(m)));
+l.addAction(new c(h, _.playHighlightOff.bind(_)));
 i.addQuery(l);
 }
 },
@@ -20148,41 +20293,57 @@ this.curSkillRate >= d.CANUSESKILL_SKILLRATE && this.checkTriggerInvoke(u.Trigge
 this.checkTriggerInvoke(u.TriggerType.ON_ATTACK_MORE_THAN_HP);
 this.checkTriggerInvoke(u.TriggerType.ON_ATTACK_LESS_THAN_HP);
 e && this.checkTriggerInvoke(u.TriggerType.ON_ATTACK_CRITICAL);
-i.onAttackBadCondition && this.checkTriggerInvoke(u.TriggerType.ON_ATTACK_BAD_CONDITION, t, !0);
-i.onAttackGoodCondition && this.checkTriggerInvoke(u.TriggerType.ON_ATTACK_GOOD_CONDITION, t, !0);
-a.onAttackGoodConditionUp && this.checkTriggerInvoke(u.TriggerType.ON_ATTACK_GOOD_CONDITION_UP, t, !0);
-a.onAttackGoodConditionDown && this.checkTriggerInvoke(u.TriggerType.ON_ATTACK_GOOD_CONDITION_DOWN, t, !0);
-n.onAttackMoreTargetThanHp && this.checkTriggerInvoke(u.TriggerType.ON_ATTACK_MORE_TARGET_THAN_HP);
-n.onAttackLessTargetThanHp && this.checkTriggerInvoke(u.TriggerType.ON_ATTACK_LESS_TARGET_THAN_HP);
+i.onAttackBadCondition && this.checkTriggerInvoke(u.TriggerType.ON_ATTACK_BAD_CONDITION, t, !0, null, i.onAttackBadConditionAbilities);
+i.onAttackGoodCondition && this.checkTriggerInvoke(u.TriggerType.ON_ATTACK_GOOD_CONDITION, t, !0, null, i.onAttackGoodConditionAbilities);
+a.onAttackGoodConditionUp && this.checkTriggerInvoke(u.TriggerType.ON_ATTACK_GOOD_CONDITION_UP, t, !0, null, a.onAttackGoodConditionUpAbilities);
+a.onAttackGoodConditionDown && this.checkTriggerInvoke(u.TriggerType.ON_ATTACK_GOOD_CONDITION_DOWN, t, !0, null, a.onAttackGoodConditionDownAbilities);
+n.onAttackMoreTargetThanHp && this.checkTriggerInvoke(u.TriggerType.ON_ATTACK_MORE_TARGET_THAN_HP, null, !0, null, n.onAttackMoreTargetThanHpAbilities);
+n.onAttackLessTargetThanHp && this.checkTriggerInvoke(u.TriggerType.ON_ATTACK_LESS_TARGET_THAN_HP, null, !0, null, n.onAttackLessTargetThanHpAbilities);
+},
+_resolveResult: function(t) {
+return "boolean" == typeof t ? t : t.hasTriggered;
 },
 checkTargetOnAttackConditionTrigger: function(t) {
+var e = this.checkTargetOnAttackCondition(t, u.TriggerType.ON_ATTACK_BAD_CONDITION), i = this.checkTargetOnAttackCondition(t, u.TriggerType.ON_ATTACK_GOOD_CONDITION);
 return {
-onAttackBadCondition: this.checkTargetOnAttackCondition(t, u.TriggerType.ON_ATTACK_BAD_CONDITION),
-onAttackGoodCondition: this.checkTargetOnAttackCondition(t, u.TriggerType.ON_ATTACK_GOOD_CONDITION)
+onAttackBadCondition: this._resolveResult(e),
+onAttackGoodCondition: this._resolveResult(i),
+onAttackBadConditionAbilities: e,
+onAttackGoodConditionAbilities: i
 };
 },
 checkTargetOnAttackGoodConditionTrigger: function(t) {
+var e = this.checkTargetOnAttackGoodCondition(t, u.TriggerType.ON_ATTACK_GOOD_CONDITION_UP), i = this.checkTargetOnAttackGoodCondition(t, u.TriggerType.ON_ATTACK_GOOD_CONDITION_DOWN);
 return {
-onAttackGoodConditionUp: this.checkTargetOnAttackGoodCondition(t, u.TriggerType.ON_ATTACK_GOOD_CONDITION_UP),
-onAttackGoodConditionDown: this.checkTargetOnAttackGoodCondition(t, u.TriggerType.ON_ATTACK_GOOD_CONDITION_DOWN)
+onAttackGoodConditionUp: this._resolveResult(e),
+onAttackGoodConditionDown: this._resolveResult(i),
+onAttackGoodConditionUpAbilities: e,
+onAttackGoodConditionDownAbilities: i
 };
 },
 checkTargetHpRatioTrigger: function(t) {
+var e = this.checkTargetHpRatio(t, u.TriggerType.ON_ATTACK_MORE_TARGET_THAN_HP), i = this.checkTargetHpRatio(t, u.TriggerType.ON_ATTACK_LESS_TARGET_THAN_HP);
 return {
-onAttackMoreTargetThanHp: this.checkTargetHpRatio(t, u.TriggerType.ON_ATTACK_MORE_TARGET_THAN_HP),
-onAttackLessTargetThanHp: this.checkTargetHpRatio(t, u.TriggerType.ON_ATTACK_LESS_TARGET_THAN_HP)
+onAttackMoreTargetThanHp: this._resolveResult(e),
+onAttackLessTargetThanHp: this._resolveResult(i),
+onAttackMoreTargetThanHpAbilities: e,
+onAttackLessTargetThanHpAbilities: i
 };
 },
 updateCheckTriggerOnAttackCondition: function(t, e) {
 var i = this.checkTargetOnAttackConditionTrigger(t);
 e.onAttackGoodCondition = e.onAttackGoodCondition || i.onAttackGoodCondition;
+e.onAttackGoodConditionAbilities = T.merge(e.onAttackGoodConditionAbilities, i.onAttackGoodConditionAbilities);
 e.onAttackBadCondition = e.onAttackBadCondition || i.onAttackBadCondition;
+e.onAttackBadConditionAbilities = T.merge(e.onAttackBadConditionAbilities, i.onAttackBadConditionAbilities);
 return e;
 },
 updateCheckTriggerOnAttackGoodCondition: function(t, e) {
 var i = this.checkTargetOnAttackGoodConditionTrigger(t);
 e.onAttackGoodConditionUp = e.onAttackGoodConditionUp || i.onAttackGoodConditionUp;
+e.onAttackGoodConditionUpAbilities = T.merge(e.onAttackGoodConditionUpAbilities, i.onAttackGoodConditionUpAbilities);
 e.onAttackGoodConditionDown = e.onAttackGoodConditionDown || i.onAttackGoodConditionDown;
+e.onAttackGoodConditionDownAbilities = T.merge(e.onAttackGoodConditionDownAbilities, i.onAttackGoodConditionDownAbilities);
 return e;
 },
 beAttacked: function(t) {
@@ -20261,13 +20422,13 @@ values: [ t, e, n, o ]
 }, t.attacker.isEnemy ? cc.Color.RED : cc.Color.ORANGE);
 return o;
 }
-var m = 1;
+var _ = 1;
 switch (t.effectConditionType) {
 case u.EffectConditionType.SPECIFY_BUFF:
 n = f.updateReasons("set", n, "uniqueConditions", u.EffectConditionType.SPECIFY_BUFF, []);
-for (var _ = 0; _ < t.effectConditionList.length; _++) if (e.hasBuff(parseInt(t.effectConditionList[_]))) {
+for (var m = 0; m < t.effectConditionList.length; m++) if (e.hasBuff(parseInt(t.effectConditionList[m]))) {
 n = f.updateReasons("push", n, "uniqueConditions", u.EffectConditionType.SPECIFY_BUFF, {
-buffType: parseInt(t.effectConditionList[_]),
+buffType: parseInt(t.effectConditionList[m]),
 ratio: t.effectConditionPowerUpRate
 });
 i *= t.effectConditionPowerUpRate;
@@ -20275,49 +20436,49 @@ i *= t.effectConditionPowerUpRate;
 }
 if (t.useDesignatedElement) for (var s in t.designatedElement) {
 var g = t.designatedElement[s];
-m += h.getAttributeRatio(g, e.getAttribute());
+_ += h.getAttributeRatio(g, e.getAttribute());
 } else {
 var E = a.getAttribute();
 if (t.hasOwnProperty("attribute")) {
 E = t.attribute;
-m += Math.max(0, h.getAttributeRatio(E, a.getSubAttribute(), e.getAttribute()));
+_ += Math.max(0, h.getAttributeRatio(E, a.getSubAttribute(), e.getAttribute()));
 } else {
 n = f.updateReasons("set", n, "baseConditions", "attrCompRatio", h.getAttributeRatio(E, a.getSubAttribute(), e.getAttribute()));
-m += h.getAttributeRatio(E, a.getSubAttribute(), e.getAttribute());
+_ += h.getAttributeRatio(E, a.getSubAttribute(), e.getAttribute());
 }
 }
-m = l.clamp(m, 0, 100);
-t.damageType = m < 1 ? u.DamageType.RESIST : m > 1 ? u.DamageType.WEAK : u.DamageType.NONE;
+_ = l.clamp(_, 0, 100);
+t.damageType = _ < 1 ? u.DamageType.RESIST : _ > 1 ? u.DamageType.WEAK : u.DamageType.NONE;
 var C = e.getDef();
 o = h.caluculateNormalAttackDamage(i, C, t.isCriti);
 n = f.updateReasons("set", n, "baseConditions", "baseDamage", o);
-o *= m;
+o *= _;
 for (var T = Array.from(a.buffList), S = 0; S < T.length; S++) {
-var R = T[S];
-if (R.type == u.BuffType.ATK_CHANGE_BY_ELEMENT) {
+var A = T[S];
+if (A.type == u.BuffType.ATK_CHANGE_BY_ELEMENT) {
 cc.log("before atkChange_ByElement damage  :" + o);
-cc.log(R);
-if (e.getAttribute() == R.elementType || e.getSubAttribute() == R.elementType) {
-o = parseInt(o * R.power / 100);
-n = f.updateReasons("add", n, "buffs", u.BuffType.ATK_CHANGE_BY_ELEMENT, R.power / 100);
+cc.log(A);
+if (e.getAttribute() == A.elementType || e.getSubAttribute() == A.elementType) {
+o = parseInt(o * A.power / 100);
+n = f.updateReasons("add", n, "buffs", u.BuffType.ATK_CHANGE_BY_ELEMENT, A.power / 100);
 }
 cc.log("after   atkChange_ByElement damage  :" + o);
-} else if (R.type == u.BuffType.LOW_HP_ATK_UP) {
+} else if (A.type == u.BuffType.LOW_HP_ATK_UP) {
 cc.log("before lowHp_AtkUp dmg:" + o);
-cc.log(R);
-var A = (R.power - 100) / 100 * (1 - a.getCurHp() / a.getMaxHp());
+cc.log(A);
+var R = (A.power - 100) / 100 * (1 - a.getCurHp() / a.getMaxHp());
 n = f.updateReasons("push", n, "buffs", u.BuffType.LOW_HP_ATK_UP, {
 currentHp: a.getCurHp(),
 maxHp: a.getMaxHp(),
-ratio: A
+ratio: R
 });
-cc.log(A + ":buffRatio");
-o = parseInt(o * (1 + A));
+cc.log(R + ":buffRatio");
+o = parseInt(o * (1 + R));
 cc.log("after lowHp_AtkUp dmg:" + o);
-} else if (R.type == u.BuffType.HIGH_HP_ATK_UP) {
+} else if (A.type == u.BuffType.HIGH_HP_ATK_UP) {
 cc.log("before highHp_AtkUp dmg:" + o);
-cc.log(R);
-var M = (R.power - 100) / 100 * (a.getCurHp() / a.getMaxHp());
+cc.log(A);
+var M = (A.power - 100) / 100 * (a.getCurHp() / a.getMaxHp());
 n = f.updateReasons("push", n, "buffs", u.BuffType.HIGH_HP_ATK_UP, {
 currentHp: a.getCurHp(),
 maxHp: a.getMaxHp(),
@@ -20326,10 +20487,10 @@ ratio: M
 cc.log(M + ":buffRatio");
 cc.log("after highHp_AtkUp dmg:" + o);
 o = parseInt(o * (1 + M));
-} else if (R.type == u.BuffType.LOW_HP_SKILL_DAMAGE_CHANGE && t.commandType === u.CommandType.USE_SKILL) {
+} else if (A.type == u.BuffType.LOW_HP_SKILL_DAMAGE_CHANGE && t.commandType === u.CommandType.USE_SKILL) {
 cc.log("before lowHp_SkillDamageChange dmg:" + o);
-cc.log(R);
-var b = (R.power - 100) / 100 * (1 - a.getCurHp() / a.getMaxHp());
+cc.log(A);
+var b = (A.power - 100) / 100 * (1 - a.getCurHp() / a.getMaxHp());
 n = f.updateReasons("push", n, "buffs", u.BuffType.LOW_HP_SKILL_DAMAGE_CHANGE, {
 currentHp: a.getCurHp(),
 maxHp: a.getMaxHp(),
@@ -20400,6 +20561,18 @@ ratio: b
 cc.log(b + ":buffRatio");
 o = parseInt(o / (1 + b));
 cc.log("after lowHp_DefUp dmg:" + o);
+} else if (P.type == u.BuffType.HIGH_HP_DEF_UP) {
+cc.log("before highHp_DefUp dmg:" + o);
+cc.log(P);
+b = (P.power - 100) / 100 * (e.getCurHp() / e.getMaxHp());
+n = f.updateReasons("push", n, "buffs", u.BuffType.HIGH_HP_DEF_UP, {
+currentHp: e.getCurHp(),
+maxHp: e.getMaxHp(),
+ratio: b
+});
+cc.log(b + ":buffRatio");
+o = parseInt(o / (1 + b));
+cc.log("after highHp_DefUp dmg:" + o);
 }
 y && e.updateBuff(P, u.BuffEndType.ON_INVOKE);
 }
@@ -20463,11 +20636,11 @@ cc.log("processDamageShow");
 var e = t.query, i = t.currentHp, a = t.damage, n = t.damageType, r = t.isCritical, h = t.isRandomPosition, p = {};
 p.hp = i;
 e.addAction(new c(p, this.unitController.playSetHp.bind(this.unitController)));
-var m = new Map(), _ = {};
-_.isDead = this.isDead;
-e.addAction(new c(_, this.unitController.playBeAttacked.bind(this.unitController)));
+var _ = new Map(), m = {};
+m.isDead = this.isDead;
+e.addAction(new c(m, this.unitController.playBeAttacked.bind(this.unitController)));
 var g = o.UI_M.damageNumbers, f = null;
-m = new Map();
+_ = new Map();
 var E = 1;
 this.isEnemy || (E = .7);
 if (r) {
@@ -20486,38 +20659,38 @@ E *= .7;
 f = o.UI_M.resistTextSpriteFrame;
 }
 t.numberSpriteFrames = g;
-m.set("damage", a);
-m.set("isEnemy", this.isEnemy);
-m.set("node", this.get_MainObjectNode());
-m.set("dmgShowNode", this.get_DamageShowNode());
+_.set("damage", a);
+_.set("isEnemy", this.isEnemy);
+_.set("node", this.get_MainObjectNode());
+_.set("dmgShowNode", this.get_DamageShowNode());
 if (this.isEnemy) {
-m.set("parentNode", o.UI_M.monsterDamageCenter);
-m.set("anchorPoint", cc.v2(.5, .5));
-m.set("textPosition", cc.v2(0, 0));
+_.set("parentNode", o.UI_M.monsterDamageCenter);
+_.set("anchorPoint", cc.v2(.5, .5));
+_.set("textPosition", cc.v2(0, 0));
 } else {
-m.set("parentNode", o.UI_M.damageCenter);
-m.set("anchorPoint", cc.v2(0, .5));
-m.set("textPosition", cc.v2(-15, 0));
+_.set("parentNode", o.UI_M.damageCenter);
+_.set("anchorPoint", cc.v2(0, .5));
+_.set("textPosition", cc.v2(-15, 0));
 }
-cc.log("parent = ", m.get("parentNode").parent);
-m.set("damageTextSpriteFrame", f);
-m.set("numSpriteFrames", g);
-m.set("speed", o.cur_GameSpeed);
-m.set("scale", E);
+cc.log("parent = ", _.get("parentNode").parent);
+_.set("damageTextSpriteFrame", f);
+_.set("numSpriteFrames", g);
+_.set("speed", o.cur_GameSpeed);
+_.set("scale", E);
 var C = cc.v2(0, 0);
 if (h) {
 var T = d.SHOW_DAMAGE_RANDOM_POS;
 C = cc.v2(l.getRandomArbitrary(-T, T), l.getRandomArbitrary(-T, T));
 }
-m.set("modiPos", C);
+_.set("modiPos", C);
 var S = o.GM.gameRoot.poolManager;
-e.addAction(new c(m, S.playDamageNum.bind(S)));
+e.addAction(new c(_, S.playDamageNum.bind(S)));
 if (this._isImmortalAbilityTriggered) {
-var R = o.GM.effectQueue, A = new s(), M = {
+var A = o.GM.effectQueue, R = new s(), M = {
 delayTime: 0
 };
-A.addAction(new c(M, o.UI_M.delayTime.bind(o.UI_M)));
-R.addQuery(A);
+R.addAction(new c(M, o.UI_M.delayTime.bind(o.UI_M)));
+A.addQuery(R);
 this.checkTriggerInvoke(u.TriggerType.ON_ABIRITY_IMMORTAL) && (M.delayTime = .5);
 this._isImmortalAbilityTriggered = !1;
 }
@@ -20595,8 +20768,8 @@ var p = d.SHOW_DAMAGE_RANDOM_POS;
 h = cc.v2(l.getRandomArbitrary(-p, p), l.getRandomArbitrary(-p, p));
 }
 s.set("modiPos", h);
-var m = o.GM.gameRoot.poolManager;
-e.addAction(new c(s, m.playDamageNum.bind(m)));
+var _ = o.GM.gameRoot.poolManager;
+e.addAction(new c(s, _.playDamageNum.bind(_)));
 },
 beHealed: function(t, e) {
 var i = o.GM.gameRoot.poolManager, a = new Map();
@@ -20656,22 +20829,22 @@ this.unitController.node.destroy();
 },
 doSkill: function(t) {
 cc.log("doSkill");
-var e = o.GM.effectQueue, i = o.GM.cameraController, r = o.RM, l = t.attacker.mySkill, p = l.actionList[0], m = p.getActionType(), _ = (p.getTargetType(), 
+var e = o.GM.effectQueue, i = o.GM.cameraController, r = o.RM, l = t.attacker.mySkill, p = l.actionList[0], _ = p.getActionType(), m = (p.getTargetType(), 
 h.getUnitList(this.isEnemy)), g = o.GM.gameRoot.poolManager, f = [], E = !1, C = this.checkTargetOnAttackConditionTrigger(t.target), T = this.checkTargetOnAttackGoodConditionTrigger(t.target), S = this.checkTargetHpRatioTrigger(t.target);
 if (!t.attacker.isEnemy) {
-(A = new Map()).targetList = t.target;
-A.isEnemyAttacker = t.attacker.isEnemy;
-(R = new s()).addAction(new c(A, g.playHighlightOn.bind(g)));
-e.addQuery(R);
+(R = new Map()).targetList = t.target;
+R.isEnemyAttacker = t.attacker.isEnemy;
+(A = new s()).addAction(new c(R, g.playHighlightOn.bind(g)));
+e.addQuery(A);
 }
 if (void 0 !== p) {
-var R = new s(), A = new Map();
+var A = new s(), R = new Map();
 this.playSkillStartAnimation();
 var M = {};
 M.battleUnit = this;
 M.speed = o.cur_GameSpeed;
 M.battleSkill = l;
-R.addAction(new c(M, g.playSkillCutin.bind(g)));
+A.addAction(new c(M, g.playSkillCutin.bind(g)));
 var b = !1, I = !1, P = o.GM.soundManager.bgmVolume, y = new Map(), v = l.getEffectShowType();
 y.set("groggy", this.checkGroggy());
 y.set("particleFolder", r.particleResFolder);
@@ -20684,7 +20857,7 @@ N.push(B.get_EffectShowNode());
 y.set("targetEffectNodeList", N);
 if ((this.unitType === n.PLAYER_UNIT || this.unitController.isCharacter && this.unitController.isCharacter()) && o.now_skill_skip_mode) {
 var w = this.myNormalAttack, D = (w.getEffectShowType(), w.getEffectShowValue());
-switch (m) {
+switch (_) {
 case u.ActionType.ATTACK:
 case u.ActionType.ATTACK_RANDOM_HIT:
 if (this.nAttackDamageRatioList.length > 0) {
@@ -20697,9 +20870,9 @@ b = !0;
 }
 y.set("aniName", w.getAniName());
 y.set("startDelay", D / o.cur_GameSpeed);
-R.addAction(new c(y, this.unitController.playAttack.bind(this.unitController)));
+A.addAction(new c(y, this.unitController.playAttack.bind(this.unitController)));
 } else {
-switch (m) {
+switch (_) {
 case u.ActionType.ATTACK:
 case u.ActionType.ATTACK_RANDOM_HIT:
 if (this.skillDamageRatioList.length > 0) {
@@ -20714,20 +20887,20 @@ y.set("aniName", l.getAniName() + this.unitController.getAnimationAddName());
 var F = l.getBgmVolumeAmount();
 if (F < 1) {
 var O = o.GM.battleEventController;
-A = new Map();
+R = new Map();
 (G = {}).targetVolume = P * F;
 G.fadeTime = d.BGM_FADEOUT_TIME_INSKILL;
-R.addAction(new c(G, O.changeBgmVolume.bind(O)));
+A.addAction(new c(G, O.changeBgmVolume.bind(O)));
 I = !0;
 }
 if (v == u.SkillEffectShowType.SPINE_ANI_SHOW) {
-this.unitType == n.PLAYER_UNIT && _.forEach(function(t) {
-this != t && R.addAction(new c(null, t.unitController.playScaleHide.bind(t.unitController)));
+this.unitType == n.PLAYER_UNIT && m.forEach(function(t) {
+this != t && A.addAction(new c(null, t.unitController.playScaleHide.bind(t.unitController)));
 }, this);
-R.addAction(new c(y, this.unitController.playSpineSkill.bind(this.unitController)));
+A.addAction(new c(y, this.unitController.playSpineSkill.bind(this.unitController)));
 } else if (v == u.SkillEffectShowType.FULL_SPINE_EFFECT_BY_SPINE_EVENT) {
-_.forEach(function(t) {
-R.addAction(new c(null, t.unitController.playCardHide.bind(t.unitController)));
+m.forEach(function(t) {
+A.addAction(new c(null, t.unitController.playCardHide.bind(t.unitController)));
 }, this);
 var k = h.getRefName(this.getId(), l.getSpineName()), x = r.getResource(k), V = {};
 V.fullSpineData = x;
@@ -20737,61 +20910,63 @@ V.battleUnit = this;
 V.hitEffName = l.getHitEffectName();
 V.hitEffectAniName = this.getHitEffectAniNameFromMultiple(l);
 V.damageActionArr = U;
-R.addAction(new c(V, this.unitController.playFullSpineSkill_UseEvent.bind(this.unitController)));
+A.addAction(new c(V, this.unitController.playFullSpineSkill_UseEvent.bind(this.unitController)));
 }
 }
-e.addQuery(R);
+e.addQuery(A);
 this.playSkillEndAnimation();
 if (I) {
 var G, H = o.GM.battleEventController;
-R = new s();
+A = new s();
 (G = {}).targetVolume = P;
 G.fadeTime = d.BGM_FADEOUT_TIME_INSKILL;
-R.addAction(new c(G, H.changeBgmVolume.bind(H)));
-e.addQuery(R);
+A.addAction(new c(G, H.changeBgmVolume.bind(H)));
+e.addQuery(A);
 }
-if (m === u.ActionType.ATTACK) {
-var q;
+if (_ === u.ActionType.ATTACK) {
+var Y;
 if (!1 === b) {
-R = new s();
-for (var Y = 0; Y < t.target.length; Y++) {
-t.target[Y].checkTriggerInvoke(u.TriggerType.BE_ATTACK_BEFORE_TIMING);
+A = new s();
+for (var q = 0; q < t.target.length; q++) {
+t.target[q].checkTriggerInvoke(u.TriggerType.BE_ATTACK_BEFORE_TIMING);
 }
-R = new s();
-for (var W = 0; W < t.target.length; W++) R.addAction(t.target[W].beAttacked(t));
-e.addQuery(R);
+A = new s();
+for (var W = 0; W < t.target.length; W++) A.addAction(t.target[W].beAttacked(t));
+e.addQuery(A);
 }
 this.checkErosionAllTarget(t.target);
 this.processAfterSkillAttack(e, t, !0);
-(q = f).push.apply(q, a(t.target));
+(Y = f).push.apply(Y, a(t.target));
 E = !0;
 t.attacker.isEnemy || p.getTargetType() !== u.TargetRange.ENEMY_ALL || (o.playerAllAttackCount += 1);
 this.tryIncrementTrialMissionCount(t);
 } else o.GM.skillController.checkEachAction(t, p, l.actionList);
 this.curSkillRate = 0;
-R = new s();
-A = new Map();
+A = new s();
+R = new Map();
 var K = {};
 K.skillRate = this.curSkillRate;
-R.addAction(new c(K, this.unitController.playSetSkillRate.bind(this.unitController)));
+A.addAction(new c(K, this.unitController.playSetSkillRate.bind(this.unitController)));
 if (this.unitType == n.PLAYER_UNIT && o.now_skill_skip_mode) ; else if (v == u.SkillEffectShowType.SPINE_ANI_SHOW) {
-(A = new Map()).set("groggy", this.checkGroggy());
-R.addAction(new c(A, this.unitController.play_SpineSkillReturnToIdle.bind(this.unitController)));
-_.forEach(function(t) {
-this != t && R.addAction(new c(A, t.unitController.playScaleRestore.bind(t.unitController)));
+(R = new Map()).set("groggy", this.checkGroggy());
+A.addAction(new c(R, this.unitController.play_SpineSkillReturnToIdle.bind(this.unitController)));
+m.forEach(function(t) {
+this != t && A.addAction(new c(R, t.unitController.playScaleRestore.bind(t.unitController)));
 }, this);
-} else _.forEach(function(t) {
-R.addAction(new c(A, t.unitController.playCardRestore.bind(t.unitController)));
+} else m.forEach(function(t) {
+A.addAction(new c(R, t.unitController.playCardRestore.bind(t.unitController)));
 }, this);
-this.unitType == n.MONSTER && h.checkLastLiveUnit(this) && R.addAction(new c(null, i.subCameraRestore.bind(i)));
-e.addQuery(R);
+this.unitType == n.MONSTER && h.checkLastLiveUnit(this) && A.addAction(new c(null, i.subCameraRestore.bind(i)));
+e.addQuery(A);
 if (this.subActionExist(l)) for (var Q = l.actionList, j = 1; j < Q.length; j++) {
 var X = Q[j];
 if (this.isAttackBySkillSubAction(X.getActionType())) {
 if (o.GM.actionController.checkInvoke(X)) {
 C = this.updateCheckTriggerOnAttackCondition(t.target, C);
 T = this.updateCheckTriggerOnAttackGoodCondition(t.target, T);
-this.doSkillAttackBySubAction(e, X, f, !E, t.attacker);
+var J = this.doSkillAttackBySubAction(e, X, f, !E, t.attacker);
+C = this.updateCheckTriggerOnAttackCondition(J.target, C);
+T = this.updateCheckTriggerOnAttackGoodCondition(J.target, T);
 E = !0;
 }
 } else o.GM.skillController.checkEachAction(t, X, Q);
@@ -20807,11 +20982,11 @@ this.checkTriggerAfterAttack(f, t.isCriti, C, T, S);
 this.unitType == n.PLAYER_UNIT && 0 == this.isEnemy && o.playerSkillCount++;
 this.isEnemy && this.isRageMode && (this.isUsedSkill = !0);
 if (!t.attacker.isEnemy) {
-R = new s();
-(A = new Map()).targetList = t.target;
-A.isEnemyAttacker = t.attacker.isEnemy;
-R.addAction(new c(A, g.playHighlightOff.bind(g)));
-e.addQuery(R);
+A = new s();
+(R = new Map()).targetList = t.target;
+R.isEnemyAttacker = t.attacker.isEnemy;
+A.addAction(new c(R, g.playHighlightOff.bind(g)));
+e.addQuery(A);
 }
 } else cc.log("error   mainAction is undefined ");
 },
@@ -20833,8 +21008,15 @@ r.checkTriggerInvoke(u.TriggerType.BE_ATTACKED_COUNTER_IN_TURN);
 }
 },
 checkTriggerInvoke: function(t) {
-arguments.length > 1 && void 0 !== arguments[1] && arguments[1], !(arguments.length > 2 && void 0 !== arguments[2]) || arguments[2];
+arguments.length > 1 && void 0 !== arguments[1] && arguments[1], !(arguments.length > 2 && void 0 !== arguments[2]) || arguments[2], 
+arguments.length > 3 && void 0 !== arguments[3] && arguments[3], arguments.length > 4 && void 0 !== arguments[4] && arguments[4];
 cc.log("checkTriggerInvoke need override");
+},
+checkTargetTriggerStatusHelperDetailed: function(t, e) {
+return new C(t, e);
+},
+checkTargetTriggerStatusHelper: function(t, e) {
+return this.checkTargetTriggerStatusHelperDetailed(t, e).hasTriggered;
 },
 checkTargetOnAttackCondition: function(t, e) {
 cc.log("checkTargetOnAttackCondition need override");
@@ -20856,9 +21038,9 @@ doSkillAttackBySubAction: function(t, e, i, n, r) {
 var l = h.getUnitList(this.isEnemy), d = h.getUnitList(!this.isEnemy), p = 1;
 e.getActionType() === u.ActionType.ATTACK_RANDOM_HIT && (p = parseInt(e.getEffectLimit() / e.getEffectValue()));
 r.isEnemy || e.getActionType() !== u.ActionType.ATTACK || e.getTargetType() !== u.TargetRange.ENEMY_ALL || (o.playerAllAttackCount += 1);
-var m = this.myNormalAttack, _ = {}, g = m.getHitEffectName();
-_.resourceName = h.getRefName(this.getId(), g);
-_.animationName = m.getHitEffectAniName();
+var _ = this.myNormalAttack, m = {}, g = _.getHitEffectName();
+m.resourceName = h.getRefName(this.getId(), g);
+m.animationName = _.getHitEffectAniName();
 for (var f = 0; f < p; f++) {
 var E = o.GM.actionController.getActionDataBySubAction(this, l, d, e), C = new s();
 for (var T in E.target) {
@@ -20867,7 +21049,7 @@ for (var T in E.target) {
 C = new s();
 for (var T in E.target) {
 var S = E.target[T];
-C.addAction(new c(_, S.unitController.playSpineOnNode.bind(S.unitController)));
+C.addAction(new c(m, S.unitController.playSpineOnNode.bind(S.unitController)));
 C.addAction(S.beAttacked(E));
 }
 t.addQuery(C);
@@ -20876,6 +21058,7 @@ this.processAfterSkillAttack(t, E, n);
 i.push.apply(i, a(E.target));
 o.curActionData.damageArr.length || (o.curActionData.damageArr = E.damageArr);
 this.tryIncrementTrialMissionCount(E);
+return E;
 }
 },
 doAbilityAttack: function(t) {
@@ -20891,8 +21074,8 @@ r.push(h.get_EffectShowNode());
 a.set("targetEffectNodeList", r);
 var d = this.myNormalAttack, p = d.getEffectShowValue();
 if (this.nAttackDamageRatioList.length > 0) {
-var m = this.createDamageShowActionList(t, this.nAttackDamageRatioList);
-a.set("damageActionArr", m);
+var _ = this.createDamageShowActionList(t, this.nAttackDamageRatioList);
+a.set("damageActionArr", _);
 a.set("hitEffName", d.getHitEffectName());
 a.set("hitEffectAniName", d.getHitEffectAniName());
 n = !0;
@@ -20905,8 +21088,8 @@ e.addQuery(i);
 this.tryIncrementTrialMissionCount(t);
 if (!1 === n) {
 i = new s();
-for (var _ = 0; _ < t.target.length; _++) {
-t.target[_].checkTriggerInvoke(u.TriggerType.BE_ATTACK_BEFORE_TIMING);
+for (var m = 0; m < t.target.length; m++) {
+t.target[m].checkTriggerInvoke(u.TriggerType.BE_ATTACK_BEFORE_TIMING);
 }
 i = new s();
 for (var g = 0; g < t.target.length; g++) i.addAction(t.target[g].beAttacked(t));
@@ -20952,10 +21135,10 @@ this.checkErosionAllTarget(t.target);
 for (var p = 0; p < t.target.length; p++) t.target[p].checkErosion();
 this.tryIncrementTrialMissionCount(t);
 this.processAfterSkillAttack(e, t, !0);
-var m = {
+var _ = {
 delayTime: .1
 };
-(i = new s()).addAction(new c(m, o.UI_M.delayTime.bind(o.UI_M)));
+(i = new s()).addAction(new c(_, o.UI_M.delayTime.bind(o.UI_M)));
 e.addQuery(i);
 o.playerNormalAttackCount += 1;
 },
@@ -21131,22 +21314,22 @@ for (var l = new Array(), h = 0, d = 0; d < e.length; d++) if (d >= e.length - 1
 var p = parseInt(c - h);
 l.push(p);
 } else {
-var m = parseInt(c * e[d] * .01);
-h += m;
-l.push(m);
+var _ = parseInt(c * e[d] * .01);
+h += _;
+l.push(_);
 }
 o.dmgList = l;
 i.push(o);
 }
 }
-var _ = new Array();
-_.push(t.attacker);
+var m = new Array();
+m.push(t.attacker);
 for (var g = [], f = function(e) {
 var a = i[e], n = a.target, o = a.dmgList;
 C = a.damageType;
 T = a.isCriti;
 var c = [];
-n.checkTriggerInvoke(u.TriggerType.BE_ATTACK_BEFORE_TIMING, _, !1);
+n.checkTriggerInvoke(u.TriggerType.BE_ATTACK_BEFORE_TIMING, m, !1);
 for (var l = function(e) {
 (function(i, a) {
 var l = {
@@ -21289,16 +21472,16 @@ executeAdditionalAttack: function(t, e) {
 var i = o.GM.actionController, a = Object.assign({}, e), n = [], l = this.myNormalAttack, d = {}, p = l.getHitEffectName();
 d.resourceName = h.getRefName(this.getId(), p);
 d.animationName = l.getHitEffectAniName();
-var m = [], _ = Array.from(this.buffList);
-for (var g in _) {
-var f = _[g], E = {};
+var _ = [], m = Array.from(this.buffList);
+for (var g in m) {
+var f = m[g], E = {};
 if (f.checkInvoke()) {
 var C = parseInt(f.powerValSub / f.power), T = i.getPowerAdditionalAttack(f.powerType, f.power, this);
 switch (f.type) {
 case u.BuffType.ADDITIONAL_ATTACK:
 for (var S = 0; S < C; S++) {
 E.power = T;
-m.push(E);
+_.push(E);
 }
 break;
 
@@ -21306,7 +21489,7 @@ case u.BuffType.RANDOM_ATTACK:
 for (S = 0; S < C; S++) {
 E.power = T;
 E.targetType = f.targetType;
-m.push(E);
+_.push(E);
 }
 break;
 
@@ -21316,26 +21499,26 @@ case u.BuffType.RANDOM_ATTRIBUTE_ATTACK.WIND:
 case u.BuffType.RANDOM_ATTRIBUTE_ATTACK.THUNDER:
 case u.BuffType.RANDOM_ATTRIBUTE_ATTACK.LIGHT:
 case u.BuffType.RANDOM_ATTRIBUTE_ATTACK.DARK:
-var R = this._getAttributeAttack(f.type);
+var A = this._getAttributeAttack(f.type);
 for (S = 0; S < C; S++) {
-E.attribute = R.attribute;
+E.attribute = A.attribute;
 E.power = T;
 E.targetType = f.targetType;
-m.push(E);
-d.resourceName = h.getRefName(this.getId(), R.effectName);
+_.push(E);
+d.resourceName = h.getRefName(this.getId(), A.effectName);
 d.animationName = "01";
 }
 }
 }
 }
-for (var A in m) {
-a.power = m[A].power;
-m[A].hasOwnProperty("attribute") && (a.attribute = m[A].attribute);
+for (var R in _) {
+a.power = _[R].power;
+_[R].hasOwnProperty("attribute") && (a.attribute = _[R].attribute);
 var M = a.target, b = !1;
 for (var g in M) M[g].curHp > 0 && (b = !0);
-if (m[A].targetType) {
+if (_[R].targetType) {
 var I = h.getUnitList(!this.isEnemy);
-a.target = h.getTargetListRandomAttack(m[A].targetType, I);
+a.target = h.getTargetListRandomAttack(_[R].targetType, I);
 } else if (!b) {
 I = h.getUnitList(!this.isEnemy);
 var P = [];
@@ -21441,13 +21624,14 @@ o.playerTotalHitCount++;
 }
 }
 });
-e.exports = E;
+e.exports = S;
 cc._RF.pop();
 }, {
 BattleConstants: "BattleConstants",
 BattleData: "BattleData",
 BattleDebugLogManager: "BattleDebugLogManager",
 BattleFunction: "BattleFunction",
+CheckTargetTriggerAbilityUtil: "CheckTargetTriggerAbilityUtil",
 CommonFunction: "CommonFunction",
 EnumTypes: "EnumTypes",
 EquipmentConst: "EquipmentConst",
@@ -21625,8 +21809,8 @@ QuestConst: "QuestConst"
 BootRoot: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "f06a6SZVa5H9Zu1BPt524We", "BootRoot");
-var a = t("Singleton"), n = t("MinigamePlayData"), o = t("AdvSingleton"), r = t("Async"), s = t("OAuth"), c = t("Environment"), l = t("ErrorManager"), u = t("NoticeManager"), h = t("ErrorModel"), d = t("FixedTimeScheduler"), p = t("SingletonConst"), m = t("StaticResourceConst"), _ = t("LocalDataConst"), g = t("EnvironmentConst"), f = (t("ErrorCode"), 
-t("PopupUtils")), E = t("FileLoaderManager"), C = t("DownManifestManager"), T = t("MemoryManager"), S = t("AdvSingletonConst"), R = t("ResLoader"), A = (t("ResLeakChecker"), 
+var a = t("Singleton"), n = t("MinigamePlayData"), o = t("AdvSingleton"), r = t("Async"), s = t("OAuth"), c = t("Environment"), l = t("ErrorManager"), u = t("NoticeManager"), h = t("ErrorModel"), d = t("FixedTimeScheduler"), p = t("SingletonConst"), _ = t("StaticResourceConst"), m = t("LocalDataConst"), g = t("EnvironmentConst"), f = (t("ErrorCode"), 
+t("PopupUtils")), E = t("FileLoaderManager"), C = t("DownManifestManager"), T = t("MemoryManager"), S = t("AdvSingletonConst"), A = t("ResLoader"), R = (t("ResLeakChecker"), 
 t("SoundManager"));
 cc.Class({
 extends: cc.Component,
@@ -21642,13 +21826,13 @@ a.localData = {};
 a.modelMaps = {};
 a.tempUserPrefs = {};
 a.tempReadNoticeCds = [];
-a.localData[_.REQUEST_API_LIST] = [];
-a.localData[_.REQUEST_API_DEL_LIST] = [];
-a.localData[_.GACHA_MOVIE_HIDE_FLAGS] = {};
-a.localData[_.IS_DISPLAYED_SHOP_BOOST_POPUP_MAP] = {};
-a.localData[_.IS_OPEN_SYSTEM_POPUP] = !1;
-a.localData[_.USER_VERSION] = {};
-a.localData[_.CHARACTER_EPISODE_RELEASE_FLAGS] = {};
+a.localData[m.REQUEST_API_LIST] = [];
+a.localData[m.REQUEST_API_DEL_LIST] = [];
+a.localData[m.GACHA_MOVIE_HIDE_FLAGS] = {};
+a.localData[m.IS_DISPLAYED_SHOP_BOOST_POPUP_MAP] = {};
+a.localData[m.IS_OPEN_SYSTEM_POPUP] = !1;
+a.localData[m.USER_VERSION] = {};
+a.localData[m.CHARACTER_EPISODE_RELEASE_FLAGS] = {};
 a.soundManager = null;
 a.ServiceManager = null;
 window.setIntervalId && clearInterval(window.setIntervalId);
@@ -21676,7 +21860,7 @@ t(e);
 a.fileLoaderManager = new E();
 a.downManifestManager = new C();
 a.memoryManager = new T();
-a.soundManager = new A();
+a.soundManager = new R();
 a[p.SCHEDULER] = new d();
 var e = [];
 e.push(this._setEnvironment.bind(this));
@@ -21691,7 +21875,7 @@ e.push(this._transitionNextScene.bind(this));
 r.waterfall(e);
 },
 _setEnvironment: function(t) {
-R.loader.loadRes("system/environment", function(e, i) {
+A.loader.loadRes("system/environment", function(e, i) {
 if (null === e) {
 var n = new c(i.json);
 a[p.ENVIRONMENT] = n;
@@ -21705,10 +21889,10 @@ a[p.OAUTH] = r;
 return t();
 }
 cc.log("ERROR: Not Fround Environment File");
-}, m.USE_KEY);
+}, _.USE_KEY);
 },
 _setErrorManager: function(t) {
-R.loader.loadRes("system/error", function(e, i) {
+A.loader.loadRes("system/error", function(e, i) {
 if (null === e) {
 var n = i.json.map(function(t) {
 return new h(t);
@@ -21717,27 +21901,27 @@ a[p.ERROR_MANAGER] = new l(n);
 return t();
 }
 cc.log("[error] Not Fround Error File");
-}, m.USE_KEY);
+}, _.USE_KEY);
 },
 _setErrorPopup: function(t) {
 var e = [];
 e.push(function(t) {
-R.loader.loadRes(m.POPUP_WINDOW_OPEN_ANIM_CLIP_PATH, cc.AnimationClip, function(e, i) {
-a.staticRes[m.POPUP_WINDOW_OPEN_ANIM_CLIP_PATH] = i;
+A.loader.loadRes(_.POPUP_WINDOW_OPEN_ANIM_CLIP_PATH, cc.AnimationClip, function(e, i) {
+a.staticRes[_.POPUP_WINDOW_OPEN_ANIM_CLIP_PATH] = i;
 t();
-}, m.USE_KEY);
+}, _.USE_KEY);
 });
 e.push(function(t) {
-R.loader.loadRes(m.POPUP_WINDOW_CLOSE_ANIM_CLIP_PATH, cc.AnimationClip, function(e, i) {
-a.staticRes[m.POPUP_WINDOW_CLOSE_ANIM_CLIP_PATH] = i;
+A.loader.loadRes(_.POPUP_WINDOW_CLOSE_ANIM_CLIP_PATH, cc.AnimationClip, function(e, i) {
+a.staticRes[_.POPUP_WINDOW_CLOSE_ANIM_CLIP_PATH] = i;
 t();
-}, m.USE_KEY);
+}, _.USE_KEY);
 });
 e.push(function(t) {
-R.loader.loadRes(m.DIALOG_PREFAB_PATH, cc.Prefab, function(e, i) {
-a.staticRes[m.DIALOG_PREFAB_PATH] = i;
+A.loader.loadRes(_.DIALOG_PREFAB_PATH, cc.Prefab, function(e, i) {
+a.staticRes[_.DIALOG_PREFAB_PATH] = i;
 t();
-}, m.USE_KEY);
+}, _.USE_KEY);
 });
 r.waterfall(e, t);
 },
@@ -21771,56 +21955,56 @@ return t();
 _setLoading: function(t) {
 var e = [];
 e.push(function(t) {
-R.loader.loadRes(m.LOADING_SIMPLE_PREFAB_PATH, cc.Prefab, function(e, i) {
-a.staticRes[m.LOADING_SIMPLE_PREFAB_PATH] = i;
+A.loader.loadRes(_.LOADING_SIMPLE_PREFAB_PATH, cc.Prefab, function(e, i) {
+a.staticRes[_.LOADING_SIMPLE_PREFAB_PATH] = i;
 t();
-}, m.USE_KEY);
+}, _.USE_KEY);
 });
 e.push(function(t) {
-R.loader.loadRes(m.LOADING_PROGRESS_CHARA_PREFAB_PATH, cc.Prefab, function(e, i) {
-a.staticRes[m.LOADING_PROGRESS_CHARA_PREFAB_PATH] = i;
+A.loader.loadRes(_.LOADING_PROGRESS_CHARA_PREFAB_PATH, cc.Prefab, function(e, i) {
+a.staticRes[_.LOADING_PROGRESS_CHARA_PREFAB_PATH] = i;
 t();
-}, m.USE_KEY);
+}, _.USE_KEY);
 });
 e.push(function(t) {
-R.loader.loadRes(m.LOADING_PROGRESS_TIPS_PREFAB_PATH, cc.Prefab, function(e, i) {
-a.staticRes[m.LOADING_PROGRESS_TIPS_PREFAB_PATH] = i;
+A.loader.loadRes(_.LOADING_PROGRESS_TIPS_PREFAB_PATH, cc.Prefab, function(e, i) {
+a.staticRes[_.LOADING_PROGRESS_TIPS_PREFAB_PATH] = i;
 t();
-}, m.USE_KEY);
+}, _.USE_KEY);
 });
 e.push(function(t) {
-R.loader.loadRes(m.LOADING_ILLUST_PREFAB_PATH, cc.Prefab, function(e, i) {
-a.staticRes[m.LOADING_ILLUST_PREFAB_PATH] = i;
+A.loader.loadRes(_.LOADING_ILLUST_PREFAB_PATH, cc.Prefab, function(e, i) {
+a.staticRes[_.LOADING_ILLUST_PREFAB_PATH] = i;
 t();
-}, m.USE_KEY);
+}, _.USE_KEY);
 });
 r.waterfall(e, t);
 },
 _setStaticResource: function(t) {
 var e = [];
 e.push(function(t) {
-R.loader.loadRes(m.SIMPLE_TEX_PATH, cc.SpriteFrame, function(e, i) {
-a.staticRes[m.SIMPLE_TEX_PATH] = i;
+A.loader.loadRes(_.SIMPLE_TEX_PATH, cc.SpriteFrame, function(e, i) {
+a.staticRes[_.SIMPLE_TEX_PATH] = i;
 t();
-}, m.USE_KEY);
+}, _.USE_KEY);
 });
 e.push(function(t) {
-R.loader.loadRes(m.SE.START, cc.AudioClip, function(e, i) {
-a.staticRes[m.SE.START] = i;
+A.loader.loadRes(_.SE.START, cc.AudioClip, function(e, i) {
+a.staticRes[_.SE.START] = i;
 t();
-}, m.USE_KEY);
+}, _.USE_KEY);
 });
 e.push(function(t) {
-R.loader.loadRes(m.SE.SELECT, cc.AudioClip, function(e, i) {
-a.staticRes[m.SE.SELECT] = i;
+A.loader.loadRes(_.SE.SELECT, cc.AudioClip, function(e, i) {
+a.staticRes[_.SE.SELECT] = i;
 t();
-}, m.USE_KEY);
+}, _.USE_KEY);
 });
 e.push(function(t) {
-R.loader.loadRes(m.TAP_EFFECT_PREFAB_PATH, cc.Prefab, function(e, i) {
-a.staticRes[m.TAP_EFFECT_PREFAB_PATH] = i;
+A.loader.loadRes(_.TAP_EFFECT_PREFAB_PATH, cc.Prefab, function(e, i) {
+a.staticRes[_.TAP_EFFECT_PREFAB_PATH] = i;
 t();
-}, m.USE_KEY);
+}, _.USE_KEY);
 });
 r.waterfall(e, t);
 },
@@ -22567,7 +22751,7 @@ ResourceUtils: "ResourceUtils"
 BuffMapper: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "dc0e136k5NOi5HJwT2gYIYs", "BuffMapper");
-var a = t("EnumTypes"), n = t("Buff"), o = t("AtkChange"), r = t("AtkChangeStockabel"), s = t("AtkChangeForEquipment"), c = t("LowHpAtkChange"), l = t("AtkChangeByBuffCount"), u = t("DefChangeByBuffCount"), h = t("DefChange"), d = t("DefChangeStockable"), p = t("DefChangeForEquipment"), m = t("HpChange"), _ = t("HpChangeStockable"), g = t("HpChangeForEquipment"), f = t("LowHpDefChange"), E = t("Confuse"), C = t("PlusUnisonAttackChance"), T = t("PlusCastBadConditionChance"), S = t("RecoveryPowerUp"), R = t("RecoveryLimitUp"), A = t("CriticalChanceUp"), M = t("SealPlusSkillRate"), b = t("PlusSkillRate"), I = t("ImmuneBadCondition"), P = t("PreventBadCondition"), y = t("DarknessOnNormalAttk"), v = t("DarknessOnAll"), N = t("SkillDamageUp"), L = t("NormalAttackCounter"), B = t("NormalAttackEvasion"), w = t("NormalAttackHpDrain"), D = t("AllCounter"), U = t("Poison"), F = t("DeadlyPoison"), O = t("Regeneration"), k = t("AutoPlusSkillRate"), x = t("AdjustHateWeightFromEnemy"), V = t("Paralysis"), G = t("Stun"), H = t("Sleep"), q = t("PlusUnisonAttackPower"), Y = t("DeathSentence"), W = t("Erosion"), K = t("AtkChangeByElement"), Q = t("DamageChangeByElement"), j = t("RandomAttack"), X = {};
+var a = t("EnumTypes"), n = t("Buff"), o = t("AtkChange"), r = t("AtkChangeStockabel"), s = t("AtkChangeForEquipment"), c = t("LowHpAtkChange"), l = t("AtkChangeByBuffCount"), u = t("DefChangeByBuffCount"), h = t("DefChange"), d = t("DefChangeStockable"), p = t("DefChangeForEquipment"), _ = t("HpChange"), m = t("HpChangeStockable"), g = t("HpChangeForEquipment"), f = t("LowHpDefChange"), E = t("Confuse"), C = t("PlusUnisonAttackChance"), T = t("PlusCastBadConditionChance"), S = t("RecoveryPowerUp"), A = t("RecoveryLimitUp"), R = t("CriticalChanceUp"), M = t("SealPlusSkillRate"), b = t("PlusSkillRate"), I = t("ImmuneBadCondition"), P = t("PreventBadCondition"), y = t("DarknessOnNormalAttk"), v = t("DarknessOnAll"), N = t("SkillDamageUp"), L = t("NormalAttackCounter"), B = t("NormalAttackEvasion"), w = t("NormalAttackHpDrain"), D = t("AllCounter"), U = t("Poison"), F = t("DeadlyPoison"), O = t("Regeneration"), k = t("AutoPlusSkillRate"), x = t("AdjustHateWeightFromEnemy"), V = t("Paralysis"), G = t("Stun"), H = t("Sleep"), Y = t("PlusUnisonAttackPower"), q = t("DeathSentence"), W = t("Erosion"), K = t("AtkChangeByElement"), Q = t("DamageChangeByElement"), j = t("RandomAttack"), X = {};
 X[a.BuffType.ATK_CHANGE] = o;
 X[a.BuffType.ATK_CHANGE_STOCKABEL] = r;
 X[a.BuffType.ATK_CHANGE_FOR_EQUIPMENT] = s;
@@ -22578,15 +22762,15 @@ X[a.BuffType.DEF_CHANGE] = h;
 X[a.BuffType.DEF_CHANGE_STOCKABLE] = d;
 X[a.BuffType.DEF_CHANGE_FOR_EQUIPMENT] = p;
 X[a.BuffType.LOW_HP_DEF_CHANGE] = f;
-X[a.BuffType.HP_CHANGE] = m;
-X[a.BuffType.HP_CHANGE_STOCKABLE] = _;
+X[a.BuffType.HP_CHANGE] = _;
+X[a.BuffType.HP_CHANGE_STOCKABLE] = m;
 X[a.BuffType.HP_CHANGE_FOR_EQUIPMENT] = g;
 X[a.BuffType.CONFUSE] = E;
 X[a.BuffType.PLUS_UNISON_ATTACK_CHANCE] = C;
 X[a.BuffType.PLUS_CAST_BAD_CONDITION_CHANCE] = T;
 X[a.BuffType.RECOVERY_POWER_UP] = S;
-X[a.BuffType.RECOVERY_LIMIT_UP] = R;
-X[a.BuffType.CRITICAL_CHANCE_UP] = A;
+X[a.BuffType.RECOVERY_LIMIT_UP] = A;
+X[a.BuffType.CRITICAL_CHANCE_UP] = R;
 X[a.BuffType.SEAL_PLUS_SKILL_RATE] = M;
 X[a.BuffType.PLUS_SKILL_RATE] = b;
 X[a.BuffType.IMMUNE_BAD_CONDITION] = I;
@@ -22606,8 +22790,8 @@ X[a.BuffType.PARALYSIS] = V;
 X[a.BuffType.STUN] = G;
 X[a.BuffType.SLEEP] = H;
 X[a.BuffType.DEADLY_POISON] = F;
-X[a.BuffType.PLUS_UNISON_ATTACK_POWER] = q;
-X[a.BuffType.DEATH_SENTENCE] = Y;
+X[a.BuffType.PLUS_UNISON_ATTACK_POWER] = Y;
+X[a.BuffType.DEATH_SENTENCE] = q;
 X[a.BuffType.EROSION] = W;
 X[a.BuffType.ATK_CHANGE_BY_ELEMENT] = K;
 X[a.BuffType.DAMAGE_CHANGE_BY_ELEMENT] = Q;
@@ -22701,7 +22885,7 @@ arguments[6] && (this.endType = arguments[6]);
 arguments[7] && (this.endVal = arguments[7]);
 },
 isGoodBuff: function() {
-return this.type == n.BuffType.ATK_CHANGE || this.type == n.BuffType.DEF_CHANGE || this.type == n.BuffType.HP_CHANGE || this.type == n.BuffType.LUK_CHANGE || this.type == n.BuffType.ATK_CHANGE_STOCKABEL || this.type == n.BuffType.DEF_CHANGE_STOCKABLE || this.type == n.BuffType.HP_CHANGE_STOCKABLE || this.type == n.BuffType.LUK_CHANGE_STOCKABLE || this.type == n.BuffType.PLUS_UNISON_ATTACK_CHANCE || this.type == n.BuffType.PLUS_CAST_BAD_CONDITION_CHANCE || this.type == n.BuffType.RECOVERY_POWER_UP || this.type == n.BuffType.CRITICAL_CHANCE_UP || this.type == n.BuffType.PLUS_SKILL_RATE || this.type == n.BuffType.PREVENT_BAD_CONDITION || this.type == n.BuffType.PLUS_UNISON_ATTACK_POWER || this.type == n.BuffType.SKILL_DAMAGE_UP || this.type == n.BuffType.HP_CHANGE_FOR_EQUIPMENT || this.type == n.BuffType.ATK_CHANGE_FOR_EQUIPMENT || this.type == n.BuffType.DEF_CHANGE_FOR_EQUIPMENT || this.type == n.BuffType.LOW_HP_ATK_CHANGE || this.type == n.BuffType.LOW_HP_DEF_CHANGE || this.type == n.BuffType.ATK_CHANGE_BY_BUFF_COUNT || this.type == n.BuffType.DEF_CHANGE_BY_BUFF_COUNT ? this.power >= 0 : this.type == n.BuffType.DAMAGE_CHANGE || this.type == n.BuffType.DAMAGE_CHANGE_BY_ELEMENT || this.type == n.BuffType.DAMAGE_CHANGE_BY_CHARA_TYPE ? !(this.power >= 0) : !(this.type != n.BuffType.LOW_HP_ATK_UP && this.type != n.BuffType.LOW_HP_DEF_UP && this.type != n.BuffType.HIGH_HP_ATK_UP && this.type != n.BuffType.ATK_CHANGE_BY_ELEMENT && this.type != n.BuffType.RECOVERY_LIMIT_UP && this.type != n.BuffType.IMMUNE_BAD_CONDITION && this.type != n.BuffType.DAMAGE_BARRIER && this.type != n.BuffType.IMMORTAL && this.type != n.BuffType.NORMAL_ATTACK_COUNTER && this.type != n.BuffType.NORMAL_ATTACK_EVASION && this.type != n.BuffType.NORMAL_ATTACK_HP_DRAIN && this.type != n.BuffType.ALL_COUNTER && this.type != n.BuffType.REGENERATION && this.type != n.BuffType.AUTO_PLUS_SKILL_RATE && this.type != n.BuffType.ADJUST_HATE_WEIGHT_FROM_ENEMY && this.type != n.BuffType.ITEM_DROP_RATE_UP && this.type != n.BuffType.GOLD_DROP_RATE_UP && this.type != n.BuffType.GET_EXP_RATE_UP && this.type != n.BuffType.ADDITIONAL_ATTACK && this.type != n.BuffType.RANDOM_ATTACK && this.type != n.BuffType.CANCEL_BUFF_BARRIER && this.type != n.BuffType.DEBUFF_BARRIER && !_.includes(n.BuffType.RANDOM_ATTRIBUTE_ATTACK, this.type)) || this.type != n.BuffType.POISON && this.type != n.BuffType.PARALYSIS && this.type != n.BuffType.STUN && this.type != n.BuffType.SLEEP && this.type != n.BuffType.CONFUSE && this.type != n.BuffType.DARKNESS_ON_NORMAL_ATTK && this.type != n.BuffType.DARKNESS_ON_ALL && this.type != n.BuffType.ADD_DEBUFF_TURN && this.type != n.BuffType.ZOMBIE && this.type != n.BuffType.CURSE && this.type != n.BuffType.DEATH_SENTENCE && this.type != n.BuffType.SEAL_SKILL && this.type != n.BuffType.SEAL_PLUS_SKILL_RATE && this.type != n.BuffType.DEADLY_POISON && this.type != n.BuffType.EROSION && ((this.type == n.BuffType.LOW_HP_SKILL_DAMAGE_CHANGE || this.type == n.BuffType.HIGH_HP_SKILL_DAMAGE_CHANGE) && this.power >= 100);
+return this.type == n.BuffType.ATK_CHANGE || this.type == n.BuffType.DEF_CHANGE || this.type == n.BuffType.HP_CHANGE || this.type == n.BuffType.LUK_CHANGE || this.type == n.BuffType.ATK_CHANGE_STOCKABEL || this.type == n.BuffType.DEF_CHANGE_STOCKABLE || this.type == n.BuffType.HP_CHANGE_STOCKABLE || this.type == n.BuffType.LUK_CHANGE_STOCKABLE || this.type == n.BuffType.PLUS_UNISON_ATTACK_CHANCE || this.type == n.BuffType.PLUS_CAST_BAD_CONDITION_CHANCE || this.type == n.BuffType.RECOVERY_POWER_UP || this.type == n.BuffType.CRITICAL_CHANCE_UP || this.type == n.BuffType.PLUS_SKILL_RATE || this.type == n.BuffType.PREVENT_BAD_CONDITION || this.type == n.BuffType.PLUS_UNISON_ATTACK_POWER || this.type == n.BuffType.SKILL_DAMAGE_UP || this.type == n.BuffType.HP_CHANGE_FOR_EQUIPMENT || this.type == n.BuffType.ATK_CHANGE_FOR_EQUIPMENT || this.type == n.BuffType.DEF_CHANGE_FOR_EQUIPMENT || this.type == n.BuffType.LOW_HP_ATK_CHANGE || this.type == n.BuffType.LOW_HP_DEF_CHANGE || this.type == n.BuffType.ATK_CHANGE_BY_BUFF_COUNT || this.type == n.BuffType.DEF_CHANGE_BY_BUFF_COUNT ? this.power >= 0 : this.type == n.BuffType.DAMAGE_CHANGE || this.type == n.BuffType.DAMAGE_CHANGE_BY_ELEMENT || this.type == n.BuffType.DAMAGE_CHANGE_BY_CHARA_TYPE ? !(this.power >= 0) : !(this.type != n.BuffType.LOW_HP_ATK_UP && this.type != n.BuffType.LOW_HP_DEF_UP && this.type != n.BuffType.HIGH_HP_ATK_UP && this.type != n.BuffType.HIGH_HP_DEF_UP && this.type != n.BuffType.ATK_CHANGE_BY_ELEMENT && this.type != n.BuffType.RECOVERY_LIMIT_UP && this.type != n.BuffType.IMMUNE_BAD_CONDITION && this.type != n.BuffType.DAMAGE_BARRIER && this.type != n.BuffType.IMMORTAL && this.type != n.BuffType.NORMAL_ATTACK_COUNTER && this.type != n.BuffType.NORMAL_ATTACK_EVASION && this.type != n.BuffType.NORMAL_ATTACK_HP_DRAIN && this.type != n.BuffType.ALL_COUNTER && this.type != n.BuffType.REGENERATION && this.type != n.BuffType.AUTO_PLUS_SKILL_RATE && this.type != n.BuffType.ADJUST_HATE_WEIGHT_FROM_ENEMY && this.type != n.BuffType.ITEM_DROP_RATE_UP && this.type != n.BuffType.GOLD_DROP_RATE_UP && this.type != n.BuffType.GET_EXP_RATE_UP && this.type != n.BuffType.ADDITIONAL_ATTACK && this.type != n.BuffType.RANDOM_ATTACK && this.type != n.BuffType.CANCEL_BUFF_BARRIER && this.type != n.BuffType.DEBUFF_BARRIER && !_.includes(n.BuffType.RANDOM_ATTRIBUTE_ATTACK, this.type)) || this.type != n.BuffType.POISON && this.type != n.BuffType.PARALYSIS && this.type != n.BuffType.STUN && this.type != n.BuffType.SLEEP && this.type != n.BuffType.CONFUSE && this.type != n.BuffType.DARKNESS_ON_NORMAL_ATTK && this.type != n.BuffType.DARKNESS_ON_ALL && this.type != n.BuffType.ADD_DEBUFF_TURN && this.type != n.BuffType.ZOMBIE && this.type != n.BuffType.CURSE && this.type != n.BuffType.DEATH_SENTENCE && this.type != n.BuffType.SEAL_SKILL && this.type != n.BuffType.SEAL_PLUS_SKILL_RATE && this.type != n.BuffType.DEADLY_POISON && this.type != n.BuffType.EROSION && ((this.type == n.BuffType.LOW_HP_SKILL_DAMAGE_CHANGE || this.type == n.BuffType.HIGH_HP_SKILL_DAMAGE_CHANGE) && this.power >= 100);
 },
 isBadConditionBuff: function() {
 return this.type == n.BuffType.POISON || this.type == n.BuffType.PARALYSIS || this.type == n.BuffType.STUN || this.type == n.BuffType.SLEEP || this.type == n.BuffType.CONFUSE || this.type == n.BuffType.DARKNESS_ON_NORMAL_ATTK || this.type == n.BuffType.DARKNESS_ON_ALL || this.type == n.BuffType.ADD_DEBUFF_TURN || this.type == n.BuffType.ZOMBIE || this.type == n.BuffType.CURSE || this.type == n.BuffType.DEATH_SENTENCE || this.type == n.BuffType.SEAL_SKILL || this.type == n.BuffType.SEAL_PLUS_SKILL_RATE || this.type == n.BuffType.DEADLY_POISON || this.type == n.BuffType.EROSION;
@@ -22782,6 +22966,9 @@ return "属性攻撃力UP";
 
 case n.BuffType.HIGH_HP_ATK_UP:
 return "HPが高いほど攻撃力UP";
+
+case n.BuffType.HIGH_HP_DEF_UP:
+return "HPが高いほど防御力UP";
 
 case n.BuffType.RECOVERY_LIMIT_UP:
 return "回復上限UP";
@@ -23085,7 +23272,7 @@ BulkSkipDetailPopup: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "ad5c3C1H71FP4wekDUsIOBN", "BulkSkipDetailPopup");
 var a = t("PopupBase"), n = t("Singleton"), o = t("CommonButton"), r = (t("CommonCountView"), 
-t("GameConst")), s = t("ItemConst"), c = t("QuestConst"), l = t("UserPrefConst"), u = t("QuestUtils"), h = t("CampaignUtils"), d = t("CommonUtils"), p = t("ItemUtils"), m = t("ResourceUtils"), _ = (t("TimeUtils"), 
+t("GameConst")), s = t("ItemConst"), c = t("QuestConst"), l = t("UserPrefConst"), u = t("QuestUtils"), h = t("CampaignUtils"), d = t("CommonUtils"), p = t("ItemUtils"), _ = t("ResourceUtils"), m = (t("TimeUtils"), 
 t("LocalDataConst")), g = t("PopupUtils");
 cc.Class({
 extends: a,
@@ -23169,10 +23356,10 @@ var t = 0, e = 0, i = 0, a = 0, o = !1;
 for (var r in this._userQuest) {
 var c = this._userQuestStatus[r].weekFlag, l = this._userQuestStatus[r].nowUnlockUserBoost;
 for (var u in this._userQuest[r]) {
-var h = this._userQuest[r][u], d = h.stamina, m = h.challengeCount;
+var h = this._userQuest[r][u], d = h.stamina, _ = h.challengeCount;
 if (c || l || this._openFlag) {
-t += d * m;
-e += m;
+t += d * _;
+e += _;
 }
 }
 if (!c && !l && this._openFlag) {
@@ -23184,13 +23371,13 @@ a = this._maxFreeOpenCount - this._todayUnlockUserBoosts.length;
 }
 }
 i = o ? i - a : i;
-var _ = t - n.dao[n.USER].getCurrentStaminaInfo().currentStamina, g = 0, f = 0;
-if (_ > 0) {
+var m = t - n.dao[n.USER].getCurrentStaminaInfo().currentStamina, g = 0, f = 0;
+if (m > 0) {
 var E = n.dao[n.USER].getMaxStamina();
-g = Math.floor(_ / E);
-_ % E > E / 2 ? g++ : _ % E > 0 && f++;
+g = Math.floor(m / E);
+m % E > E / 2 ? g++ : m % E > 0 && f++;
 var C = p.getUserItemCount(s.AP_CONSUME_ITEM), T = p.getUserItemCount(s.AP_CONSUME_ITEM_HALF);
-if (this.isEnoughRecoveryAgentAp(_)) if (g > C) {
+if (this.isEnoughRecoveryAgentAp(m)) if (g > C) {
 f += 2 * (g - C);
 g = p.getUserItemCount(s.AP_CONSUME_ITEM);
 } else if (f > T) {
@@ -23229,7 +23416,7 @@ this.skipBtn.setTouchEnable(!1);
 var e = {
 dropDestination: d.getUserPref(l.PREF_KEY.DROP_EQUIPMENT_DESTINATION, l.USER_PREF_GET_TYPE.INTEGER, c.QUEST_DROP_EQUIPMENT_DESTINATION_TYPE.ONLY_UNIQUE_ON_HAND),
 commonAutoSell: d.getUserPref(l.PREF_KEY.DROP_COMMON_EQUIPMENT_AUTO_SELL, l.USER_PREF_GET_TYPE.BOOLEAN, !1)
-}, i = n.localData[_.SELECT_QUEST_DECK_ORDER];
+}, i = n.localData[m.SELECT_QUEST_DECK_ORDER];
 n.QuestService.skipDaily(this._openFlag, i, e, function(t, e) {
 this._root.redrawUIHeader();
 this._root.openQuestBulkSkipResultPopup(t, e, this.close.bind(this));
@@ -23258,7 +23445,7 @@ this.redraw();
 }.bind(this), o.SE_NAME.EQUIP);
 },
 _setThumbnailParam: function(t, e, i) {
-m.addSprite(e, m.getFileNameItemThumbnail(t));
+_.addSprite(e, _.getFileNameItemThumbnail(t));
 var a = p.getUserItemCount(t);
 i.string = a;
 },
@@ -23283,8 +23470,8 @@ for (var l in this._userQuest[n]) if (this._userQuest[n][l].getMaxDayPlayCount()
 e[n][l] = {};
 var d = u.getCostAp(this._userQuest[n][l].getQuestStageMaster());
 e[n][l].stamina = d;
-var p = this._userQuest[n][l].getMaxDayPlayCount(), m = this._userQuest[n][l].getTodayPlayCount();
-e[n][l].challengeCount = Math.max(0, Math.min(p - m, p));
+var p = this._userQuest[n][l].getMaxDayPlayCount(), _ = this._userQuest[n][l].getTodayPlayCount();
+e[n][l].challengeCount = Math.max(0, Math.min(p - _, p));
 }
 }
 this._userQuest = e;
@@ -24029,7 +24216,7 @@ CabinRoot: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "b41adfn5b5K/aD4L7AdYjDR", "CabinRoot");
 var a = t("OutGameRootBase"), n = t("Singleton"), o = t("CabinViewSetting"), r = t("StoryUtils"), s = t("CabinUtils"), c = t("PopupUtils"), l = t("ResourceUtils"), u = t("ExtensionAdvUtils"), h = t("GameConst"), d = (t("StoryConst"), 
-t("SceneConst")), p = t("SingletonConst"), m = t("LocalDataConst");
+t("SceneConst")), p = t("SingletonConst"), _ = t("LocalDataConst");
 cc.Class({
 extends: a,
 properties: {
@@ -24117,7 +24304,7 @@ if (e) return e();
 }.bind(this));
 },
 saveCabinDiaryConditionScrollPosition: function() {
-this.cabinDiarySubRoot && this.cabinDiarySubRoot.cabinDiaryConditionThumbnailListView && this.cabinDiarySubRoot.cabinDiaryConditionThumbnailListView.scrollView && (n.localData[m.CABIN_DIARY_CONDITION_SCROLL_POSITIONS] = this.cabinDiarySubRoot.cabinDiaryConditionThumbnailListView.scrollView.getScrollOffset());
+this.cabinDiarySubRoot && this.cabinDiarySubRoot.cabinDiaryConditionThumbnailListView && this.cabinDiarySubRoot.cabinDiaryConditionThumbnailListView.scrollView && (n.localData[_.CABIN_DIARY_CONDITION_SCROLL_POSITIONS] = this.cabinDiarySubRoot.cabinDiaryConditionThumbnailListView.scrollView.getScrollOffset());
 }
 });
 cc._RF.pop();
@@ -24360,8 +24547,8 @@ c.setPosition(cc.v2(d, p));
 if (s >= i) {
 c.setPosition(e);
 a && a();
-var m = n.updateCallbacks.indexOf(u);
-n.updateCallbacks.splice(m, 1);
+var _ = n.updateCallbacks.indexOf(u);
+n.updateCallbacks.splice(_, 1);
 }
 }.bind(this);
 n.updateCallbacks.push(u);
@@ -25346,10 +25533,10 @@ i[o][r].push(e[n]);
 }
 return i;
 }
-function R(t, e) {
+function A(t, e) {
 return s.convertEffectText(t, e);
 }
-function A(t, e, i, a, n, o, r) {
+function R(t, e, i, a, n, o, r) {
 return new c({
 abilityId: t,
 level: e,
@@ -25397,7 +25584,7 @@ return e.getAbilityId() === t.getAbilityId();
 }), r = m(i.getAbilityFortifyType()), c = a.dao.CharacterAbilityEffectMasters.filter(function(t) {
 return t.getAbilityId() === i.getAbilityId() && t.getLevel() === r;
 });
-s.push(g(t.getIndex(), i, c, R(c), r, r, o, e.getRarity(), !0, t.getIndex() === n.SUB_ABILITY_INDEX));
+s.push(g(t.getIndex(), i, c, A(c), r, r, o, e.getRarity(), !0, t.getIndex() === n.SUB_ABILITY_INDEX));
 });
 return s;
 },
@@ -25416,25 +25603,25 @@ createCharacterAbilityEffectMasterMap: S,
 createCharacterAbilityInfoArray: function(t, e, i, a, r, s) {
 var c = C(t), l = T(c), u = S(c), h = o.getExceedLimitMasterArrayByExceedLimitType(a), d = [];
 for (var p in l) {
-var m = l[p], f = m.getAbilityId(), E = c[f].getIndex(), A = 1, M = Object.keys(u[f]).length;
-r ? A = r.getAbilityLevelByIndex(E) : s && (A = M);
-var b = u[f][A], I = R(b), P = _.find(h, function(t) {
+var m = l[p], f = m.getAbilityId(), E = c[f].getIndex(), R = 1, M = Object.keys(u[f]).length;
+r ? R = r.getAbilityLevelByIndex(E) : s && (R = M);
+var b = u[f][R], I = A(b), P = _.find(h, function(t) {
 return t.getAbilityCount() === E;
 });
 if (P) {
-var y = P.getExceedLimit(), v = y <= i, N = E === n.SUB_ABILITY_INDEX, L = g(E, m, b, I, A, M, y, e, v, N);
+var y = P.getExceedLimit(), v = y <= i, N = E === n.SUB_ABILITY_INDEX, L = g(E, m, b, I, R, M, y, e, v, N);
 d.push(L);
 }
 }
 return d;
 },
-convertEffectText: R,
+convertEffectText: A,
 createAbilityEffectTextIncludeAwake: function(t, e, i) {
 Array.isArray(i) || (i = t.getEnabledAwakeEffectMasterArray());
 var a = t.getUserAbilityGroupModel().getUserAbilityMainModelByIndex(e);
-return R(A(a.getAbilityId(), a.getLevel(), a.getAbilityIndex(), t.getRarity(), t.getExceedLimit(), t.getCharacterExceedLimitMasterArray(), i).getCurrentUserAbilityEffectArray(), "getText");
+return A(R(a.getAbilityId(), a.getLevel(), a.getAbilityIndex(), t.getRarity(), t.getExceedLimit(), t.getCharacterExceedLimitMasterArray(), i).getCurrentUserAbilityEffectArray(), "getText");
 },
-createUserAbilityMain: A,
+createUserAbilityMain: R,
 createSkipUserAbilityMain: function(t, e) {
 return t.getLevel() < t.getAbilityMainMaster().getMaxAbilityLevel() ? new c({
 abilityId: t.getAbilityId(),
@@ -27170,7 +27357,9 @@ ATTACK_TURN_START: 40,
 ATTACK_TURN_END: 41,
 COUNTER: 42,
 ATK_CHANGE_BY_BUFF_COUNT: 43,
-DEF_CHANGE_BY_BUFF_COUNT: 44
+DEF_CHANGE_BY_BUFF_COUNT: 44,
+HIGH_HP_ATK_UP: 45,
+HIGH_HP_DEF_UP: 46
 }),
 FILTER_FUNC_NAME: {
 ATTRIBUTE_MULTIPLE: "getFilterFlgByMultipleAttribute",
@@ -27212,7 +27401,9 @@ PREVENT_BAD_CONDITION: "getFilterFlgByPreventBadCondition",
 BAD_CONDITION_CHANCE: "getFilterFlgByBadConditionChance",
 CRITICAL_CHANCE: "getFilterFlgByCriticalChance",
 ATK_CHANGE_BY_BUFF_COUNT: "getFilterFlgByBuffCountAtkUp",
-DEF_CHANGE_BY_BUFF_COUNT: "getFilterFlgByBuffCountDefUp"
+DEF_CHANGE_BY_BUFF_COUNT: "getFilterFlgByBuffCountDefUp",
+HIGH_HP_ATK_UP: "getFilterFlgByHighHpAtkUp",
+HIGH_HP_DEF_UP: "getFilterFlgByHighHpDefUp"
 },
 SELL_FILTER_TYPE: cc.Enum({
 ATTRIBUTE_FIRE: 0,
@@ -27279,7 +27470,7 @@ TYPE: 11
 PROMOTE_FILTER_GROUP_END: {
 ATTRIBUTE: 5,
 RARITY: 9,
-SKILL_ABIRILY: 44
+SKILL_ABIRILY: 46
 },
 SELL_FILTER_GROUP_END: {
 ATTRIBUTE: 5,
@@ -30454,14 +30645,14 @@ return _.find(a.dao.CharacterSellBonusMasters, function(e) {
 return t === e.getRarity();
 });
 }
-function R(t, e) {
+function A(t, e) {
 var i = 0, a = [];
 a.push(e.getAttribute());
-a.push(A(e.getCharacterCd()));
+a.push(R(e.getCharacterCd()));
 for (var o in t) _.includes(a, t[o].getAttribute()) ? i += t[o].getAddExp() * n.SAME_ATTRIBUTE_MATERIAL_BONUS_RATE : i += t[o].getAddExp();
 return i;
 }
-function A(t) {
+function R(t) {
 var e = function(t) {
 return _.find(a.dao[a.USER_CHARACTER_LINK], function(e) {
 return e.getCharacterCd() === t && e.getPriority() !== E(c.PREF_KEY_PREFIX.CHARACTER_LINK_PRIORITY, t);
@@ -30557,7 +30748,7 @@ return _.find(a.dao.CharacterMainMasters, function(t) {
 return t.getCharacterId() === r.getLinkerId();
 });
 },
-getLinkerSubAttribute: A,
+getLinkerSubAttribute: R,
 getLinkerPartner: function(t) {
 var e = _.find(a.dao.CharacterLinkMasters, function(e) {
 return e.getLinkerId() === t;
@@ -30746,7 +30937,7 @@ var e = 0;
 for (var i in t) e += S(t[i].getRarity()).getCount();
 return e;
 },
-calcTotalMaterialExp: R,
+calcTotalMaterialExp: A,
 calcTotalMaterialExceedLimitExp: function(t, e, i) {
 var a = 0;
 for (var o in t) {
@@ -30766,7 +30957,7 @@ levelMaster: t.getCharacterLevelMaster()
 }, o = _.chunk(i, r.FORTIFY_MAX_MATERIAL), s = 0;
 _.forEach(o, function(e) {
 s += a.levelMaster.getFortifyPrice() * e.length;
-a.exp += R(e, t);
+a.exp += A(e, t);
 var i = h(a.exp, a.expType);
 i && (a.levelMaster = i);
 });
@@ -30888,6 +31079,63 @@ GameConst: "GameConst",
 Singleton: "Singleton",
 UserPrefConst: "UserPrefConst"
 } ],
+CheckTargetTriggerAbilityUtil: [ function(t, e, i) {
+"use strict";
+cc._RF.push(e, "ec9f5r8yCBAL64Flsdqamrf", "CheckTargetTriggerAbilityUtil");
+var a = function() {
+function t(t, e) {
+for (var i = 0; i < e.length; i++) {
+var a = e[i];
+a.enumerable = a.enumerable || !1;
+a.configurable = !0;
+"value" in a && (a.writable = !0);
+Object.defineProperty(t, a.key, a);
+}
+}
+return function(e, i, a) {
+i && t(e.prototype, i);
+a && t(e, a);
+return e;
+};
+}();
+function n(t) {
+if (Array.isArray(t)) {
+for (var e = 0, i = Array(t.length); e < t.length; e++) i[e] = t[e];
+return i;
+}
+return Array.from(t);
+}
+function o(t, e) {
+if (!(t instanceof e)) throw new TypeError("Cannot call a class as a function");
+}
+var r = {
+TriggeredAbilitiesResponse: function t(e, i) {
+o(this, t);
+this.triggeredAbilities = e.filter(function(t) {
+return i(t);
+});
+this.hasTriggered = this.triggeredAbilities.length > 0;
+},
+TriggeredAbilitiesResponseByRole: function() {
+a(t, null, [ {
+key: "merge",
+value: function(e, i) {
+var a = [].concat(n(new Set([].concat(n(e.triggerdAbilitySupport || []), n(i.triggerdAbilitySupport || [])))));
+return new t(e.hasTriggered || i.hasTriggered, [].concat(n(new Set([].concat(n(e.triggerdAbilityMain), n(i.triggerdAbilityMain))))), a.length ? a : null);
+}
+} ]);
+function t(e, i, a) {
+o(this, t);
+this.hasTriggered = e;
+this.triggerdAbilityMain = i;
+this.triggerdAbilitySupport = a;
+}
+return t;
+}()
+};
+e.exports = r;
+cc._RF.pop();
+}, {} ],
 CircleRollView: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "94699UGh4FDBoj8LkwvMTMH", "CircleRollView");
@@ -32478,7 +32726,7 @@ ADV: "AdvScene"
 }), p = cc.Enum({
 NORMAL: 0,
 ADV: 1
-}), m = cc.Class({
+}), _ = cc.Class({
 extends: cc.Button,
 statics: {
 SE_NAME: {
@@ -32558,7 +32806,7 @@ if (!a.localData[u.IS_OPEN_SYSTEM_POPUP] && s.isTutorialScene()) return;
 this._setTouchEventListener();
 },
 _setTapEventSE: function(t) {
-void 0 === t || null === t ? this._seFileNameTapEnd || (this._seFileNameTapEnd = m.SE_NAME.SELECT) : this._seFileNameTapEnd = t;
+void 0 === t || null === t ? this._seFileNameTapEnd || (this._seFileNameTapEnd = _.SE_NAME.SELECT) : this._seFileNameTapEnd = t;
 },
 getTapEvent: function() {
 return this._tapEventFunc;
@@ -35172,8 +35420,8 @@ roleType: i,
 characterCd: t.getCharacterCd(),
 characterId: t.getForceOriginalCharacterId(),
 characterGroupId: t.getCharacterGroupId(),
-equipmentWeapons: A(d),
-equipmentProtectors: A(p)
+equipmentWeapons: R(d),
+equipmentProtectors: R(p)
 };
 }
 }
@@ -35189,9 +35437,9 @@ getterName: "getEquipmentId"
 i.push({
 getterName: "getEquipmentCd"
 });
-return R(t, i);
+return A(t, i);
 }
-function R(t, e) {
+function A(t, e) {
 return e && 0 !== e.length ? t.sort(function(t, i) {
 for (var a = 0; a < e.length; a += 1) {
 var n, o, r = e[a];
@@ -35211,7 +35459,7 @@ if (n > o) return "desc" === r.order ? -1 : 1;
 return 0;
 }) : t;
 }
-function A(t) {
+function R(t) {
 for (var e = [], i = 0; i < t.length; i += 1) e.push({
 equipmentCd: t[i]
 });
@@ -37946,7 +38194,7 @@ UserPrefConst: "UserPrefConst"
 DeckUnitListView: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "a11543I145OnLU+myHVXc+S", "DeckUnitListView");
-var a = t("DeckUnitListViewBase"), n = t("CommonButton"), o = t("Singleton"), r = t("PopupUtils"), s = t("CharacterUtils"), c = t("MemorialUtils"), l = t("DeckUtils"), u = t("DeckAutoUtils"), h = t("CommonUtils"), d = t("EquipmentUtils"), p = t("EquipmentConst"), m = t("DeckSortConst"), g = t("CharacterFilterConst"), f = t("MemorialFilterConst"), E = t("ItemConst"), C = t("LocalDataConst"), T = t("DeckConst"), S = t("UserPrefConst"), R = t("GameConst"), A = 1, M = .85, b = 0, I = 1, P = 2, y = [ [ I, P ], [ b, P ], [ I, b ] ], v = [ "ユニット", "装備", "メモリア" ];
+var a = t("DeckUnitListViewBase"), n = t("CommonButton"), o = t("Singleton"), r = t("PopupUtils"), s = t("CharacterUtils"), c = t("MemorialUtils"), l = t("DeckUtils"), u = t("DeckAutoUtils"), h = t("CommonUtils"), d = t("EquipmentUtils"), p = t("EquipmentConst"), m = t("DeckSortConst"), g = t("CharacterFilterConst"), f = t("MemorialFilterConst"), E = t("ItemConst"), C = t("LocalDataConst"), T = t("DeckConst"), S = t("UserPrefConst"), A = t("GameConst"), R = 1, M = .85, b = 0, I = 1, P = 2, y = [ [ I, P ], [ b, P ], [ I, b ] ], v = [ "ユニット", "装備", "メモリア" ];
 cc.Class({
 extends: a,
 properties: {
@@ -37983,7 +38231,7 @@ this._setUnitDisplay();
 },
 switchActiveExecuteDeckEditBtn: function(t) {
 this.executeDeckEditBtn.node.active = t;
-this.buttonParentNode.scale = t ? M : A;
+this.buttonParentNode.scale = t ? M : R;
 },
 _initDeckUnitThumbnail: function(t, e, i, a, n) {
 this._moveTargetArray.push(t);
@@ -38104,7 +38352,7 @@ h.isFilterActive(e) && (a = this._createUnisonFilterConditions(e));
 return h.filterModels(t, a);
 },
 _createUnisonFilterConditions: function(t) {
-for (var e = [], i = f.PROPERTY_NAME, a = [], n = 0; n < t.length; n += 1) t[n] || a.push(Object.values(R.UNISON_TYPE)[n]);
+for (var e = [], i = f.PROPERTY_NAME, a = [], n = 0; n < t.length; n += 1) t[n] || a.push(Object.values(A.UNISON_TYPE)[n]);
 a.length > 0 && e.push({
 propertyName: i,
 getterName: f.AUTO_DECK_FILTER_FUNC_NAME,
@@ -38124,7 +38372,7 @@ return !e || e.getDeckId() === this._deckId;
 return t;
 },
 _createFilterConditions: function(t) {
-for (var e = [], i = g.PROPERTY_NAME, a = [], n = 0; n < t.length; n += 1) t[n] || a.push(Object.values(R.ATTRIBUTE)[n + 1]);
+for (var e = [], i = g.PROPERTY_NAME, a = [], n = 0; n < t.length; n += 1) t[n] || a.push(Object.values(A.ATTRIBUTE)[n + 1]);
 a.length > 0 && e.push({
 propertyName: i,
 getterName: g.AUTO_DECK_FILTER_FUNC_NAME,
@@ -38190,14 +38438,14 @@ equipmentWeapons: u.createEquipmentParamArray(d),
 equipmentProtectors: u.createEquipmentParamArray(p)
 });
 }
-for (var m = 0; m < n; m += 1) if (t.deck[T.DECK_LEADER_POSITION + m][T.ROLE_TYPE.MEMORIAL]) {
-var _ = t.deck[T.DECK_LEADER_POSITION + m][T.ROLE_TYPE.MEMORIAL];
+for (var _ = 0; _ < n; _ += 1) if (t.deck[T.DECK_LEADER_POSITION + _][T.ROLE_TYPE.MEMORIAL]) {
+var m = t.deck[T.DECK_LEADER_POSITION + _][T.ROLE_TYPE.MEMORIAL];
 a.push({
-position: T.DECK_LEADER_POSITION + m,
-memorialId: _.getMemorialId()
+position: T.DECK_LEADER_POSITION + _,
+memorialId: m.getMemorialId()
 });
 } else a.push({
-position: T.DECK_LEADER_POSITION + m,
+position: T.DECK_LEADER_POSITION + _,
 memorialId: 0
 });
 Array.prototype.push.apply(e, i);
@@ -38337,12 +38585,12 @@ selectedSolidEquipmentCds: []
 (m = this._filterEquipments(a, n, m, r.slice(), h, p)).equipmentModelArray = u.sortEquipments(m.equipmentModelArray, t);
 var g = u.createDeckParamArray(h, m, n, t, a[T.AUTO_DECK_EDIT.FILTER_TYPE.MAIN_EQUIP]), f = u.createDeckParamArray(p, m, n, t, a[T.AUTO_DECK_EDIT.FILTER_TYPE.SUPPORT_EQUIP]), S = this._filterMemorials(c.getUserMemorialModelArray(), i);
 S = this._sortMemorials(S, t);
-var R = u.createDeckMemorialInfoArray(this._root.deckArray, this._deckType, this._deckId, a, S, g.length), A = u.createDeckMemorialParamArray(R);
+var A = u.createDeckMemorialInfoArray(this._root.deckArray, this._deckType, this._deckId, a, S, g.length), R = u.createDeckMemorialParamArray(A);
 if (0 !== g.length) {
 Array.prototype.push.apply(g, f);
 var M = {
 decks: g,
-memorialDecks: A
+memorialDecks: R
 };
 this._root.requestUpdateDeckWithEquip(this._deckType, this._deckId, M);
 }
@@ -39071,7 +39319,7 @@ roleType: a,
 characterModel: n
 };
 }
-function m(t, e, i, a) {
+function _(t, e, i, a) {
 return {
 deckType: t,
 deckId: e,
@@ -39163,7 +39411,7 @@ o.getDeckType() === t && (i[o.getMemorialId()] = o);
 return i;
 },
 createDeckCharacterInfo: p,
-createDeckMemorialInfo: m,
+createDeckMemorialInfo: _,
 createDeckUnitInfo: function(t, e, i, a, o, r) {
 return {
 deckType: t,
@@ -39171,7 +39419,7 @@ deckId: e,
 deckPosition: i,
 mainDeckCharacterInfo: p(t, e, i, n.ROLE_TYPE.MAIN, a),
 supportDeckCharacterInfo: p(t, e, i, n.ROLE_TYPE.SUPPORT, o),
-deckMemorialInfo: m(t, e, i, r)
+deckMemorialInfo: _(t, e, i, r)
 };
 }
 };
@@ -39643,8 +39891,8 @@ break;
 case c.RESOURCE_QUALITY.HIGH:
 h = "download_game_hd/download_res_hash.manifest";
 }
-var m = this, _ = n[o.ENVIRONMENT].getDynamicResourceUrl() + h + "?deeponetime=" + u.getNowDateTime();
-cc.log("loadDownLoadMainfest from: " + _);
+var _ = this, m = n[o.ENVIRONMENT].getDynamicResourceUrl() + h + "?deeponetime=" + u.getNowDateTime();
+cc.log("loadDownLoadMainfest from: " + m);
 if (cc.sys.isNative) {
 var g = jsb.fileUtils.getWritablePath() + d;
 if (jsb.fileUtils.isFileExist(g)) {
@@ -39656,27 +39904,27 @@ countOfMaxProcessingTasks: 1,
 timeoutInSeconds: 5,
 tempFileNameSuffix: ".tmp"
 }));
-this.downloader.createDownloadFileTask(_, g);
+this.downloader.createDownloadFileTask(m, g);
 this.downloader.setOnTaskProgress(function(t, e, i, a) {
 cc.log("setOnTaskProgress..." + e);
 });
 this.downloader.setOnFileTaskSuccess(function(t) {
 cc.log("loadDownLoadMainfest success... " + g);
 cc.loader.load(g, function(t, e) {
-m._serverDownManifest = JSON.parse(e);
-m._serverManifestKeys = Object.keys(m._serverDownManifest.assets);
+_._serverDownManifest = JSON.parse(e);
+_._serverManifestKeys = Object.keys(_._serverDownManifest.assets);
 });
 e(null);
 });
-m = this;
+_ = this;
 this.downloader.setOnTaskError(function(i, a, o, r) {
 cc.log("loadDownLoadMainfest failed... ");
-if (-1 === r.indexOf(c.SPACE_NOT_ENOUGH_ERR1) && -1 === r.indexOf(c.SPACE_NOT_ENOUGH_ERR2)) if (m._curDownLoadTime < m._maxDownLoadTime) {
-m._curDownLoadTime++;
-m.downloader.createDownloadFileTask(_, g);
+if (-1 === r.indexOf(c.SPACE_NOT_ENOUGH_ERR1) && -1 === r.indexOf(c.SPACE_NOT_ENOUGH_ERR2)) if (_._curDownLoadTime < _._maxDownLoadTime) {
+_._curDownLoadTime++;
+_.downloader.createDownloadFileTask(m, g);
 } else {
-m._curDownLoadTime = 0;
-m.downloader = null;
+_._curDownLoadTime = 0;
+_.downloader = null;
 e("マニフェストファイルのダウンロードに失敗し");
 } else {
 cc.log("loadDownLoadMainfest:" + n.localData[s.IS_CAPACITY_FULL]);
@@ -39693,13 +39941,13 @@ cc.game.end();
 e(r, null, g);
 }
 });
-} else cc.loader.load(_, function(t, i) {
+} else cc.loader.load(m, function(t, i) {
 if (t) {
 e("マニフェストファイルのダウンロードに失敗し");
-cc.log("Failed to load: " + _);
+cc.log("Failed to load: " + m);
 } else {
-m._serverDownManifest = JSON.parse(i);
-m._serverManifestKeys = Object.keys(m._serverDownManifest.assets);
+_._serverDownManifest = JSON.parse(i);
+_._serverManifestKeys = Object.keys(_._serverDownManifest.assets);
 e(null);
 }
 });
@@ -40264,10 +40512,10 @@ BE_HEALED: 435,
 BE_KILLED_OUR_UNIT: 441,
 BE_CATCH_BAD_CONDITION: 442,
 BE_BREAK_ARMOR: 451
-}), m = cc.Enum({
+}), _ = cc.Enum({
 MIN: 1,
 MAX: 8
-}), _ = cc.Enum({
+}), m = cc.Enum({
 MIN: 411,
 MAX: 433
 }), g = cc.Enum({
@@ -40300,6 +40548,7 @@ LOW_HP_ATK_CHANGE: 215,
 LOW_HP_DEF_CHANGE: 216,
 ATK_CHANGE_BY_BUFF_COUNT: 217,
 DEF_CHANGE_BY_BUFF_COUNT: 218,
+HIGH_HP_DEF_UP: 219,
 PLUS_UNISON_ATTACK_CHANCE: 221,
 PLUS_CAST_BAD_CONDITION_CHANCE: 222,
 RECOVERY_POWER_UP: 223,
@@ -40433,11 +40682,11 @@ ALLY_UNISON_TYPES: 201,
 ENEMY_UNISON_TYPES: 202,
 BOSS_ARMOR_RATE: 211,
 QUEST_CATEGORY_TYPE: 301
-}), R = cc.Enum({
+}), A = cc.Enum({
 NONE: 0,
 WEAK: 1,
 RESIST: 2
-}), A = cc.Enum({
+}), R = cc.Enum({
 NONE: 0,
 TURN_JUST: 1,
 TURN_AFTER: 2
@@ -40460,16 +40709,16 @@ GameResult: u,
 NormalAttackShowType: h,
 SkillEffectShowType: d,
 TriggerType: p,
-PreemptionTriggerType: m,
-CounterTriggerType: _,
+PreemptionTriggerType: _,
+CounterTriggerType: m,
 EffectConditionType: g,
 BuffType: f,
 BadConditionBuffRange: E,
 BuffEndType: C,
 BuffClass: T,
 TriggerConditionType: S,
-DamageType: R,
-EnemyAITurnType: A,
+DamageType: A,
+EnemyAITurnType: R,
 EnemyActionType: M,
 EnemyActionContinue: b
 };
@@ -41563,17 +41812,17 @@ return t.materialType === m.EXCEED_LIMIT_MATERIAL_TYPE.ITEM;
 }
 var C = 0;
 if (!g) {
-for (var T = "", S = 0; S < e.length; S++) for (var R = 0; R < e[S].length; R++) {
+for (var T = "", S = 0; S < e.length; S++) for (var A = 0; A < e[S].length; A++) {
 C++;
-var A = e[S][R];
-switch (A.materialType) {
+var R = e[S][A];
+switch (R.materialType) {
 case m.EXCEED_LIMIT_MATERIAL_TYPE.WAREHOUSE_EQUIPMENT:
 case m.EXCEED_LIMIT_MATERIAL_TYPE.EQUIPMENT:
-T += A.model.getEquipmentCd() + ",";
+T += R.model.getEquipmentCd() + ",";
 break;
 
 case m.EXCEED_LIMIT_MATERIAL_TYPE.ITEM:
-T += A.model.getMaterialId() + ",";
+T += R.model.getMaterialId() + ",";
 }
 }
 if (!n.has(T) && C <= c) {
@@ -42060,19 +42309,19 @@ var h = n.GM.actionController, d = !1;
 if (null == e || void 0 == e) return !1;
 var p = e.getBattleActionList();
 if (!p) return !1;
-for (var m = 0; m < p.length; m++) {
-var _ = p[m];
-if (h.checkInvoke(_)) {
+for (var _ = 0; _ < p.length; _++) {
+var m = p[_];
+if (h.checkInvoke(m)) {
 d = !0;
 var g, f, E = new s();
 g = l.getUnitList(t.isEnemy);
 f = l.getUnitList(!t.isEnemy);
-var C = l.getTargetList(_.getTargetType(), _, t, g, f);
+var C = l.getTargetList(m.getTargetType(), m, t, g, f);
 for (var T in C) {
-var S = C[T], R = (new s(), new Map()), A = new r(), M = 100 * e.getEquipmentId() + 10 * i + _.getIndex();
-h.excuteSubAction(A, _, t, S, M, o.BuffClass.EQUIPMENT, a);
-(R = new Map()).effectQueue = A;
-E.addAction(new c(R, h.playEffectqueue.bind(h)));
+var S = C[T], A = (new s(), new Map()), R = new r(), M = 100 * e.getEquipmentId() + 10 * i + m.getIndex();
+h.excuteSubAction(R, m, t, S, M, o.BuffClass.EQUIPMENT, a);
+(A = new Map()).effectQueue = R;
+E.addAction(new c(A, h.playEffectqueue.bind(h)));
 }
 h.addQueryToWaitQueryList(E);
 }
@@ -42144,7 +42393,7 @@ return e == o.TriggerType.ON_ATTACK_MORE_THAN_HP || e == o.TriggerType.BE_ATTACK
 if (e == o.TriggerType.ON_ATTACK_BAD_CONDITION) {
 Number(l);
 if (!r) return !1;
-var R = function() {
+var A = function() {
 var t = r[g];
 if (_.some(c, function(e) {
 return t.hasBuff(Number(e));
@@ -42153,8 +42402,8 @@ v: !0
 };
 };
 for (var g in r) {
-var A = R();
-if ("object" === ("undefined" == typeof A ? "undefined" : a(A))) return A.v;
+var R = A();
+if ("object" === ("undefined" == typeof R ? "undefined" : a(R))) return R.v;
 }
 return !1;
 }
@@ -42322,14 +42571,14 @@ s = t.getMaxAtk4();
 c = t.getMaxDef4();
 }
 if (n) {
-var l = [ n ], u = n.characterModel, h = u.getEquipmentStatus(l), d = u.getEquipmentEffect(u.getHp() + h.hp, u.getAtk() + h.atk, u.getDef() + h.def, l), p = h.hp + d.hp - r, m = h.atk + d.atk - s, _ = h.def + d.def - c;
+var l = [ n ], u = n.characterModel, h = u.getEquipmentStatus(l), d = u.getEquipmentEffect(u.getHp() + h.hp, u.getAtk() + h.atk, u.getDef() + h.def, l), p = h.hp + d.hp - r, _ = h.atk + d.atk - s, m = h.def + d.def - c;
 r = h.hp + d.hp;
 s = h.atk + d.atk;
 c = h.def + d.def;
-this.addTotalPowerLabel.string = "(" + a.getPlusMinusChr(p + m + _) + a.convertToCommaDelimited(p + m + _) + ")";
+this.addTotalPowerLabel.string = "(" + a.getPlusMinusChr(p + _ + m) + a.convertToCommaDelimited(p + _ + m) + ")";
 this.addTotalPowerLabel.node.active = !0;
-this.addParameterView.initBattleParameterView(p, m, _);
-this.addParameterView.setPrefix("(" + a.getPlusMinusChr(p), "(" + a.getPlusMinusChr(m), "(" + a.getPlusMinusChr(_));
+this.addParameterView.initBattleParameterView(p, _, m);
+this.addParameterView.setPrefix("(" + a.getPlusMinusChr(p), "(" + a.getPlusMinusChr(_), "(" + a.getPlusMinusChr(m));
 this.addParameterView.setSuffix(")");
 this.addParameterView.setActive(!0);
 }
@@ -42576,14 +42825,14 @@ s = t.getMaxAtk4();
 c = t.getMaxDef4();
 }
 if (n) {
-var l = [ n ], u = n.characterModel, h = u.getEquipmentStatus(l), d = u.getEquipmentEffect(u.getHp() + h.hp, u.getAtk() + h.atk, u.getDef() + h.def, l), p = h.hp + d.hp - o, m = h.atk + d.atk - s, _ = h.def + d.def - c;
+var l = [ n ], u = n.characterModel, h = u.getEquipmentStatus(l), d = u.getEquipmentEffect(u.getHp() + h.hp, u.getAtk() + h.atk, u.getDef() + h.def, l), p = h.hp + d.hp - o, _ = h.atk + d.atk - s, m = h.def + d.def - c;
 o = h.hp + d.hp;
 s = h.atk + d.atk;
 c = h.def + d.def;
-this.addTotalPowerLabel.string = "(" + a.getPlusMinusChr(p + m + _) + a.convertToCommaDelimited(p + m + _) + ")";
+this.addTotalPowerLabel.string = "(" + a.getPlusMinusChr(p + _ + m) + a.convertToCommaDelimited(p + _ + m) + ")";
 this.addTotalPowerLabel.node.active = !0;
-this.addParameterView.initBattleParameterView(p, m, _);
-this.addParameterView.setPrefix("(" + a.getPlusMinusChr(p), "(" + a.getPlusMinusChr(m), "(" + a.getPlusMinusChr(_));
+this.addParameterView.initBattleParameterView(p, _, m);
+this.addParameterView.setPrefix("(" + a.getPlusMinusChr(p), "(" + a.getPlusMinusChr(_), "(" + a.getPlusMinusChr(m));
 this.addParameterView.setSuffix(")");
 this.addParameterView.setActive(!0);
 }
@@ -44077,7 +44326,7 @@ UserPrefConst: "UserPrefConst"
 EquipmentFortifyMaterialSelectListView: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "f9cdbCXUFVCt5qsBr9I7YVX", "EquipmentFortifyMaterialSelectListView");
-var a = t("Singleton"), n = t("CommonButton"), o = t("CommonUtils"), r = t("EquipmentUtils"), s = t("ItemUtils"), c = t("PopupUtils"), l = t("ResourceUtils"), u = t("WarehouseUtils"), h = t("WarehouseConvertUtils"), d = t("EquipmentMultipleSelectListWithSideViewBase"), p = t("MatrixMultipleSelectCountUpPageView"), m = t("GameConst"), g = t("UserPrefConst"), f = t("ResourceConst"), E = t("EquipmentConst"), C = t("WarehouseConst"), T = t("LocalDataConst"), S = t("ItemConst"), R = t("StaticResourceConst");
+var a = t("Singleton"), n = t("CommonButton"), o = t("CommonUtils"), r = t("EquipmentUtils"), s = t("ItemUtils"), c = t("PopupUtils"), l = t("ResourceUtils"), u = t("WarehouseUtils"), h = t("WarehouseConvertUtils"), d = t("EquipmentMultipleSelectListWithSideViewBase"), p = t("MatrixMultipleSelectCountUpPageView"), m = t("GameConst"), g = t("UserPrefConst"), f = t("ResourceConst"), E = t("EquipmentConst"), C = t("WarehouseConst"), T = t("LocalDataConst"), S = t("ItemConst"), A = t("StaticResourceConst");
 cc.Class({
 extends: d,
 properties: {
@@ -44257,7 +44506,7 @@ return i < this._getCheckLimit() && r.getEquipmentLevelByTotalExp(this._root.get
 },
 _callbackToCreateWarehouseMaterialThumbnailNode: function(t, e) {
 var i;
-e ? (i = e.getComponentInChildren("EquipmentMatrixThumbnail")).resetEquipmentMatrixThumbnail() : i = cc.instantiate(l.getResource(R.EQUIPMENT_MATRIX_THUMBNAIL_PREFAB_PATH)).getComponent("EquipmentMatrixThumbnail");
+e ? (i = e.getComponentInChildren("EquipmentMatrixThumbnail")).resetEquipmentMatrixThumbnail() : i = cc.instantiate(l.getResource(A.EQUIPMENT_MATRIX_THUMBNAIL_PREFAB_PATH)).getComponent("EquipmentMatrixThumbnail");
 i.initEquipmentMatrixThumbnail(t.getEquipmentId(), t.getAttribute(), t.getRarity(), void 0);
 i.setParameter("x", t.getCount());
 return i.node;
@@ -44331,14 +44580,14 @@ WarehouseUtils: "WarehouseUtils"
 EquipmentFortifyMaterialSelectSideView: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "ef1acMrtCJLhIeOlMGTl3Jb", "EquipmentFortifyMaterialSelectSideView");
-var a = t("CommonButton"), n = t("CommonUtils"), o = t("EquipmentUtils"), r = t("ItemUtils"), s = t("ResourceUtils"), c = t("GameConst"), l = t("EquipmentConst"), u = t("StaticResourceConst"), h = t("ItemSourceConst"), d = t("EquipmentMultipleSelectSideViewBase"), p = t("CommonScrollView"), m = t("CommonScrollLabel");
+var a = t("CommonButton"), n = t("CommonUtils"), o = t("EquipmentUtils"), r = t("ItemUtils"), s = t("ResourceUtils"), c = t("GameConst"), l = t("EquipmentConst"), u = t("StaticResourceConst"), h = t("ItemSourceConst"), d = t("EquipmentMultipleSelectSideViewBase"), p = t("CommonScrollView"), _ = t("CommonScrollLabel");
 cc.Class({
 extends: d,
 properties: {
 expLabel: cc.Label,
 expOverBalloonNode: cc.Node,
 expOverLabel: cc.Label,
-scrollLabel: m,
+scrollLabel: _,
 recommendSelectBtn: a,
 customSelectBtn: a,
 sourceSearchBtn: a,
@@ -44628,7 +44877,7 @@ SingletonConst: "SingletonConst"
 EquipmentListViewBase: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "40380iwTqdHxYm5pdziKE6I", "EquipmentListViewBase");
-var a = t("ListViewBase"), n = t("MatrixPageViewBase"), o = t("EquipmentSortConst"), r = t("EquipmentFilterConst"), s = t("EquipmentUtils"), c = t("ViewUtils"), l = t("CommonUtils"), u = t("UserPrefConst"), h = t("ResourceUtils"), d = t("ResourceConst"), p = t("GameConst"), m = t("EquipmentConst");
+var a = t("ListViewBase"), n = t("MatrixPageViewBase"), o = t("EquipmentSortConst"), r = t("EquipmentFilterConst"), s = t("EquipmentUtils"), c = t("ViewUtils"), l = t("CommonUtils"), u = t("UserPrefConst"), h = t("ResourceUtils"), d = t("ResourceConst"), p = t("GameConst"), _ = t("EquipmentConst");
 cc.Class({
 extends: a,
 properties: {
@@ -44707,10 +44956,10 @@ return e;
 },
 _callbackToCustomDrawNum: function(t) {
 var e = t.reduce(function(t, e) {
-e.getModelType() === m.MODEL_TYPE.NORMAL ? t[m.MODEL_TYPE.NORMAL] = (t[m.MODEL_TYPE.NORMAL] || 0) + 1 : e.getModelType() === m.MODEL_TYPE.SOLID && (t[m.MODEL_TYPE.SOLID] = (t[m.MODEL_TYPE.SOLID] || 0) + e.getCount());
+e.getModelType() === _.MODEL_TYPE.NORMAL ? t[_.MODEL_TYPE.NORMAL] = (t[_.MODEL_TYPE.NORMAL] || 0) + 1 : e.getModelType() === _.MODEL_TYPE.SOLID && (t[_.MODEL_TYPE.SOLID] = (t[_.MODEL_TYPE.SOLID] || 0) + e.getCount());
 return t;
 }, {});
-return [ e[m.MODEL_TYPE.NORMAL], e[m.MODEL_TYPE.SOLID] ].filter(Boolean).join("+");
+return [ e[_.MODEL_TYPE.NORMAL], e[_.MODEL_TYPE.SOLID] ].filter(Boolean).join("+");
 },
 _isGroupEnd: function(t) {
 return Object.values(r.FILTER_GROUP_END).indexOf(t) >= 0;
@@ -45739,7 +45988,7 @@ cc._RF.pop();
 EquipmentRoot: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "f4cf3VanipD64dnvWc/HRn9", "EquipmentRoot");
-var a = t("OutGameRootBase"), n = t("EquipmentUtils"), o = t("CharacterEquipmentUtils"), r = t("Singleton"), s = t("CommonUtils"), c = t("ItemUtils"), l = t("PopupUtils"), u = t("WarehouseConvertUtils"), h = t("AnimationUtils"), d = t("EquipmentViewSetting"), p = t("GameConst"), m = t("UserPrefConst"), g = t("EquipmentConst"), f = t("EquipmentSortConst"), E = t("EquipmentFilterConst"), C = t("LocalDataConst"), T = t("ItemConst"), S = t("ResourceConst"), R = t("WarehouseConst");
+var a = t("OutGameRootBase"), n = t("EquipmentUtils"), o = t("CharacterEquipmentUtils"), r = t("Singleton"), s = t("CommonUtils"), c = t("ItemUtils"), l = t("PopupUtils"), u = t("WarehouseConvertUtils"), h = t("AnimationUtils"), d = t("EquipmentViewSetting"), p = t("GameConst"), m = t("UserPrefConst"), g = t("EquipmentConst"), f = t("EquipmentSortConst"), E = t("EquipmentFilterConst"), C = t("LocalDataConst"), T = t("ItemConst"), S = t("ResourceConst"), A = t("WarehouseConst");
 cc.Class({
 extends: a,
 properties: {
@@ -45799,13 +46048,13 @@ this._isMaterialSelect = !1;
 this._currentSortType = f.SORT_TYPE.GETTING;
 this._currentSortOrder = p.SORT_ORDER.ASC;
 this._currentFilterCheckList = r.localData[C.FILTER.TWELVE.EQUIPMENT];
-_.includes(R.WAREHOUSE_STORAGE_TYPE, this.materialDataType) || (this.materialDataType = R.WAREHOUSE_STORAGE_TYPE.EQUIPMENT);
+_.includes(A.WAREHOUSE_STORAGE_TYPE, this.materialDataType) || (this.materialDataType = A.WAREHOUSE_STORAGE_TYPE.EQUIPMENT);
 this.warehouseCountInfoArray = [];
 var t = n.getNonPlayableUserEquipmentModelArray();
 if (Array.isArray(t) && t.length > 0) {
-t.length > R.MAX_BRING_COUNT && (t.length = R.MAX_BRING_COUNT);
+t.length > A.MAX_BRING_COUNT && (t.length = A.MAX_BRING_COUNT);
 this.requestURLCount += 1;
-this._requestBringWarehouse(R.WAREHOUSE_STORAGE_TYPE.MATERIAL, R.MATERIAL_CATEGORY.EQUIPMENT, t, function() {
+this._requestBringWarehouse(A.WAREHOUSE_STORAGE_TYPE.MATERIAL, A.MATERIAL_CATEGORY.EQUIPMENT, t, function() {
 l.openSimpleMessageWindow("素材" + t.length + "個を倉庫へ送りました");
 this.reload();
 this.requestURLCount -= 1;
@@ -45865,7 +46114,7 @@ this.pushScene("ShopScene", this.getCurrentSceneName(), t, this.createPreViewPar
 transitionEquipmentWarehouse: function() {
 var t = {
 WarehouseSelectSubRoot: {
-tabIndex: R.TAB_INDEX.EQUIPMENT_WAREHOUSE
+tabIndex: A.TAB_INDEX.EQUIPMENT_WAREHOUSE
 }
 };
 this.pushScene("WarehouseScene", this.getCurrentSceneName(), t, null);
@@ -46137,7 +46386,7 @@ this._equipmentBulkFullFortifyCompletePopup = null;
 }
 },
 openEquipmentBringConfirmPopup: function(t, e) {
-this._openEquipmentSolidConfirmPopup("収納確認", "上記装備を倉庫に収納します。", [ "倉庫へ収納する装備は全てLv1になります。", "装備の強化状況に伴い錬装石を獲得します。", "装備の進化状況は保存されます。" ], t, this._requestBringWarehouse.bind(this, R.WAREHOUSE_STORAGE_TYPE.EQUIPMENT, R.MATERIAL_CATEGORY.EQUIPMENT, t, function() {
+this._openEquipmentSolidConfirmPopup("収納確認", "上記装備を倉庫に収納します。", [ "倉庫へ収納する装備は全てLv1になります。", "装備の強化状況に伴い錬装石を獲得します。", "装備の進化状況は保存されます。" ], t, this._requestBringWarehouse.bind(this, A.WAREHOUSE_STORAGE_TYPE.EQUIPMENT, A.MATERIAL_CATEGORY.EQUIPMENT, t, function() {
 this.reload();
 this.redraw();
 l.openSimpleMessageWindow(t.length + "個の装備を倉庫へ収納しました。");
@@ -46177,7 +46426,7 @@ a && a();
 },
 requestFortifyEquipment: function(t, e, i) {
 switch (this.materialDataType) {
-case R.WAREHOUSE_STORAGE_TYPE.EQUIPMENT:
+case A.WAREHOUSE_STORAGE_TYPE.EQUIPMENT:
 this._requestFortifyEquipmentNormal(t, e, i);
 break;
 
@@ -46205,14 +46454,14 @@ _createParameterForMaterialWarehouseTypeParameter: function(t) {
 return _.map(t, function(t) {
 var e = "", i = 0;
 switch (t.model.getWarehouseType()) {
-case R.WAREHOUSE_STORAGE_TYPE.EQUIPMENT:
+case A.WAREHOUSE_STORAGE_TYPE.EQUIPMENT:
 e = t.model.getEquipmentCd();
-i = R.WAREHOUSE_STORAGE_TYPE.EQUIPMENT;
+i = A.WAREHOUSE_STORAGE_TYPE.EQUIPMENT;
 break;
 
-case R.WAREHOUSE_STORAGE_TYPE.MATERIAL:
+case A.WAREHOUSE_STORAGE_TYPE.MATERIAL:
 e = t.model.getMaterialCd();
-i = R.WAREHOUSE_STORAGE_TYPE.MATERIAL;
+i = A.WAREHOUSE_STORAGE_TYPE.MATERIAL;
 }
 return {
 code: e,
@@ -46241,7 +46490,7 @@ requestExceedLimitEquipment: function(t, e) {
 switch (e.getItemType()) {
 case T.ITEM_TYPE.EQUIPMENT:
 switch (this.materialDataType) {
-case R.WAREHOUSE_STORAGE_TYPE.EQUIPMENT:
+case A.WAREHOUSE_STORAGE_TYPE.EQUIPMENT:
 this._requestExceedLimitEquipmentNormal(t, e);
 break;
 
@@ -46343,14 +46592,14 @@ return this._currentFilterCheckList;
 _createRecommendFortifyMaterialArray: function(t, e, i) {
 var a = t.slice(), o = a.pop(), r = a.pop();
 switch (this.materialDataType) {
-case R.WAREHOUSE_STORAGE_TYPE.EQUIPMENT:
+case A.WAREHOUSE_STORAGE_TYPE.EQUIPMENT:
 this._recommendMaterialArray = s.filterModels(n.getMaterialEquipmentModelArray(this._targetEquipmentCd), this.createFortifyMaterialFilterConditions(a));
 break;
 
 default:
 this._recommendMaterialArray = [];
-Array.prototype.push.apply(this._recommendMaterialArray, u.convertWarehouseModelsToEquipments(R.WAREHOUSE_STORAGE_TYPE.EQUIPMENT, g.EQUIPMENT_TYPE.NORMAL));
-Array.prototype.push.apply(this._recommendMaterialArray, u.convertWarehouseModelsToEquipments(R.WAREHOUSE_STORAGE_TYPE.MATERIAL, g.EQUIPMENT_TYPE.FORTIFY_MATERIAL));
+Array.prototype.push.apply(this._recommendMaterialArray, u.convertWarehouseModelsToEquipments(A.WAREHOUSE_STORAGE_TYPE.EQUIPMENT, g.EQUIPMENT_TYPE.NORMAL));
+Array.prototype.push.apply(this._recommendMaterialArray, u.convertWarehouseModelsToEquipments(A.WAREHOUSE_STORAGE_TYPE.MATERIAL, g.EQUIPMENT_TYPE.FORTIFY_MATERIAL));
 this._recommendMaterialArray = s.filterModels(this._recommendMaterialArray, this.createFortifyMaterialFilterConditions(a));
 }
 var c = [];
@@ -46384,7 +46633,7 @@ f.pop();
 return !1;
 }.bind(this));
 switch (this.materialDataType) {
-case R.WAREHOUSE_STORAGE_TYPE.EQUIPMENT:
+case A.WAREHOUSE_STORAGE_TYPE.EQUIPMENT:
 this._recommendMaterialArray.length > e && (this._recommendMaterialArray.length = e);
 }
 return this._recommendMaterialArray;
@@ -46450,7 +46699,7 @@ if (this._bulkLevelFortifyMaterialData) return this._bulkLevelFortifyMaterialDat
 if (!this._bulkFullFortifyMaterialData) return [];
 var t = this._bulkFullFortifyMaterialData.isOnlySameAttribute, e = this._bulkFullFortifyMaterialData.rarities, i = this._bulkFullFortifyMaterialData.exceedLimitMaterials, a = this._bulkFullFortifyMaterialData.materialModelArray, o = this.getTargetEquipmentModel(), s = o.getEquipmentMainMaster(), c = [];
 Array.prototype.push.apply(c, _.filter(r.dao.warehouseMaterials, function(i) {
-if (i.getCategory() !== R.MATERIAL_CATEGORY.EQUIPMENT) return !1;
+if (i.getCategory() !== A.MATERIAL_CATEGORY.EQUIPMENT) return !1;
 var a = !t || i.getAttribute() === o.getAttribute();
 return i.getCount() > 0 && _.some(e, function(t) {
 return t === i.getRarity();
@@ -46487,10 +46736,10 @@ this._bulkFullFortifyNeedExpArray.push(m);
 }
 for (var E = 0; E < i.length; E++) if (i[E].length > 1) {
 var C = this._getBaseMaterial(a[E]);
-if (C) for (var T = C.getEquipmentMainMaster ? C.getEquipmentMainMaster() : C.getMainMaster(), S = C.getRarity(), A = C.getExp ? C.getExp() : 0, M = 0; M < a[E].length - 1; M++) {
+if (C) for (var T = C.getEquipmentMainMaster ? C.getEquipmentMainMaster() : C.getMainMaster(), S = C.getRarity(), R = C.getExp ? C.getExp() : 0, M = 0; M < a[E].length - 1; M++) {
 d = S + M;
 p = n.getEuqipmentLevelMasterByLevel(n.getEquipmentMaxLevel(T, d), d);
-m = d === o.getRarity() ? p.getTotalExp() - A : p.getTotalExp();
+m = d === o.getRarity() ? p.getTotalExp() - R : p.getTotalExp();
 this._bulkLevelFortifyMaterialData.push(this._getBulkLevelFortifyUseMaterialData(c, h, T, m));
 this._bulkFullFortifyNeedExpArray.push(m);
 }
@@ -46587,8 +46836,8 @@ h = o[c][0].getRarity();
 } else {
 var d = (r = this._getBaseMaterial(o[c])).getRarity(), p = o[c].indexOf(r);
 s = d;
-for (var m = 0; m < a[c].length; m++) if (m !== p) {
-e += this._getExceedLimitGold(a[c][m], r, s, o[c][m].getRarity());
+for (var _ = 0; _ < a[c].length; _++) if (_ !== p) {
+e += this._getExceedLimitGold(a[c][_], r, s, o[c][_].getRarity());
 s++;
 }
 l = a[c][p];
@@ -46596,21 +46845,21 @@ h = s;
 }
 e += this._getExceedLimitGold(l, i, u, h);
 }
-for (var _ = {
+for (var m = {
 rarity: i.getRarity(),
 exp: i.getExp(),
 maxLevel: i.getMaxLevel(),
 levelMaster: i.getEquipmentLevelMaster()
-}, g = 0; g < a.length + 1; g++) e += this._getFortifyMaterialGold(t[g], i, _);
+}, g = 0; g < a.length + 1; g++) e += this._getFortifyMaterialGold(t[g], i, m);
 for (var f = 0; f < a.length; f++) if (a[f].length > 1) {
 var E = (r = this._getBaseMaterial(o[f])).getEquipmentMainMaster ? r.getEquipmentMainMaster() : r.getMainMaster();
-(_ = {
+(m = {
 rarity: r.getRarity(),
 exp: r.getExp ? r.getExp() : 0
-}).maxLevel = n.getEquipmentMaxLevel(E, _.rarity);
-var C = n.getEquipmentLevelMasterByTotalExp(_.exp, _.maxLevel, _.rarity);
-C && (_.levelMaster = C);
-for (var T = a.length + 1, S = 0; S < a[f].length - 1; S++) e += this._getFortifyMaterialGold(t[T + S], r, _);
+}).maxLevel = n.getEquipmentMaxLevel(E, m.rarity);
+var C = n.getEquipmentLevelMasterByTotalExp(m.exp, m.maxLevel, m.rarity);
+C && (m.levelMaster = C);
+for (var T = a.length + 1, S = 0; S < a[f].length - 1; S++) e += this._getFortifyMaterialGold(t[T + S], r, m);
 }
 return e;
 },
@@ -47744,13 +47993,13 @@ case s.EQUIPMENT_TYPE.EXCEED_LIMIT_MATERIAL:
 return !0;
 }
 i || (i = d());
-return !e.getIsProtect() && t.getEquipmentGroupId() === e.getEquipmentGroupId() && t.getEquipmentCd() !== e.getEquipmentCd() && i[t.getExceedLimitType()] && i[t.getExceedLimitType()][t.getRarity()] && i[t.getExceedLimitType()][t.getRarity()][e.getRarity()] && !A(e.getEquipmentCd());
+return !e.getIsProtect() && t.getEquipmentGroupId() === e.getEquipmentGroupId() && t.getEquipmentCd() !== e.getEquipmentCd() && i[t.getExceedLimitType()] && i[t.getExceedLimitType()][t.getRarity()] && i[t.getExceedLimitType()][t.getRarity()][e.getRarity()] && !R(e.getEquipmentCd());
 }
-function R(t) {
+function A(t) {
 switch (t.getEquipmentType()) {
 case n.EQUIPMENT_TYPE.ATK:
 case n.EQUIPMENT_TYPE.DEF:
-if (t.getIsProtect() || A(t.getEquipmentCd())) return !1;
+if (t.getIsProtect() || R(t.getEquipmentCd())) return !1;
 break;
 
 case n.EQUIPMENT_TYPE.FORTIFY_MATERIAL:
@@ -47761,7 +48010,7 @@ return !1;
 }
 return !0;
 }
-function A(t) {
+function R(t) {
 return a.dao[a.USER_CHARACTER].find(function(e) {
 var i = e.getEquipmentWeaponCds();
 if (i) for (var a = 0; a < i.length; a++) if (i[a] === t) return !0;
@@ -47848,7 +48097,7 @@ return E(t, e, i).getLevel();
 },
 getMaterialEquipmentModelArray: function(t) {
 return a.dao.userEquipments.filter(function(e) {
-return !e.getIsProtect() && e.getEquipmentCd() !== t && !A(e.getEquipmentCd());
+return !e.getIsProtect() && e.getEquipmentCd() !== t && !R(e.getEquipmentCd());
 });
 },
 getExceedLimitMaterialItemModelArray: function(t) {
@@ -47865,7 +48114,7 @@ return S(t, i, e);
 },
 getSellMaterialEquipmentModelArray: function() {
 return _.filter(a.dao.userEquipments, function(t) {
-return R(t);
+return A(t);
 });
 },
 getEquipmentModelByEquipmentCd: function(t) {
@@ -47873,7 +48122,7 @@ return a.dao.userEquipments.find(function(e) {
 return e.getEquipmentCd() === t;
 });
 },
-getCharacterModelByEquipmentCd: A,
+getCharacterModelByEquipmentCd: R,
 getEquipmentMainModelByEquipmentId: M,
 getEquipmentEffectMasterArrayByEquipmentId: b,
 getEquipmentUniqueCharacterName: function(t) {
@@ -48092,7 +48341,7 @@ return f(t, i).getTotalExp() - e;
 },
 isEquipmentAlert: function(t) {
 return !!o.getUserPref(r.PREF_KEY.SHOW_FORTIFY_CONFIRM_POPUP, r.USER_PREF_GET_TYPE.BOOLEAN, !0) && t.some(function(t) {
-return t.getEquipmentType() !== s.EQUIPMENT_TYPE.FORTIFY_MATERIAL && (t.getRarity() >= s.RARITY.R || !!A(t.getEquipmentCd()));
+return t.getEquipmentType() !== s.EQUIPMENT_TYPE.FORTIFY_MATERIAL && (t.getRarity() >= s.RARITY.R || !!R(t.getEquipmentCd()));
 });
 },
 isCanFortifyEquipment: function(t) {
@@ -50072,13 +50321,13 @@ EventQuestTopSubRoot: {
 eventId: o,
 isStopAutoBattle: !0
 }
-}, m = f.SCENE.FILE_NAME.QUEST;
-this.pushScene(h, m, p, {
+}, _ = f.SCENE.FILE_NAME.QUEST;
+this.pushScene(h, _, p, {
 QuestEventSelectSubRoot: {}
 });
 } else {
-var _ = s.createUserStageFlatMap()[t], g = _.getQuestEndUserStoryModel();
-if (!g || g.getIsRead() && _.getClearCount() > 1) e ? e() : r.getRoot().popScene(); else {
+var m = s.createUserStageFlatMap()[t], g = m.getQuestEndUserStoryModel();
+if (!g || g.getIsRead() && m.getClearCount() > 1) e ? e() : r.getRoot().popScene(); else {
 var E = g.getStoryGroupId(), C = g.getStoryId(), T = g.getResourceId();
 n.StoryService.readStory(C, function() {
 u.startAdv(C, 0, [ l.createAdvTextInfo(C, c.getFileNameStoryEventScript(E, T), c.getFileNameStoryEventSynopsis(E, T)) ], null, null, function() {
@@ -50893,22 +51142,22 @@ if (null === this._layerNodeList) this._layerNodeList = []; else {
 for (var p in this._layerNodeList) this._layerNodeList[p].destroy();
 this._layerNodeList = [];
 }
-if (0 === this._layerNodeList.length) for (var m = 0; m < 10; m += 1) {
-var _ = new cc.Node();
-_.parent = this.characterAvatar.node.parent;
-_.setPosition(cc.v2(0, 0));
-var g = 9 - m;
-_.zIndex = g;
-this._layerNodeList.push(_);
+if (0 === this._layerNodeList.length) for (var _ = 0; _ < 10; _ += 1) {
+var m = new cc.Node();
+m.parent = this.characterAvatar.node.parent;
+m.setPosition(cc.v2(0, 0));
+var g = 9 - _;
+m.zIndex = g;
+this._layerNodeList.push(m);
 }
 this.characterAvatar.setEventListener(function(e, a) {
-var n = a.data.name.split(","), o = n[0], r = (n.length >= 2 && n[1], a.stringValue ? a.stringValue.split(",") : []), s = r.length >= 3 ? r[2] - 1 : null, c = d + o, u = s, p = t._layerNodeList[u], m = new cc.Node(), _ = m.addComponent(sp.Skeleton);
-_.skeletonData = t._root.getResource(c);
-_.timeScale = 1;
-m.parent = p;
-m.setPosition(cc.v2(0, 0));
-l.setFadeIn(m, .2);
-if (!_.setAnimation(0, h.ROOM_SPINE_ANIM_TYPE.HOME, !0)) throw new Error(i + " character spine `" + h.ROOM_SPINE_ANIM_TYPE.HOME + "` animation not found");
+var n = a.data.name.split(","), o = n[0], r = (n.length >= 2 && n[1], a.stringValue ? a.stringValue.split(",") : []), s = r.length >= 3 ? r[2] - 1 : null, c = d + o, u = s, p = t._layerNodeList[u], _ = new cc.Node(), m = _.addComponent(sp.Skeleton);
+m.skeletonData = t._root.getResource(c);
+m.timeScale = 1;
+_.parent = p;
+_.setPosition(cc.v2(0, 0));
+l.setFadeIn(_, .2);
+if (!m.setAnimation(0, h.ROOM_SPINE_ANIM_TYPE.HOME, !0)) throw new Error(i + " character spine `" + h.ROOM_SPINE_ANIM_TYPE.HOME + "` animation not found");
 });
 this.characterAvatar.setCompleteListener(function(t, e) {
 this.characterAvatar.setEventListener(null);
@@ -50934,7 +51183,7 @@ EventQuestTopSubRoot: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "43149XQKqlJHqrB5V+ytFlp", "EventQuestTopSubRoot");
 var a = t("EventQuestTopSubRootBase"), n = t("EventQuestFrameThumbnailBase"), o = t("EventFriendshipView"), r = t("Singleton"), s = (t("BattleData"), 
-t("CommonButton")), c = t("EventUtils"), l = t("EventPointUtils"), u = t("CommonUtils"), h = t("ResourceUtils"), d = t("ExtensionAdvUtils"), p = t("MissionUtils"), m = t("ViewUtils"), g = t("NoticeBadgeCheckUtils"), f = t("UserPrefConst"), E = t("EventQuestConst"), C = t("SingletonConst"), T = t("ErrorCode"), S = t("MissionConst"), R = t("GameConst"), A = t("ItemConst"), M = t("QuestConst"), b = t("EventSpecialAdventWarQuestFrameInfoView"), I = t("BossEventTopView"), P = {
+t("CommonButton")), c = t("EventUtils"), l = t("EventPointUtils"), u = t("CommonUtils"), h = t("ResourceUtils"), d = t("ExtensionAdvUtils"), p = t("MissionUtils"), m = t("ViewUtils"), g = t("NoticeBadgeCheckUtils"), f = t("UserPrefConst"), E = t("EventQuestConst"), C = t("SingletonConst"), T = t("ErrorCode"), S = t("MissionConst"), A = t("GameConst"), R = t("ItemConst"), M = t("QuestConst"), b = t("EventSpecialAdventWarQuestFrameInfoView"), I = t("BossEventTopView"), P = {
 1: 0,
 2: 1
 };
@@ -51047,7 +51296,7 @@ t && (t.node.active = !1);
 });
 this.eventSpecialAdventWarQuestFrameInfoView.node.active = !1;
 this.trialEventLayer.active = !1;
-this.banner.setPosition(cc.v2(R.EVENT_BANNER_POSITION.X, R.EVENT_BANNER_POSITION.Y));
+this.banner.setPosition(cc.v2(A.EVENT_BANNER_POSITION.X, A.EVENT_BANNER_POSITION.Y));
 switch (this._eventType) {
 case E.EVENT_TYPE.POINT:
 case E.EVENT_TYPE.POINT_AND_FRIENDSHIP:
@@ -51070,10 +51319,10 @@ break;
 case E.EVENT_TYPE.TRIAL_EVENT:
 this.trialEventLayer.active = !0;
 this.eventQuestFrameThumbnailArray[E.WINDOW_FRAME_TYPE.MAX_DAMAGE].node.active = !0;
-this.eventQuestFrameThumbnailArray[E.WINDOW_FRAME_TYPE.MAX_DAMAGE].initWindowFrame(A.ITEM_TYPE.TRIAL_MAX_DAMAGE);
+this.eventQuestFrameThumbnailArray[E.WINDOW_FRAME_TYPE.MAX_DAMAGE].initWindowFrame(R.ITEM_TYPE.TRIAL_MAX_DAMAGE);
 this.eventQuestFrameThumbnailArray[E.WINDOW_FRAME_TYPE.ACCUMULATION_DAMAGE].node.active = !0;
-this.eventQuestFrameThumbnailArray[E.WINDOW_FRAME_TYPE.ACCUMULATION_DAMAGE].initWindowFrame(A.ITEM_TYPE.TRIAL_ACCUMULATION_DAMAGE);
-this.banner.setPosition(cc.v2(R.TRIAL_EVENT_BANNER_POSITION.X, R.TRIAL_EVENT_BANNER_POSITION.Y));
+this.eventQuestFrameThumbnailArray[E.WINDOW_FRAME_TYPE.ACCUMULATION_DAMAGE].initWindowFrame(R.ITEM_TYPE.TRIAL_ACCUMULATION_DAMAGE);
+this.banner.setPosition(cc.v2(A.TRIAL_EVENT_BANNER_POSITION.X, A.TRIAL_EVENT_BANNER_POSITION.Y));
 }
 },
 _initFriendShipView: function() {
@@ -51230,7 +51479,7 @@ e ? this._root.transitionEventStoryScene(e.getStoryGroupId()) : this._root.trans
 isHeardOpen: function() {
 for (var t = this._root.getEventMainMaster().getWorldId(), e = r.dao[r.USER_QUEST].filter(function(e) {
 return e.getQuestWorldMaster().getWorldId() === t;
-}), i = 0; i < e.length; i += 1) if (e[i].getAreaDifficult() === R.QUEST_DIFFICULT.NORMAL.HARD) return !0;
+}), i = 0; i < e.length; i += 1) if (e[i].getAreaDifficult() === A.QUEST_DIFFICULT.NORMAL.HARD) return !0;
 return !1;
 }
 });
@@ -52231,7 +52480,7 @@ Singleton: "Singleton"
 EventRegularQuestRoot: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "ff599fazOlIobUIE2FbzadY", "EventRegularQuestRoot");
-var a = t("EventQuestRootBase"), n = t("EventRegularQuestViewSetting"), o = t("Singleton"), r = t("EventUtils"), s = t("QuestUtils"), c = t("QuestConditionUtils"), l = t("PopupUtils"), u = t("ExchangeUtils"), h = t("CharacterEquipmentUtils"), d = t("SceneConst"), p = t("ItemConst"), m = t("GameConst"), _ = t("QuestConst"), g = t("MissionConst"), f = t("EventQuestConst"), E = t("StoryConst");
+var a = t("EventQuestRootBase"), n = t("EventRegularQuestViewSetting"), o = t("Singleton"), r = t("EventUtils"), s = t("QuestUtils"), c = t("QuestConditionUtils"), l = t("PopupUtils"), u = t("ExchangeUtils"), h = t("CharacterEquipmentUtils"), d = t("SceneConst"), p = t("ItemConst"), _ = t("GameConst"), m = t("QuestConst"), g = t("MissionConst"), f = t("EventQuestConst"), E = t("StoryConst");
 cc.Class({
 extends: a,
 properties: {
@@ -52337,14 +52586,14 @@ this._super(t, e, i);
 },
 executeByCondition: function(t, e, i) {
 switch (c.getStageConditionState(this.selectStageId, t, this._eventId)) {
-case _.STAGE_CONDITION_STATE.ENABLED:
+case m.STAGE_CONDITION_STATE.ENABLED:
 if (this.getTodayEventWorldPlayCount() < this.getTodayEventWorldMaxPlayCountWithAp()) {
 if (this.openStageQuestModel.getStamina() > o.dao[o.USER].getCurrentStaminaInfo().currentStamina) {
 l.openSimpleMessageWindow("APが不足しています。");
 return;
 }
 } else {
-if (!s.getTodayUnlockUserBoostByQuestId(m.QUEST_TYPE.AREA, parseInt(this.selectAreaId), [ m.BOOST_TYPE.QUEST_UNLOCK, m.BOOST_TYPE.QUEST_LIMITED_UNLOCK ]).nowUnlockUserBoost) {
+if (!s.getTodayUnlockUserBoostByQuestId(_.QUEST_TYPE.AREA, parseInt(this.selectAreaId), [ _.BOOST_TYPE.QUEST_UNLOCK, _.BOOST_TYPE.QUEST_LIMITED_UNLOCK ]).nowUnlockUserBoost) {
 l.openSimpleMessageWindow("クエストが開放されていません。");
 return;
 }
@@ -52355,19 +52604,19 @@ if (e && a.length > 0) return this.openQuestForceSolidEquipmentCountOverPopup(a,
 i ? i() : cc.error("実行関数が設定されていません。");
 break;
 
-case _.STAGE_CONDITION_STATE.OUT_RANGE_PERIOD:
+case m.STAGE_CONDITION_STATE.OUT_RANGE_PERIOD:
 l.openCommonPopupOk("開催期間が終了しました。", "対象のステージは現在開催されていません。", void 0, !1, function() {
 this.clearScene();
 this.pushScene(d.SCENE.FILE_NAME.QUEST, d.SCENE.FILE_NAME.HOME);
 }.bind(this), void 0);
 break;
 
-case _.STAGE_CONDITION_STATE.TOTAL_OVER_LIMIT:
+case m.STAGE_CONDITION_STATE.TOTAL_OVER_LIMIT:
 l.openSimpleMessageWindow("上限回数に達しました。");
 break;
 
-case _.STAGE_CONDITION_STATE.TODAY_OVER_LIMIT:
-case _.STAGE_CONDITION_STATE.TODAY_SKIP_OVER_LIMIT:
+case m.STAGE_CONDITION_STATE.TODAY_OVER_LIMIT:
+case m.STAGE_CONDITION_STATE.TODAY_SKIP_OVER_LIMIT:
 l.openSimpleMessageWindow("本日の上限回数に達しました。");
 break;
 
@@ -53440,7 +53689,7 @@ return t;
 function S(t) {
 return void 0 !== E()[t];
 }
-function R(t, e) {
+function A(t, e) {
 return !!t.find(function(t) {
 var i = a.dao.EventBoostEffectMasters.find(function(e) {
 return e.getGroupId() === t.getSubEffectGroupId();
@@ -53448,7 +53697,7 @@ return e.getGroupId() === t.getSubEffectGroupId();
 if (!i) return !1;
 switch (i.getAddType()) {
 case u.BOOST_ADD_TYPE.RATE:
-return A(i, e);
+return R(i, e);
 
 case u.BOOST_ADD_TYPE.ADD:
 return M(i, e);
@@ -53458,7 +53707,7 @@ return !1;
 }
 });
 }
-function A(t, e) {
+function R(t, e) {
 switch (e) {
 case c.RARITY.N:
 return t.getValue1() > 1e3;
@@ -53702,7 +53951,7 @@ return 0 !== i.getCharacterId() && (i.getCharacterId() === e || o.getCharacterMa
 }));
 return !(r.length <= 0) && (!!r.find(function(t) {
 return t.getCharacterId() === e;
-}) || R(r, i));
+}) || A(r, i));
 },
 checkInOfTerm: b,
 checkNotice: I,
@@ -63473,25 +63722,25 @@ function S(t, e, i, n) {
 var o = {}, r = {}, s = h(), c = p(a.dao.ExchangePointDetailMasters), l = p(a.dao.ExchangeItemDetailMasters);
 for (var u in i) {
 o = C(d(s, c, l)[t][u]);
-for (var m in o) r[m] ? r[m] += o[m] : r[m] = o[m];
+for (var _ in o) r[_] ? r[_] += o[_] : r[_] = o[_];
 }
 if (Object.keys(r).length <= 0) return !1;
 if (n) {
-var _ = C(d()[t][n]), g = 0;
+var m = C(d()[t][n]), g = 0;
 for (var f in r) {
-_[f] && (g = _[f]);
+m[f] && (g = m[f]);
 if (e[f] < r[f] + g) return !0;
 g = 0;
 }
 } else for (var E in r) if (e[E] < r[E]) return !0;
 return !1;
 }
-function R(t) {
+function A(t) {
 if (t) return _.find(t.coinPresent, function(t) {
 return t.itemType === c.ITEM_TYPE.EXCHANGE_POINT;
 });
 }
-function A(t) {
+function R(t) {
 if (t) return _.filter(t.coinPresent, function(t) {
 return t.itemType === c.ITEM_TYPE.EXCHANGE_POINT;
 });
@@ -63722,13 +63971,13 @@ return i.getCostType() === t && i.getCostId() === e || i.getCostType() === c.ITE
 return i ? i.getExchangeId() : 0;
 },
 getExchangePointByUserGacha: function(t) {
-for (var e, i = 0; i < t.getButtons().length && !(e = R(t.getButtons()[i])); i += 1) ;
+for (var e, i = 0; i < t.getButtons().length && !(e = A(t.getButtons()[i])); i += 1) ;
 return e;
 },
 getExchangePointArrayByUserGacha: function(t) {
 for (var e, i = [], a = 0; a < t.getButtons().length; a += 1) {
 e = t.getButtons()[a];
-Array.prototype.push.apply(i, A(e));
+Array.prototype.push.apply(i, R(e));
 }
 return _.sortBy(_.uniqBy(_.reverse(_.sortBy(i, function(t) {
 return t.itemCount;
@@ -63817,7 +64066,7 @@ ExtensionAdvRoot: [ function(t, e, i) {
 cc._RF.push(e, "51b2cDKmp1M0LaALZ1qRd3J", "ExtensionAdvRoot");
 var a = t("AdvRoot"), n = t("AdvSingleton"), o = t("AdvLocalDataConst"), r = t("ExtensionAdvUtils"), s = (t("AdvStaticResourceConst"), 
 t("AdvSingletonConst")), c = (t("BattleConstants"), t("CommonUtils")), l = t("Environment"), u = t("SingletonConst"), h = t("FileLoaderManager"), d = t("MemoryManager"), p = t("GameConst"), m = t("SceneConst"), g = t("TutorialUtils"), f = t("Singleton"), E = t("LocalDataConst"), C = t("ResourceUtils"), T = t("ViewUtils"), S = (t("PopupUtils"), 
-t("StaticResourceConst")), R = t("DownManifestManager"), A = {
+t("StaticResourceConst")), A = t("DownManifestManager"), R = {
 SIMPLE: [ S.LOADING_SIMPLE_PREFAB_PATH ],
 PROGRESS: [ S.LOADING_PROGRESS_TIPS_PREFAB_PATH ]
 };
@@ -63841,7 +64090,7 @@ n.downManifestManager = f.downManifestManager;
 } else {
 n.fileLoaderManager = new h();
 f.memoryManager = new d();
-n.downManifestManager = new R();
+n.downManifestManager = new A();
 }
 if (f[u.ENVIRONMENT]) {
 if (!f[u.ENVIRONMENT].getPlainDynamicFileFlg()) {
@@ -63998,11 +64247,11 @@ this._recentRemainLoadCount = this._loadCountMax;
 _addLoading: function() {
 var t = this.getCurrentSceneName(), e = m.LOADING_TYPE[t];
 if (e && !this._loadView) {
-var i = Math.floor(Math.random() * A[e].length), a = null;
-if (f.staticRes[A[e][i]]) {
+var i = Math.floor(Math.random() * R[e].length), a = null;
+if (f.staticRes[R[e][i]]) {
 T.removeModalLayer();
 this.node.active = !1;
-C.getResource(A[e][i]) && (a = cc.instantiate(C.getResource(A[e][i])));
+C.getResource(R[e][i]) && (a = cc.instantiate(C.getResource(R[e][i])));
 if (a) {
 this._loadView = a.getComponent("LoadSimpleView");
 this.node.addChild(this._loadView.node, p.Z_ORDER.LOADING);
@@ -64113,15 +64362,15 @@ var a = t("Singleton"), n = t("PopupUtils"), o = t("ResourceUtils"), r = t("User
 function p(t) {
 return function(e, i) {
 i ? n.openSimpleMessageWindow("再生に失敗しました", function() {
-m(e, function() {
+_(e, function() {
 t();
 });
-}) : m(e, function() {
+}) : _(e, function() {
 t();
 });
 };
 }
-function m(t, e) {
+function _(t, e) {
 var i = a.dao.userBasicData.getBattleSpeed(), n = a.dao.userBasicData.getIsSkillAuto();
 if (r.isChangeUserSetting(r.createUserSettings(t.bgmVolume, t.seVolume, t.voiceVolume, t.bgmMute, t.seMute, t.voiceMute, i, n))) a.UserService.updateSetting(t.bgmVolume, t.seVolume, t.voiceVolume, t.bgmMute, t.seMute, t.voiceMute, i, n, function() {
 a.soundManager.setSoundConfig(t);
@@ -64134,18 +64383,18 @@ e && e();
 }
 }
 e.exports = {
-createTutorial: function(t, e, i, n, r, u, m) {
+createTutorial: function(t, e, i, n, r, u, _) {
 u || (u = o.getResource(s.ADV_SUB_ROOT_PREFAB_PATH));
-var _ = a.soundManager.getSoundConfig(), g = cc.instantiate(u).getComponent("AdvSubRootBase");
+var m = a.soundManager.getSoundConfig(), g = cc.instantiate(u).getComponent("AdvSubRootBase");
 g.node.name = "TutorialAdvSubRoot";
 h.fileLoaderManager = a.fileLoaderManager;
 h.memoryManager = a.memoryManager;
 h.downManifestManager = a.downManifestManager;
-a[c.ENVIRONMENT].getPlainDynamicFileFlg() ? g.initTutorialSubRoot(n, r, _, p(m)) : a.StoryService.getStoryResource([ e ], i, function(t) {
+a[c.ENVIRONMENT].getPlainDynamicFileFlg() ? g.initTutorialSubRoot(n, r, m, p(_)) : a.StoryService.getStoryResource([ e ], i, function(t) {
 h.fileLoaderManager.setAdvResMap(t.resource);
 cc.log("MemoryManager start release ExtensionAdvUtils.createTutorial...");
 h.memoryManager.releaseAdvRes();
-g.initTutorialSubRoot(n, r, _, p(m));
+g.initTutorialSubRoot(n, r, m, p(_));
 });
 t.node.addChild(g.node, l.Z_ORDER.TUTORIAL_SUB_ROOT);
 d.addEdgeBand(g.node);
@@ -64233,7 +64482,7 @@ cc._RF.pop();
 FileLoaderManager: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "85709C42/hPVbjl5E6/i9Qx", "FileLoaderManager");
-var a = t("AsyncFileLoader"), n = t("FileLoaderConsts"), o = t("MemoryManager"), r = t("DownManifestManager"), s = t("Singleton"), c = t("SingletonConst"), l = t("CommonUtils"), u = t("LocalDataConst"), h = t("UserPrefConst"), d = t("GameConst"), p = t("GenerateMd5"), m = t("ResLoader"), _ = t("ErrorCode"), g = cc.Class({
+var a = t("AsyncFileLoader"), n = t("FileLoaderConsts"), o = t("MemoryManager"), r = t("DownManifestManager"), s = t("Singleton"), c = t("SingletonConst"), l = t("CommonUtils"), u = t("LocalDataConst"), h = t("UserPrefConst"), d = t("GameConst"), p = t("GenerateMd5"), _ = t("ResLoader"), m = t("ErrorCode"), g = cc.Class({
 properties: {
 loadingFilesMap: null,
 loadedFilesMap: null,
@@ -64329,14 +64578,14 @@ l.push(t);
 });
 }.bind(this));
 } else {
-m.loader.loadResDir(e, function i(o, r, l) {
+_.loader.loadResDir(e, function i(o, r, l) {
 if (o) {
 var u = t("FileLoaderManager");
 if (!n.hasResLoaderError) {
 u.instance.hasResLoaderError = !0;
-return s[c.ERROR_MANAGER].throwError(_.DYNAMIC_RES_ERROR, function() {
+return s[c.ERROR_MANAGER].throwError(m.DYNAMIC_RES_ERROR, function() {
 u.instance.hasResLoaderError = !1;
-m.loader.loadResDir(e, i);
+_.loader.loadResDir(e, i);
 });
 }
 } else a(o, r, l);
@@ -64346,15 +64595,15 @@ m.loader.loadResDir(e, i);
 loadFile: function(e, i, a) {
 var o = this;
 if (s[c.ENVIRONMENT].getDebugResource() || !e.startsWith("download/") && !e.startsWith("/download/")) {
-m.loader.loadRes(e, i, function n(r, l) {
+_.loader.loadRes(e, i, function n(r, l) {
 if (!r) return a(r, l);
 cc.error(r);
 var u = t("FileLoaderManager");
 if (!o.hasResLoaderError) {
 u.instance.hasResLoaderError = !0;
-return s[c.ERROR_MANAGER].throwError(_.DYNAMIC_RES_ERROR, function() {
+return s[c.ERROR_MANAGER].throwError(m.DYNAMIC_RES_ERROR, function() {
 u.instance.hasResLoaderError = !1;
-m.loader.loadRes(e, i, n);
+_.loader.loadRes(e, i, n);
 });
 }
 });
@@ -64444,16 +64693,16 @@ o = n.DOWNLOAD_GAME_ANDROID + "hd_download_res_hash.manifest";
 c = n.DOWNLOAD_GAME_ANDROID + n.DOWNLOAD_GAME_HD + "version.manifest";
 s = n.DOWNLOAD_GAME_ANDROID + "hd_version.manifest";
 }
-var l = jsb.fileUtils.getWritablePath() + i, u = jsb.fileUtils.getWritablePath() + o, h = jsb.fileUtils.getWritablePath() + c, p = jsb.fileUtils.getWritablePath() + s, m = [], _ = 0, g = this;
+var l = jsb.fileUtils.getWritablePath() + i, u = jsb.fileUtils.getWritablePath() + o, h = jsb.fileUtils.getWritablePath() + c, p = jsb.fileUtils.getWritablePath() + s, _ = [], m = 0, g = this;
 function f() {
-if (m.length > 0) {
-var t = parseInt((_ - m.length) / _ * 100);
+if (_.length > 0) {
+var t = parseInt((m - _.length) / m * 100);
 if (t > g._progressIndex) {
 e(null, t - g._progressIndex);
 g._progressIndex = t;
 }
-var i = m[0];
-m.splice(0, 1);
+var i = _[0];
+_.splice(0, 1);
 var n = new a();
 n.setIfDoLoadLogic(!1);
 n.loadFileExInner(i[0], i[1], null, i[2], function() {
@@ -64476,10 +64725,10 @@ var s = r.instance.getServerFileMd5ByName(n[o]), c = a.assets[n[o]];
 if (c && c.md5 == s) ; else {
 var l = n[o].lastIndexOf("."), u = n[o].substr(l + 1, n[o].length - 1);
 n[o].endsWith(".atlas.txt") && (u = "atlas");
-m.push([ n[o], u, s ]);
+_.push([ n[o], u, s ]);
 }
 }
-_ = m.length;
+m = _.length;
 f();
 }
 });
@@ -64501,26 +64750,26 @@ case d.RESOURCE_QUALITY.HIGH:
 a = h[1];
 l = n.DOWNLOAD_GAME_ANDROID + n.DOWNLOAD_GAME_ZIP + n.DOWNLOAD_HD_ZIP;
 }
-var m = 1, _ = this;
+var _ = 1, m = this;
 (function e() {
-_._progressIndex = 0;
-var n = p.instance.MD5(l + m + ".zip"), r = p.instance.getFolderPath(n) + n + ".zip", h = s[c.ENVIRONMENT].getDynamicResourceUrl() + o + r, g = jsb.fileUtils.getWritablePath() + l;
-_.downloader.createDownloadFileTask(h, g + m + ".zip");
-_.downloader.setOnTaskProgress(function(t, e, a, n) {
-if (parseInt(a / n * 100) > _._progressIndex && _._progressIndex < 99) {
+m._progressIndex = 0;
+var n = p.instance.MD5(l + _ + ".zip"), r = p.instance.getFolderPath(n) + n + ".zip", h = s[c.ENVIRONMENT].getDynamicResourceUrl() + o + r, g = jsb.fileUtils.getWritablePath() + l;
+m.downloader.createDownloadFileTask(h, g + _ + ".zip");
+m.downloader.setOnTaskProgress(function(t, e, a, n) {
+if (parseInt(a / n * 100) > m._progressIndex && m._progressIndex < 99) {
 i(null, 1);
-_._progressIndex++;
+m._progressIndex++;
 }
-}.bind(_));
-_.downloader.setOnFileTaskSuccess(function(t) {
-if (m == a) _.decompressionZip(g, a, i); else {
-m++;
+}.bind(m));
+m.downloader.setOnFileTaskSuccess(function(t) {
+if (_ == a) m.decompressionZip(g, a, i); else {
+_++;
 cc.log("setOnFileTaskSuccess... ");
 i(null, -99);
 e();
 }
-}.bind(_));
-_.downloader.setOnTaskError(function(e, a, n, o) {
+}.bind(m));
+m.downloader.setOnTaskError(function(e, a, n, o) {
 cc.log("download zip failed... ");
 cc.log("errorStr = " + o);
 if (-1 !== o.indexOf(d.SPACE_NOT_ENOUGH_ERR1) || -1 !== o.indexOf(d.SPACE_NOT_ENOUGH_ERR2)) {
@@ -64536,7 +64785,7 @@ cc.game.end();
 });
 }
 } else i("error", 0);
-for (var r = 1; r <= m; r++) jsb.fileUtils.removeFile(g + r + ".zip");
+for (var r = 1; r <= _; r++) jsb.fileUtils.removeFile(g + r + ".zip");
 });
 })();
 },
@@ -64555,18 +64804,18 @@ r = "download_game_hd";
 a = n.CURRENT_HD_ALL_RES_VERSION;
 o = n.DOWNLOAD_GAME_HD;
 }
-var m = jsb.fileUtils.getWritablePath() + n.DOWNLOAD_GAME_ANDROID, _ = s[c.ENVIRONMENT], g = this, f = 1, E = !0;
+var _ = jsb.fileUtils.getWritablePath() + n.DOWNLOAD_GAME_ANDROID, m = s[c.ENVIRONMENT], g = this, f = 1, E = !0;
 function C() {
 g._progressIndex = 0;
 f > 1 && (E = !1);
 i(null, -99);
-jsb.reflection.callStaticMethod(_.getAndroidDomain() + "NativeMethod", "decompressionZip", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V", t + f + ".zip", m, o, E);
+jsb.reflection.callStaticMethod(m.getAndroidDomain() + "NativeMethod", "decompressionZip", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V", t + f + ".zip", _, o, E);
 }
 C();
 window.resultAndroidUnZip = function(o) {
 if ("0" == o) if (f == e) {
-if (jsb.fileUtils.removeDirectory(m + r)) {
-jsb.fileUtils.renameFile(m + "temp_" + r, m + r);
+if (jsb.fileUtils.removeDirectory(_ + r)) {
+jsb.fileUtils.renameFile(_ + "temp_" + r, _ + r);
 cc.sys.localStorage.setItem(a, n.ALL_RES_VERSION.ZIP);
 for (var s = 1; s <= e; s++) jsb.fileUtils.removeFile(t + s + ".zip");
 }
@@ -64582,7 +64831,7 @@ g._progressIndex++;
 i(null, 1);
 }
 } else {
-jsb.fileUtils.removeDirectory(m + "temp_" + r);
+jsb.fileUtils.removeDirectory(_ + "temp_" + r);
 for (s = 1; s <= e; s++) jsb.fileUtils.removeFile(t + s + ".zip");
 cc.log("un zip failed...");
 i("error", 0);
@@ -65018,6 +65267,11 @@ return m(t, function(t) {
 return t.getActionType() === l.BuffType.LOW_HP_ATK_UP || t.getActionType() === l.BuffType.LOW_HP_ATK_CHANGE;
 });
 },
+getFilterFlgByHighHpAtkUp: function(t) {
+return m(t, function(t) {
+return t.getActionType() === l.BuffType.HIGH_HP_ATK_UP;
+});
+},
 getFilterFlgByBuffCountAtkUp: function(t) {
 return m(t, function(t) {
 return t.getActionType() === l.BuffType.ATK_CHANGE_BY_BUFF_COUNT;
@@ -65031,6 +65285,11 @@ return t.getActionType() === l.BuffType.DEF_CHANGE_BY_BUFF_COUNT;
 getFilterFlgByLowHpDefUp: function(t) {
 return m(t, function(t) {
 return t.getActionType() === l.BuffType.LOW_HP_DEF_UP || t.getActionType() === l.BuffType.LOW_HP_DEF_CHANGE;
+});
+},
+getFilterFlgByHighHpDefUp: function(t) {
+return m(t, function(t) {
+return t.getActionType() === l.BuffType.HIGH_HP_DEF_UP;
 });
 },
 getFilterFlgByPreventBadCondition: function(t) {
@@ -65271,7 +65530,7 @@ return t.getCategory() === r.MATERIAL_CATEGORY.CHARACTER;
 getFilterFlgByCategoryEquipment: function(t) {
 return t.getCategory() === r.MATERIAL_CATEGORY.EQUIPMENT;
 }
-}, R = {
+}, A = {
 getFilterFlgByItemTypeCharacterExceedLimitMaterial: function(t) {
 return t.getItemType() === c.ITEM_TYPE.CHARACTER_EXCEED_LIMIT_MATERIAL || t.getItemType() === c.ITEM_TYPE.EQUIPMENT_EXCEED_LIMIT_MATERIAL;
 },
@@ -65284,7 +65543,7 @@ return t.getItemType() === c.ITEM_TYPE.CHARACTER_AWAKE_MATERIAL;
 getFilterFlgByItemTypeOther: function(t) {
 return !(t.getItemType() === c.ITEM_TYPE.CHARACTER_EXCEED_LIMIT_MATERIAL || t.getItemType() === c.ITEM_TYPE.EQUIPMENT_EXCEED_LIMIT_MATERIAL || t.getItemType() === c.ITEM_TYPE.CHARACTER_ABILITY_MATERIAL || t.getItemType() === c.ITEM_TYPE.CHARACTER_AWAKE_MATERIAL);
 }
-}, A = {
+}, R = {
 getFilterFlgByUnisonType: function(t, e) {
 return _.includes(e, t.getUnisonType());
 },
@@ -65436,9 +65695,19 @@ return M(t, function(t) {
 return t.getActionType() === l.BuffType.LOW_HP_ATK_UP || t.getActionType() === l.BuffType.LOW_HP_ATK_CHANGE;
 });
 },
+getFilterFlgByHighHpAtkUp: function(t) {
+return M(t, function(t) {
+return t.getActionType() === l.BuffType.HIGH_HP_ATK_UP;
+});
+},
 getFilterFlgByLowHpDefUp: function(t) {
 return M(t, function(t) {
 return t.getActionType() === l.BuffType.LOW_HP_DEF_UP || t.getActionType() === l.BuffType.LOW_HP_DEF_CHANGE;
+});
+},
+getFilterFlgByHighHpDefUp: function(t) {
+return M(t, function(t) {
+return t.getActionType() === l.BuffType.HIGH_HP_DEF_UP;
 });
 },
 getFilterFlgByPreventBadCondition: function(t) {
@@ -65507,8 +65776,8 @@ WarehouseEquipmentFilter: E,
 WarehouseStorageCharacterFilter: C,
 WarehouseStorageEquipmentFilter: T,
 WarehouseStorageMaterialFilter: S,
-WarehouseOtherItemFilter: R,
-MemorialFilter: A,
+WarehouseOtherItemFilter: A,
+MemorialFilter: R,
 filterAbility: function(t, e) {
 if (!u.dao.CharacterAbilityEffectMasterMap) {
 u.dao.CharacterAbilityEffectMasterMap = {};
@@ -65530,7 +65799,7 @@ return i;
 filterMemorialAbility: function(t, e) {
 return t.filter(function(t) {
 for (var i = !0, a = o.FILTER_TYPE.ATTACK_UP; a <= o.FILTER_GROUP_END.ABILILY; a += 1) if (e[a]) {
-if (A[o.FILTER_FUNC_NAME[Object.keys(o.FILTER_TYPE)[a]]].apply(null, [ t, null ])) return !0;
+if (R[o.FILTER_FUNC_NAME[Object.keys(o.FILTER_TYPE)[a]]].apply(null, [ t, null ])) return !0;
 i = !1;
 }
 return i;
@@ -67787,17 +68056,17 @@ this._layerNodeList.push(i);
 _onSpineEvent: function(t, e, i, a) {
 var o = a.data.name.split(",")[0];
 if (0 === o.indexOf("gr_")) ; else if (0 === o.indexOf("se_")) s.soundManager.playSE(n.getResource(e + o)); else if (0 === o.indexOf("vo_")) s.soundManager.playVoice(n.getResource(e.replace("/se/", "/sound/") + o.substr(3, o.length - 3))); else {
-var r = a.stringValue ? a.stringValue.split(",") : [], c = r.length >= 3 ? r[2] - 1 : null, l = "" !== r[4] ? r[4] : "animation", u = "animation" !== l, h = t + o, d = this._layerNodeList[c], p = new cc.Node(), m = p.addComponent(sp.Skeleton);
-m.skeletonData = this._root.getResource(h);
-m.timeScale = 1;
+var r = a.stringValue ? a.stringValue.split(",") : [], c = r.length >= 3 ? r[2] - 1 : null, l = "" !== r[4] ? r[4] : "animation", u = "animation" !== l, h = t + o, d = this._layerNodeList[c], p = new cc.Node(), _ = p.addComponent(sp.Skeleton);
+_.skeletonData = this._root.getResource(h);
+_.timeScale = 1;
 p.parent = d;
 p.setPosition(cc.v2(0, 0));
-u || m.setCompleteListener(function() {
+u || _.setCompleteListener(function() {
 this.homeSpineSkeleton.node.active = !0;
-m.node.destroy();
+_.node.destroy();
 s.soundManager.setBGMVol(this._tempBgmVol);
 }.bind(this));
-m.setAnimation(0, l, u);
+_.setAnimation(0, l, u);
 }
 },
 hideNewCardImage: function(t) {
@@ -71420,7 +71689,7 @@ GachaRoot: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "ca2b4Wm0CtH9qXcNBzIdNkt", "GachaRoot");
 var a = t("OutGameRootBase"), n = t("Singleton"), o = t("ItemUtils"), r = t("PopupUtils"), s = t("TimeUtils"), c = (t("UserUtils"), 
-t("ViewUtils")), l = t("GachaRootUtils"), u = t("ExchangeUtils"), h = t("CommonUtils"), d = t("ExtensionAdvUtils"), p = t("ResourceUtils"), m = t("GachaUtils"), g = t("CharacterUtils"), f = t("ShopUtils"), E = t("GameConst"), C = t("SingletonConst"), T = t("LocalDataConst"), S = t("ItemConst"), R = t("GachaConst"), A = t("ExchangeConst"), M = t("CharacterConst"), b = t("ResourceConst"), I = t("GachaViewSetting");
+t("ViewUtils")), l = t("GachaRootUtils"), u = t("ExchangeUtils"), h = t("CommonUtils"), d = t("ExtensionAdvUtils"), p = t("ResourceUtils"), m = t("GachaUtils"), g = t("CharacterUtils"), f = t("ShopUtils"), E = t("GameConst"), C = t("SingletonConst"), T = t("LocalDataConst"), S = t("ItemConst"), A = t("GachaConst"), R = t("ExchangeConst"), M = t("CharacterConst"), b = t("ResourceConst"), I = t("GachaViewSetting");
 cc.Class({
 extends: a,
 properties: {
@@ -71558,10 +71827,10 @@ return e.getGachaId() === t.gachaId;
 transitionGachaLoading: function(t, e) {
 var i, a;
 switch (t) {
-case R.GACHA_TYPE.TICKET:
+case A.GACHA_TYPE.TICKET:
 var n = o.getUserItemCount(e.costId);
 if (e.costCount > 1 && n < e.costCount) {
-i = n <= 1 ? R.TICKET_MULTIPLE_PLAY_MIN_COUNT : Math.min(n, e.costCount);
+i = n <= 1 ? A.TICKET_MULTIPLE_PLAY_MIN_COUNT : Math.min(n, e.costCount);
 a = _.find(this.getGachaUserData(e).getButtons(), function(t) {
 return 1 === t.drawCount;
 }).buttonId;
@@ -71602,7 +71871,7 @@ this.pushScene("ShopScene", this.getCurrentSceneName(), e, i);
 transitionExchangeScene: function(t) {
 var e = u.getExchangePointByUserGacha(t), i = {
 ExchangeSubRoot: {
-exchangeId: e ? u.convertCostItemToExchangeId(e.itemType, e.itemId) : A.EXCHANGE_TAB_TYPE.R_L_YEH
+exchangeId: e ? u.convertCostItemToExchangeId(e.itemType, e.itemId) : R.EXCHANGE_TAB_TYPE.R_L_YEH
 }
 }, a = {
 GachaTopSubRoot: {
@@ -71671,12 +71940,12 @@ this._gachaCharacterDetailPopup = null;
 },
 openGachaProvisionRatePopup: function(t, e) {
 var i = t.getGachaId(), a = t.getGachaType();
-a === R.GACHA_TYPE.STEP_UP ? n.GachaService.getStepUpGroup(i, function(t) {
+a === A.GACHA_TYPE.STEP_UP ? n.GachaService.getStepUpGroup(i, function(t) {
 this._closeGachaProvisionRatePopup();
 this._gachaStepUpProvisionRatePopup = cc.instantiate(this.stepUpProvisionRatePopupPrefab).getComponent("GachaStepUpProvisionRatePopup");
 this._gachaStepUpProvisionRatePopup.setCloseCallBack(e);
 this._gachaStepUpProvisionRatePopup.openStepUpGachaProvisionRatePopup(this, t.odds, a);
-}.bind(this)) : a === R.GACHA_TYPE.SELECT_PICK ? 0 === this.gachaUserSelectLineupMap[i].length ? this._openSelectPickGachaCautionPopup() : this.getGachaSelectPickStepUpData(i, function(t) {
+}.bind(this)) : a === A.GACHA_TYPE.SELECT_PICK ? 0 === this.gachaUserSelectLineupMap[i].length ? this._openSelectPickGachaCautionPopup() : this.getGachaSelectPickStepUpData(i, function(t) {
 this._closeGachaProvisionRatePopup();
 this._gachaStepUpProvisionRatePopup = cc.instantiate(this.stepUpProvisionRatePopupPrefab).getComponent("GachaStepUpProvisionRatePopup");
 this._gachaStepUpProvisionRatePopup.setCloseCallBack(e);
@@ -71885,7 +72154,7 @@ return n.dao.userBasicData.getFreeGem() >= t.costCount;
 
 default:
 var e = o.getUserItemCount(t.costId);
-return this.getGachaUserData(t).getGachaType() === R.GACHA_TYPE.TICKET ? t.costCount <= 1 || e >= R.TICKET_MULTIPLE_PLAY_MIN_COUNT : e >= t.costCount;
+return this.getGachaUserData(t).getGachaType() === A.GACHA_TYPE.TICKET ? t.costCount <= 1 || e >= A.TICKET_MULTIPLE_PLAY_MIN_COUNT : e >= t.costCount;
 }
 },
 _checkOpenCondition: function(t) {
@@ -71984,7 +72253,7 @@ selectGachaId: 0
 _filterSortGachaUserData: function(t) {
 return h.sortModels(_.filter(t, function(t) {
 switch (t.getGachaType()) {
-case R.GACHA_TYPE.TICKET:
+case A.GACHA_TYPE.TICKET:
 return this._existTicketGachaItem(t.getButtons());
 
 default:
@@ -74085,7 +74354,7 @@ GalleryRoot: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "b53f1Itlt5LUZmO9m6e/EBU", "GalleryRoot");
 var a = t("OutGameRootBase"), n = t("Singleton"), o = t("GalleryViewSetting"), r = t("ExtensionAdvUtils"), s = t("ResourceUtils"), c = t("PopupUtils"), l = t("StoryUtils"), u = t("CommonUtils"), h = t("CabinUtils"), d = t("CharacterUtils"), p = t("ItemUtils"), m = t("MatrixThumbnailUtils"), g = t("SingletonConst"), f = t("LocalDataConst"), E = t("GameConst"), C = t("StoryConst"), T = (t("RoomConst"), 
-t("ItemConst")), S = t("GalleryConst"), R = t("UserPrefConst");
+t("ItemConst")), S = t("GalleryConst"), A = t("UserPrefConst");
 cc.Class({
 extends: a,
 properties: {
@@ -74126,7 +74395,7 @@ this._userStoryMap = l.createUserStoryFlatMap();
 },
 getFavoriteStoryIdArray: function() {
 if (!this._favoriteStoryIdArray) {
-var t = u.getUserPref(R.PREF_KEY.GALLERY_FAVORITE, R.USER_PREF_GET_TYPE.STRING, "");
+var t = u.getUserPref(A.PREF_KEY.GALLERY_FAVORITE, A.USER_PREF_GET_TYPE.STRING, "");
 this._favoriteStoryIdArray = [];
 _.forEach(t.split(","), function(t) {
 "" !== t && this._favoriteStoryIdArray.push(parseInt(t));
@@ -74141,7 +74410,7 @@ return e !== t;
 this._favoriteStoryIdArray = _.sortBy(this._favoriteStoryIdArray, function(t) {
 return t;
 });
-u.setTempUserPref(R.PREF_KEY.GALLERY_FAVORITE, this._favoriteStoryIdArray.join(","));
+u.setTempUserPref(A.PREF_KEY.GALLERY_FAVORITE, this._favoriteStoryIdArray.join(","));
 },
 initialize: function() {
 this._drawBG();
@@ -75374,7 +75643,7 @@ GameRootBase: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "41ce1+Gun9Dr5aA0TMnOqbF", "GameRootBase");
 var a = t("Async"), n = t("Singleton"), o = t("SingletonConst"), r = t("StaticResourceConst"), s = t("CommonUtils"), c = t("ResourceUtils"), l = t("GameConst"), u = t("SceneConst"), h = t("LocalDataConst"), d = t("DevelopmentUtils"), p = t("TutorialUtils"), m = t("ViewUtils"), g = t("UserUtils"), f = (t("VoteUtils"), 
-t("FileLoaderManager")), E = t("MemoryManager"), C = t("NoticeUtils"), T = t("UserPrefConst"), S = u.SCENE_STATE, R = {
+t("FileLoaderManager")), E = t("MemoryManager"), C = t("NoticeUtils"), T = t("UserPrefConst"), S = u.SCENE_STATE, A = {
 SIMPLE: [ r.LOADING_SIMPLE_PREFAB_PATH ],
 PROGRESS: [ r.LOADING_PROGRESS_TIPS_PREFAB_PATH ],
 ILLUST: [ r.LOADING_ILLUST_PREFAB_PATH ]
@@ -75516,8 +75785,8 @@ e = s.getUserPref(T.PREF_KEY.GACHA_LOADING_BAR, T.USER_PREF_GET_TYPE.BOOLEAN, !0
 if (e && !this._loadView) {
 m.removeModalLayer();
 this.node.active = !1;
-var a = Math.floor(Math.random() * R[e].length);
-this._loadView = cc.instantiate(c.getResource(R[e][a])).getComponent("LoadSimpleView");
+var a = Math.floor(Math.random() * A[e].length);
+this._loadView = cc.instantiate(c.getResource(A[e][a])).getComponent("LoadSimpleView");
 this.node.addChild(this._loadView.node, l.Z_ORDER.LOADING);
 this._isDownloadAll && (this._loadView.node.opacity = 0);
 this.node.active = !0;
@@ -75632,11 +75901,11 @@ var l, u;
 i && (l = JSON.stringify(i));
 o && (u = JSON.stringify(o));
 if (e) {
-var m = e + ";" + u;
-n.localData[h.SCENE_TRANSITION_TARGETS].push(m);
+var _ = e + ";" + u;
+n.localData[h.SCENE_TRANSITION_TARGETS].push(_);
 }
-var _ = this._createTransitionTasks(this._executePushScene.bind(this, t, l, r, c));
-a.waterfall(_);
+var m = this._createTransitionTasks(this._executePushScene.bind(this, t, l, r, c));
+a.waterfall(m);
 C.clearReadNoticeCds();
 s.clearTempUserPrefs();
 }
@@ -76260,7 +76529,7 @@ UserPrefConst: "UserPrefConst"
 HomeRoot: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "c798eSwuONN/K8jSMB2jG8b", "HomeRoot");
-var a = t("Async"), n = t("OutGameRootBase"), o = t("Singleton"), r = t("CommonUtils"), s = t("QuestUtils"), c = t("EventUtils"), l = t("CharacterUtils"), u = t("ResourceUtils"), h = t("PopupUtils"), d = t("TimeUtils"), p = t("NoticeUtils"), m = t("LotteryUtils"), g = t("TutorialUtils"), f = t("ShopUtils"), E = t("CharacterResourceUtils"), C = t("ItemUtils"), T = t("NewsUtils"), S = t("UserUtils"), R = t("ExchangeUtils"), A = t("HomeConst"), M = t("GameConst"), b = (t("DeckConst"), 
+var a = t("Async"), n = t("OutGameRootBase"), o = t("Singleton"), r = t("CommonUtils"), s = t("QuestUtils"), c = t("EventUtils"), l = t("CharacterUtils"), u = t("ResourceUtils"), h = t("PopupUtils"), d = t("TimeUtils"), p = t("NoticeUtils"), m = t("LotteryUtils"), g = t("TutorialUtils"), f = t("ShopUtils"), E = t("CharacterResourceUtils"), C = t("ItemUtils"), T = t("NewsUtils"), S = t("UserUtils"), A = t("ExchangeUtils"), R = t("HomeConst"), M = t("GameConst"), b = (t("DeckConst"), 
 t("LocalDataConst")), I = t("MissionConst"), P = t("SceneConst"), y = t("CharacterConst"), v = t("ResourceConst"), N = t("ItemConst"), L = t("UserPrefConst"), B = t("SingletonConst"), w = t("GachaConst"), D = t("HomeViewSetting"), U = (t("MyPageCharacterView"), 
 2);
 cc.Class({
@@ -76363,13 +76632,13 @@ order: "asc"
 },
 _isActiveBanner: function(t) {
 switch (t.getTransitionId()) {
-case A.BANNER.QUEST:
-case A.BANNER.GACHA:
-case A.BANNER.SHOP:
-case A.BANNER.EXCHANGE:
+case R.BANNER.QUEST:
+case R.BANNER.GACHA:
+case R.BANNER.SHOP:
+case R.BANNER.EXCHANGE:
 return d.isRangeOfDate(t.getDateFrom(), t.getDateTo());
 
-case A.BANNER.EVENT:
+case R.BANNER.EVENT:
 return c.isEventOpenByEventId(t.getTransitionParam1());
 }
 },
@@ -76471,31 +76740,31 @@ HomeRoot: {}
 transitionBanner: function(t, e) {
 var i;
 switch (e) {
-case A.TRANSITION.BANNER:
+case R.TRANSITION.BANNER:
 i = this.bannerMasters;
 break;
 
-case A.TRANSITION.POPUP:
+case R.TRANSITION.POPUP:
 i = this._myPagePopupMasters;
 }
 var a, n, o = i[t].getTransitionId(), r = i[t].getTransitionParam1(), s = i[t].getTransitionParam2(), l = i[t].getTransitionParam3();
 switch (o) {
-case A.BANNER.QUEST:
+case R.BANNER.QUEST:
 a = "QuestScene";
 n = this.setTransitionQuest(r, s, l);
 break;
 
-case A.BANNER.GACHA:
+case R.BANNER.GACHA:
 a = "GachaScene";
 n = this.setTransitionGacha(r, s, l);
 break;
 
-case A.BANNER.SHOP:
+case R.BANNER.SHOP:
 a = "ShopScene";
 n = this.setTransitionShop(r, s, l);
 break;
 
-case A.BANNER.EVENT:
+case R.BANNER.EVENT:
 var u = this.getTransitionEventData(r, s, l);
 if (!c.isEventOpenByEventId(u.eventId)) return h.openSimpleMessageWindow("イベントは終了しました。", void 0, "mypage_out_range_event");
 var d = c.getTransitionEventSceneData(u.eventId);
@@ -76503,12 +76772,12 @@ a = d.sceneName;
 n = d.sceneParam;
 break;
 
-case A.BANNER.EXCHANGE:
+case R.BANNER.EXCHANGE:
 a = "ExchangeScene";
 n = this.setTransitionExchange(r, s, l);
 break;
 
-case A.BANNER.PRESENT:
+case R.BANNER.PRESENT:
 a = "PresentBoxScene";
 n = this.setTransitionPresent(r, s, l);
 break;
@@ -76684,7 +76953,7 @@ this._myPagePopup = null;
 }
 },
 getMyPageNewsMasters: function() {
-var t = o[B.ENVIRONMENT].getAdultFlg() ? A.NEWS_ADULT_TYPE.ADULT : A.NEWS_ADULT_TYPE.WHITE, e = o.dao.MyPageNewsMasters.filter(function(e) {
+var t = o[B.ENVIRONMENT].getAdultFlg() ? R.NEWS_ADULT_TYPE.ADULT : R.NEWS_ADULT_TYPE.WHITE, e = o.dao.MyPageNewsMasters.filter(function(e) {
 return d.isDateInRange(d.getNowDateTime(), e.getDateFrom(), e.getDateTo()) && this.isNewsMatchAdultType(e, t) && T.checkOpenCondition(e);
 }.bind(this)).slice();
 e.sort(function(t, e) {
@@ -76693,7 +76962,7 @@ return t.getOrder() > e.getOrder() ? 1 : -1;
 return e;
 },
 isNewsMatchAdultType: function(t, e) {
-return t.getAdultType() === A.NEWS_ADULT_TYPE.NONE || t.getAdultType() === e;
+return t.getAdultType() === R.NEWS_ADULT_TYPE.NONE || t.getAdultType() === e;
 },
 getMyPagePopupMasters: function() {
 var t = o.dao.MyPagePopupMasters.filter(function(t) {
@@ -76872,7 +77141,7 @@ deleteDate: e[1]
 e = _.filter(e, function(t) {
 return !d.isOverDate(t.deleteDate);
 });
-var i = _.filter(R.getExchangeNearExpire(), function(t) {
+var i = _.filter(A.getExchangeNearExpire(), function(t) {
 return !_.some(e, function(e) {
 return t.getExchangeId() === e.exchangeId;
 });
@@ -77598,9 +77867,9 @@ function d(t) {
 return r["SERVER_" + t + "_ERROR"] ? r["SERVER_" + t + "_ERROR"] : r.SERVER_ERROR;
 }
 function p(t, e, i, c) {
-var p, m;
+var p, _;
 o.checkNetworkReachabilitySanity(function() {
-var _ = a[n.ERROR_MANAGER];
+var m = a[n.ERROR_MANAGER];
 p = cc.loader.getXMLHttpRequest();
 i && (p.responseType = "arraybuffer");
 cc.sys.isNative;
@@ -77608,15 +77877,15 @@ p.open("GET", t);
 h(p, s, e);
 p.onreadystatechange = function() {
 if (4 === p.readyState && 200 === p.status) {
-clearTimeout(m);
+clearTimeout(_);
 u(p);
 if (this) {
 var t = o.checkHttpStatusSanity(p.status);
 if (i) {
-p && p.response && 0 == p.response.byteLength && (t = _.getErrorInfo(r.NETWORK_ERROR));
+p && p.response && 0 == p.response.byteLength && (t = m.getErrorInfo(r.NETWORK_ERROR));
 this(t, p && p.response);
 } else {
-p && p.responseText && 0 == p.responseText.length && (t = _.getErrorInfo(r.NETWORK_ERROR));
+p && p.responseText && 0 == p.responseText.length && (t = m.getErrorInfo(r.NETWORK_ERROR));
 this(t, p && p.responseText);
 }
 c = void 0;
@@ -77626,79 +77895,79 @@ cc.sys.isNative;
 var e = d(p.status);
 u(p);
 p.abort();
-return c(_.getErrorInfo(e));
+return c(m.getErrorInfo(e));
 }
 }.bind(c);
 p.onerror = function() {
-clearTimeout(m);
+clearTimeout(_);
 u(p);
 if (c) {
 cc.sys.isNative;
-return c(_.getErrorInfo(r.NETWORK_ERROR));
+return c(m.getErrorInfo(r.NETWORK_ERROR));
 }
 };
 var g = a[n.ENVIRONMENT];
-m = setTimeout(function() {
+_ = setTimeout(function() {
 u(p);
 p.abort();
 cc.sys.isNative;
-return c(_.getErrorInfo(r.CLIENT_TIME_OUT));
+return c(m.getErrorInfo(r.CLIENT_TIME_OUT));
 }, e.timeout || g.getApiTimeout());
 l.push(p);
 p.send();
 });
 }
-function m(t, e, i, s, p) {
-var m, _;
+function _(t, e, i, s, p) {
+var _, m;
 o.checkNetworkReachabilitySanity(function() {
 var g = a[n.ERROR_MANAGER];
-m = cc.loader.getXMLHttpRequest();
-s && (m.responseType = "arraybuffer");
+_ = cc.loader.getXMLHttpRequest();
+s && (_.responseType = "arraybuffer");
 cc.sys.isNative;
-m.open("POST", t);
-h(m, c, i);
-m.onreadystatechange = function() {
-if (4 === m.readyState && 200 === m.status) {
-clearTimeout(_);
-u(m);
+_.open("POST", t);
+h(_, c, i);
+_.onreadystatechange = function() {
+if (4 === _.readyState && 200 === _.status) {
+clearTimeout(m);
+u(_);
 if (p) {
 cc.sys.isNative;
-var t = o.checkHttpStatusSanity(m.status);
+var t = o.checkHttpStatusSanity(_.status);
 if (s) {
-m && m.response && 0 == m.response.byteLength && (t = g.getErrorInfo(r.NETWORK_ERROR));
-return p(t, m && m.response);
+_ && _.response && 0 == _.response.byteLength && (t = g.getErrorInfo(r.NETWORK_ERROR));
+return p(t, _ && _.response);
 }
-m && m.responseText && 0 == m.responseText.length && (t = g.getErrorInfo(r.NETWORK_ERROR));
-return p(t, m && m.responseText);
+_ && _.responseText && 0 == _.responseText.length && (t = g.getErrorInfo(r.NETWORK_ERROR));
+return p(t, _ && _.responseText);
 }
-} else if (400 <= m.status && m.status <= 599) {
-var e = d(m.status);
-clearTimeout(_);
-u(m);
-m.abort();
+} else if (400 <= _.status && _.status <= 599) {
+var e = d(_.status);
+clearTimeout(m);
+u(_);
+_.abort();
 return p(g.getErrorInfo(e));
 }
 };
-m.onerror = function() {
-clearTimeout(_);
-u(m);
+_.onerror = function() {
+clearTimeout(m);
+u(_);
 if (p) {
 cc.sys.isNative;
 return p(g.getErrorInfo(r.NETWORK_ERROR));
 }
 };
 var f = a[n.ENVIRONMENT];
-_ = setTimeout(function() {
-u(m);
-m.abort();
+m = setTimeout(function() {
+u(_);
+_.abort();
 cc.sys.isNative;
 return p(g.getErrorInfo(r.CLIENT_TIME_OUT));
 }, i.timeout || f.getApiTimeout());
-l.push(m);
-m.send(e);
+l.push(_);
+_.send(e);
 });
 }
-function _(t) {
+function m(t) {
 return function(e, i) {
 var a = {};
 if (i && i.length > 0) try {
@@ -77727,7 +77996,7 @@ i = e;
 e = void 0;
 }
 (e = e || {}).accept = "application/json;charset=UTF-8";
-p(t, e, !1, _(i));
+p(t, e, !1, m(i));
 },
 httpGetBinary: function(t, e, i) {
 if ("function" == typeof e) {
@@ -77749,7 +78018,7 @@ i.accept = "text/plain;charset=UTF-8";
 i.contentType = "application/json;charset=UTF-8";
 i.accept = "application/json;charset=UTF-8";
 }
-m(t, e, i, !1, _(a));
+_(t, e, i, !1, m(a));
 },
 httpPostBinary: function(t, e, i, a) {
 if ("function" == typeof i) {
@@ -77764,7 +78033,7 @@ i.accept = "text/plain;charset=UTF-8";
 i.contentType = "application/json;charset=UTF-8";
 i.accept = "application/json;charset=UTF-8";
 }
-m(t, e, i, !0, g(a));
+_(t, e, i, !0, g(a));
 },
 cleanup: function() {
 var t, e;
@@ -80961,7 +81230,7 @@ LocalStartRoot: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "c220dLd+3FAQ5eNlSY5HHnF", "LocalStartRoot");
 var a = t("StartRoot"), n = t("Http"), o = t("RESTClient"), r = t("DebugService"), s = t("Singleton"), c = (t("QuestModel"), 
-t("MissionUtils")), l = t("StoryUtils"), u = t("PvPUtils"), h = t("BattleData"), d = t("SceneConst"), p = t("GenerateMd5"), m = t("ApplicationServiceManager"), g = t("DeckConst"), f = t("QuestRoot"), E = t("PvPRoot"), C = t("BattleFunction"), T = t("LocalDataConst"), S = t("PopupUtils"), R = t("CommonUtils");
+t("MissionUtils")), l = t("StoryUtils"), u = t("PvPUtils"), h = t("BattleData"), d = t("SceneConst"), p = t("GenerateMd5"), m = t("ApplicationServiceManager"), g = t("DeckConst"), f = t("QuestRoot"), E = t("PvPRoot"), C = t("BattleFunction"), T = t("LocalDataConst"), S = t("PopupUtils"), A = t("CommonUtils");
 cc.Class({
 extends: a,
 properties: {
@@ -81011,7 +81280,7 @@ S.openSimpleMessageWindow("全装備を配布しました。");
 onTapGetAllStage: function() {
 s.DebugService.releaseAllStages(function() {
 S.openCommonPopupOk("確認", "全ステージを開放しました。\nゲームをリロードします。", "", !1, function() {
-R.restartGame();
+A.restartGame();
 });
 });
 },
@@ -81493,6 +81762,11 @@ TYPE: 4,
 INDEX: 3,
 PATH: "prefab/outGame/loginBonus/window/LoginBonusNormalExtendView"
 },
+MOVIE: {
+TYPE: 5,
+INDEX: 3,
+PATH: "prefab/outGame/loginBonus/window/LoginBonusMovieView"
+},
 HIDE: {
 TYPE: 99,
 INDEX: 4,
@@ -81671,6 +81945,74 @@ cc._RF.pop();
 MasterDatabase: "MasterDatabase",
 Singleton: "Singleton",
 SingletonConst: "SingletonConst"
+} ],
+LoginBonusMovieView: [ function(t, e, i) {
+"use strict";
+cc._RF.push(e, "54c7b+8zpJO0YzLfpG6QJdT", "LoginBonusMovieView");
+var a = t("LoginBonusViewBase"), n = t("MovieController"), o = t("PopupUtils"), r = t("ResourceUtils"), s = t("Singleton"), c = t("GameConst");
+cc.Class({
+extends: a,
+properties: {
+movieController: n
+},
+_rewardThumbnailMap: void 0,
+_receivedPopup: null,
+initLoginBonusView: function(t, e, i) {
+this._root = t;
+this._loginBonus = e;
+this._nextLoginEvent = i;
+this._loginBonusMainMaster = t.getLoginBonusMainMasterMap()[e.loginBonusId];
+this.movieController.setLoadedEvent(this._onLoadedMovie.bind(this));
+this.movieController.setTapEvent(this._onTapMovie.bind(this));
+this.movieController.setCompleteListener(this._onEndMovie.bind(this));
+var a = r.getFileNameLoginLoginBonusMovie(this._loginBonusMainMaster.getLayoutName());
+this._root.requestRes(a, cc.VideoPlayer, this._onLoadedVideo.bind(this, a));
+},
+_onLoadedVideo: function(t) {
+var e = r.getResource(t);
+if (e) {
+var i = this.movieController.node.children[0].getComponent(cc.VideoPlayer);
+if (cc.sys.isNative) {
+i.clip = e;
+this._isLoadedMovie = !0;
+} else r.addMovie(i, t, function() {
+this._isLoadedMovie = !0;
+}.bind(this));
+this.movieController.setVolume(s.dao.userBasicData.getBgmVolume());
+this.movieController.node.active = !0;
+}
+},
+_onLoadedMovie: function(t, e) {
+e._impl._video.style.opacity = 1;
+},
+_onTapMovie: function(t, e) {
+if (e.isPlaying()) {
+t.pauseVideo();
+o.openCommonPopupYesNo("スキップ確認", "動画をスキップしますか？", "", !1, this._onTapMovieSkip.bind(this, t, e), this._onTapMovieResume.bind(this, t, e), "スキップする", "キャンセル", !0);
+}
+},
+_onTapMovieSkip: function(t, e) {
+this._onEndMovie(t, e);
+},
+_onTapMovieResume: function(t, e) {
+t.resumeVideo();
+},
+_onEndMovie: function(t, e) {
+t.removeVideo();
+t.node.destroy();
+this._root.playSceneBgm(c.BGM.HOME);
+this._nextLoginEvent();
+},
+startLoginBonusAnimation: function() {}
+});
+cc._RF.pop();
+}, {
+GameConst: "GameConst",
+LoginBonusViewBase: "LoginBonusViewBase",
+MovieController: "MovieController",
+PopupUtils: "PopupUtils",
+ResourceUtils: "ResourceUtils",
+Singleton: "Singleton"
 } ],
 LoginBonusNormalExtendView: [ function(t, e, i) {
 "use strict";
@@ -81983,7 +82325,8 @@ StaticResourceConst: "StaticResourceConst"
 LoginBonusRoot: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "3a563v/AJ9I3I/c2CHy+iIi", "LoginBonusRoot");
-var a = t("OutGameRootBase"), n = t("Singleton"), o = t("LoginBonusViewSetting"), r = t("GameConst"), s = t("CharacterUtils"), c = t("ResourceUtils"), l = t("SceneConst"), u = (t("StartRoot"), 
+var a = t("OutGameRootBase"), n = t("Singleton"), o = t("LoginBonusViewSetting"), r = (t("GameConst"), 
+t("CharacterUtils")), s = t("ResourceUtils"), c = t("SceneConst"), l = (t("StartRoot"), 
 t("LoginBonusConst"));
 cc.Class({
 extends: a,
@@ -82001,7 +82344,10 @@ this._setErrorHandling();
 this._addBand();
 },
 _getSceneBgmName: function() {
-return r.BGM.HOME;
+return null;
+},
+playSceneBgm: function(t) {
+t ? this._super(t) : n.soundManager.bgmPause();
 },
 initData: function() {
 this.requestURLCount += 1;
@@ -82021,19 +82367,20 @@ this.requestURLCount -= 1;
 initResource: function() {
 this._super();
 if (this._loginBonusArray) {
-for (var t = Object.keys(u.LOGIN_BONUS_LAYOUT), e = 0; e < t.length; e += 1) u.LOGIN_BONUS_LAYOUT[t[e]] && u.LOGIN_BONUS_LAYOUT[t[e]].PATH && this.requestRes(u.LOGIN_BONUS_LAYOUT[t[e]].PATH, cc.Prefab);
+for (var t = Object.keys(l.LOGIN_BONUS_LAYOUT), e = 0; e < t.length; e += 1) l.LOGIN_BONUS_LAYOUT[t[e]] && l.LOGIN_BONUS_LAYOUT[t[e]].PATH && this.requestRes(l.LOGIN_BONUS_LAYOUT[t[e]].PATH, cc.Prefab);
 this._loginBonusArray.forEach(function(t) {
 if (this.getLoginBonusMainMasterMap()[t.loginBonusId]) switch (this.getLoginBonusMainMasterMap()[t.loginBonusId].getLoginBonusType()) {
-case u.LOGIN_BONUS_LAYOUT.HIDE.TYPE:
+case l.LOGIN_BONUS_LAYOUT.HIDE.TYPE:
+case l.LOGIN_BONUS_LAYOUT.MOVIE.TYPE:
 break;
 
 default:
 this._loadUniquePrefab(this._loginBonusMainMasterMap[t.loginBonusId]);
 this._loadCharacters(this._loginBonusMainMasterMap[t.loginBonusId]);
-this.requestRes(c.getFileNameLoginLoginBonusBG(t.loginBonusId), cc.SpriteFrame);
+this.requestRes(s.getFileNameLoginLoginBonusBG(t.loginBonusId), cc.SpriteFrame);
 this._loginBonusRewardMasterMap[t.loginBonusId].forEach(function(t) {
-this.requestRes(c.getFileNameThumbnailByItemType(t.getItemId(), t.getItemType()), cc.SpriteFrame);
-0 !== t.getItemId2() && this.requestRes(c.getFileNameThumbnailByItemType(t.getItemId2(), t.getItemType2()), cc.SpriteFrame);
+this.requestRes(s.getFileNameThumbnailByItemType(t.getItemId(), t.getItemType()), cc.SpriteFrame);
+0 !== t.getItemId2() && this.requestRes(s.getFileNameThumbnailByItemType(t.getItemId2(), t.getItemType2()), cc.SpriteFrame);
 }.bind(this));
 }
 }.bind(this));
@@ -82041,19 +82388,19 @@ this.requestRes(c.getFileNameThumbnailByItemType(t.getItemId(), t.getItemType())
 },
 _loadUniquePrefab: function(t) {
 switch (t.getLoginBonusType()) {
-case u.LOGIN_BONUS_LAYOUT.VARIABLE.TYPE:
-t.getLayoutName() && this.requestRes(c.getFileNameLoginBonusPrefab(t.getLayoutName()), cc.Prefab);
+case l.LOGIN_BONUS_LAYOUT.VARIABLE.TYPE:
+t.getLayoutName() && this.requestRes(s.getFileNameLoginBonusPrefab(t.getLayoutName()), cc.Prefab);
 }
 },
 _loadCharacters: function(t) {
 switch (t.getResourceType()) {
-case u.CHARACTER_RESOURCE_TYPE.SPRITE:
-this.requestRes(c.getFileNameCharacterStand(t.getCharacterId1()), cc.SpriteFrame);
+case l.CHARACTER_RESOURCE_TYPE.SPRITE:
+this.requestRes(s.getFileNameCharacterStand(t.getCharacterId1()), cc.SpriteFrame);
 break;
 
 default:
-this.requestRes(c.getFileNameCharacterSDSpine(s.getCharacterMainModelByCharacterId(t.getCharacterId1()).getSpineDirectoryPath()), sp.SkeletonData);
-this.requestRes(c.getFileNameCharacterSDSpine(s.getCharacterMainModelByCharacterId(t.getCharacterId2()).getSpineDirectoryPath()), sp.SkeletonData);
+this.requestRes(s.getFileNameCharacterSDSpine(r.getCharacterMainModelByCharacterId(t.getCharacterId1()).getSpineDirectoryPath()), sp.SkeletonData);
+this.requestRes(s.getFileNameCharacterSDSpine(r.getCharacterMainModelByCharacterId(t.getCharacterId2()).getSpineDirectoryPath()), sp.SkeletonData);
 }
 },
 initialize: function() {
@@ -82087,7 +82434,7 @@ return e.getLoginBonusId() === t.loginBonusId;
 }.bind(this));
 },
 transitionHomeScene: function() {
-this.pushScene(l.SCENE.FILE_NAME.RESTORE_BATTLE, void 0, void 0, void 0, !0);
+this.pushScene(c.SCENE.FILE_NAME.RESTORE_BATTLE, void 0, void 0, void 0, !0);
 }
 });
 cc._RF.pop();
@@ -82359,7 +82706,7 @@ ViewUtils: "ViewUtils"
 LoginBonusSubRoot: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "fa6faFZo51PoYRZNWqB6gpN", "LoginBonusSubRoot");
-var a = t("WindowBase"), n = t("LoginBonusConst"), o = t("ResourceUtils");
+var a = t("WindowBase"), n = t("LoginBonusConst"), o = t("ResourceUtils"), r = t("GameConst");
 cc.Class({
 extends: a,
 properties: {
@@ -82373,13 +82720,17 @@ initLoginBonusSubRoot: function(t) {
 this._root = t;
 var e = t.getLoginBonusMainMasterMap(), i = t.getLoginBonusArray();
 this._loginBonusViewArray = [];
+var a = !1;
 i.forEach(function(i) {
-var a = this._getLoginBonusView(e[i.loginBonusId]);
-if (a) {
-a.initLoginBonusView(t, i, this.setNextLoginBonusView.bind(this));
-this._loginBonusViewArray.push(a);
+var o = e[i.loginBonusId];
+a |= o.getLoginBonusType() == n.LOGIN_BONUS_LAYOUT.MOVIE.TYPE;
+var r = this._getLoginBonusView(e[i.loginBonusId]);
+if (r) {
+r.initLoginBonusView(t, i, this.setNextLoginBonusView.bind(this));
+this._loginBonusViewArray.push(r);
 }
 }.bind(this));
+a || this._root.playSceneBgm(r.BGM.HOME);
 this.fadeFlg = !1;
 this.fadeNode.active = !1;
 this.setNextLoginBonusView();
@@ -82402,6 +82753,10 @@ break;
 
 case n.LOGIN_BONUS_LAYOUT.NORMAL_EXTEND.TYPE:
 e = cc.instantiate(o.getResource(n.LOGIN_BONUS_LAYOUT.NORMAL_EXTEND.PATH));
+break;
+
+case n.LOGIN_BONUS_LAYOUT.MOVIE.TYPE:
+e = cc.instantiate(o.getResource(n.LOGIN_BONUS_LAYOUT.MOVIE.PATH));
 break;
 
 case n.LOGIN_BONUS_LAYOUT.HIDE.TYPE:
@@ -82445,6 +82800,7 @@ t();
 });
 cc._RF.pop();
 }, {
+GameConst: "GameConst",
 LoginBonusConst: "LoginBonusConst",
 ResourceUtils: "ResourceUtils",
 WindowBase: "WindowBase"
@@ -87002,7 +87358,9 @@ ATTACK_ALL: 32,
 ATTACK_RANDOM_HIT: 33,
 UNISON_ATTACK: 34,
 ATK_CHANGE_BY_BUFF_COUNT: 35,
-DEF_CHANGE_BY_BUFF_COUNT: 36
+DEF_CHANGE_BY_BUFF_COUNT: 36,
+HIGH_HP_ATK_UP: 37,
+HIGH_HP_DEF_UP: 38
 }),
 FILTER_FUNC_NAME: {
 UNISON_MULTIPLE: "getFilterFlgByUnisonType",
@@ -87038,7 +87396,9 @@ ATK_CHANGE_BY_BUFF_COUNT: "getFilterFlgByBuffCountAtkUp",
 DEF_CHANGE_BY_BUFF_COUNT: "getFilterFlgByBuffCountDefUp",
 PREVENT_BAD_CONDITION: "getFilterFlgByPreventBadCondition",
 BAD_CONDITION_CHANCE: "getFilterFlgByBadConditionChance",
-CRITICAL_CHANCE: "getFilterFlgByCriticalChance"
+CRITICAL_CHANCE: "getFilterFlgByCriticalChance",
+HIGH_HP_ATK_UP: "getFilterFlgByHighHpAtkUp",
+HIGH_HP_DEF_UP: "getFilterFlgByHighHpDefUp"
 },
 AUTO_DECK_FILTER_TYPE: cc.Enum({
 ATTRIBUTE_1: 0,
@@ -87049,7 +87409,7 @@ AUTO_DECK_FILTER_FUNC_NAME: "getFilterFlgByUnisonType",
 FILTER_GROUP_END: {
 UNISON: 2,
 TYPE: 4,
-ABILILY: 36
+ABILILY: 38
 }
 }
 });
@@ -87601,8 +87961,8 @@ cc._RF.pop();
 MemorialRoot: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "b295512dJdFiraAPkUqLU0V", "MemorialRoot");
-var a = t("OutGameRootBase"), n = t("Singleton"), o = t("MemorialViewSetting"), r = t("StoryUtils"), s = t("PopupUtils"), c = t("ResourceUtils"), l = t("ExtensionAdvUtils"), u = t("MemorialUtils"), h = t("CommonUtils"), d = t("GameConst"), p = t("SceneConst"), m = (t("StoryConst"), 
-t("SingletonConst")), _ = t("ResourceConst"), g = t("UserPrefConst"), f = t("LocalDataConst");
+var a = t("OutGameRootBase"), n = t("Singleton"), o = t("MemorialViewSetting"), r = t("StoryUtils"), s = t("PopupUtils"), c = t("ResourceUtils"), l = t("ExtensionAdvUtils"), u = t("MemorialUtils"), h = t("CommonUtils"), d = t("GameConst"), p = t("SceneConst"), _ = (t("StoryConst"), 
+t("SingletonConst")), m = t("ResourceConst"), g = t("UserPrefConst"), f = t("LocalDataConst");
 t("MemorialFilterConst"), cc.Class({
 extends: a,
 properties: {
@@ -87632,7 +87992,7 @@ callSceneTargetListener: function(t) {
 this.callSceneTargetListenerBase(t, o.MEMORIAL_SETTING);
 },
 initialize: function() {
-this.requestRes(_.SORT_FILTER_POPUP_PREFAB_PATH.MEMORIAL_BASE, cc.Prefab);
+this.requestRes(m.SORT_FILTER_POPUP_PREFAB_PATH.MEMORIAL_BASE, cc.Prefab);
 this._currentFilterCheckList = n.localData[f.FILTER.THIRTY_EIGHT.MEMORIAL];
 this.initOutGameRootBase();
 this._initOpenFirstView({
@@ -87707,7 +88067,7 @@ _createAdvResourceInfo: function(t, e) {
 var i = t.getStoryId();
 return {
 storyId: i,
-adult: n[m.ENVIRONMENT].getAdultFlg() ? d.ADULT_TYPE.ADULT : d.ADULT_TYPE.NORMAL,
+adult: n[_.ENVIRONMENT].getAdultFlg() ? d.ADULT_TYPE.ADULT : d.ADULT_TYPE.NORMAL,
 advTextFileInfoArray: [ l.createAdvTextInfo(i, c.getFileNameStoryMemorialScript(t.getResourceId()), c.getFileNameStoryCommonSynopsis()) ]
 };
 },
@@ -88421,11 +88781,11 @@ for (var i = !0, a = 0; a < e.length; a++) {
 var n = e[a], o = cc.loader.getDependsRecursively(n), r = o.length, s = 0, c = !0, l = !1, u = void 0;
 try {
 for (var h, d = o[Symbol.iterator](); !(c = (h = d.next()).done); c = !0) {
-var p = h.value, m = this.resLoadNumMap[p];
-if (null != m && void 0 != m) {
-m--;
-this.resLoadNumMap[p] = m;
-if (m <= 0) {
+var p = h.value, _ = this.resLoadNumMap[p];
+if (null != _ && void 0 != _) {
+_--;
+this.resLoadNumMap[p] = _;
+if (_ <= 0) {
 cc.loader.release(p);
 this.resLoadNumMap[p] = null;
 s++;
@@ -88465,7 +88825,7 @@ Singleton: "Singleton"
 MenuPopup: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "08640zaVQ9ANoUXtCZZsy+Z", "MenuPopup");
-var a = t("PopupBase"), n = t("Singleton"), o = t("CommonButton"), r = t("LocalDataConst"), s = t("CommonUtils"), c = t("ResourceUtils"), l = t("NoticeBadgeCheckUtils"), u = t("ViewUtils"), h = t("GameConst"), d = t("StaticResourceConst"), p = t("UserPrefConst"), m = t("SceneConst"), _ = t("ResourceConst"), g = t("SingletonConst"), f = {
+var a = t("PopupBase"), n = t("Singleton"), o = t("CommonButton"), r = t("LocalDataConst"), s = t("CommonUtils"), c = t("ResourceUtils"), l = t("NoticeBadgeCheckUtils"), u = t("ViewUtils"), h = t("TimeUtils"), d = t("NewsUtils"), p = t("GameConst"), _ = t("StaticResourceConst"), m = t("UserPrefConst"), g = t("SceneConst"), f = t("ResourceConst"), E = t("SingletonConst"), C = t("HomeConst"), T = {
 POSITION: cc.v2(130, 27),
 SCALE: cc.v2(1, 1)
 };
@@ -88485,11 +88845,14 @@ questionnaireBtn: o,
 serialCodeBtn: o,
 myPageDeckBtn: o,
 galleryBtn: o,
+updateInfoBtn: o,
 closeBtn: o,
 menuSettingPopupPrefab: cc.Prefab,
-serialCodeInputPopupPrefab: cc.Prefab
+serialCodeInputPopupPrefab: cc.Prefab,
+updateInfoPopupPrefab: cc.Prefab
 },
 _myPageDeckPopup: null,
+_myPageNewsMasters: null,
 openMenuPopup: function() {
 this._initMenuPopup();
 this.open();
@@ -88511,27 +88874,28 @@ this._initQuestionnaireBtn();
 this._initSerialCodeBtn();
 this._initMyPageDeckBtn();
 this._initGalleryBtn();
+this._initUpdateInfoBtn();
 this._initCloseBtn();
 },
 _initShopBtn: function() {
 this._initTransitionBtn(this.shopBtn, "ShopScene");
-l.hasNewShopItem() && u.addNoticeBadge(this.shopBtn.node, f.POSITION, f.SCALE);
+l.hasNewShopItem() && u.addNoticeBadge(this.shopBtn.node, T.POSITION, T.SCALE);
 },
 _initExchangeBtn: function() {
 this._initTransitionBtn(this.exchangeBtn, "ExchangeScene");
-l.hasNewExchangeItem() && u.addNoticeBadge(this.exchangeBtn.node, f.POSITION, f.SCALE);
+l.hasNewExchangeItem() && u.addNoticeBadge(this.exchangeBtn.node, T.POSITION, T.SCALE);
 },
 _initWarehouseBtn: function() {
 this._initTransitionBtn(this.warehouseBtn, "WarehouseScene");
-(l.hasAutoSellItem() || l.hasUniqueUseConsumeItem()) && u.addNoticeBadge(this.warehouseBtn.node, f.POSITION, f.SCALE);
+(l.hasAutoSellItem() || l.hasUniqueUseConsumeItem()) && u.addNoticeBadge(this.warehouseBtn.node, T.POSITION, T.SCALE);
 },
 _initPresentBtn: function() {
 this._initTransitionBtn(this.presentBtn, "PresentBoxScene");
-l.hasReceivablePresent() && u.addNoticeBadge(this.presentBtn.node, f.POSITION, f.SCALE);
+l.hasReceivablePresent() && u.addNoticeBadge(this.presentBtn.node, T.POSITION, T.SCALE);
 },
 _initStoryBtn: function() {
 this._initTransitionBtn(this.storyBtn, "StoryScene");
-l.hasNewReleasedNormalStory() && u.addNoticeBadge(this.storyBtn.node, f.POSITION, f.SCALE);
+l.hasNewReleasedNormalStory() && u.addNoticeBadge(this.storyBtn.node, T.POSITION, T.SCALE);
 },
 _initProfileBtn: function() {
 this._initTransitionBtn(this.profileBtn, "ProfileScene");
@@ -88555,9 +88919,12 @@ _initMyPageDeckBtn: function() {
 this.myPageDeckBtn.setTapEvent(this._onMyPageDeckBtn.bind(this));
 },
 _initGalleryBtn: function() {
-n[g.ENVIRONMENT].getAdultFlg() ? this._initTransitionBtn(this.galleryBtn, "GalleryScene", function() {
+n[E.ENVIRONMENT].getAdultFlg() ? this._initTransitionBtn(this.galleryBtn, "GalleryScene", function() {
 n.localData[r.GALLERY_CHARACTER_SCROLL_POSITIONS] = void 0;
 }) : this.galleryBtn.node.active = !1;
+},
+_initUpdateInfoBtn: function() {
+this.updateInfoBtn.setTapEvent(this._onTapUpdateInfoBtn.bind(this));
 },
 _initTitleBtn: function() {
 this.titleBtn.setTapEvent(this._onTapTitleBtn.bind(this));
@@ -88571,7 +88938,7 @@ _onTapTitleBtn: function() {
 s.restartGame();
 },
 _onTapNewsBtn: function() {
-cc.instantiate(c.getResource(d.NEWS_POPUP_PREFAB_PATH)).getComponent("NewsPopup").openNewsPopup(h.NEWS_TAB.INFO, 0);
+cc.instantiate(c.getResource(_.NEWS_POPUP_PREFAB_PATH)).getComponent("NewsPopup").openNewsPopup(p.NEWS_TAB.INFO, 0);
 },
 _onTapSettingBtn: function() {
 var t = cc.instantiate(this.menuSettingPopupPrefab).getComponent("MenuSettingPopup");
@@ -88584,26 +88951,26 @@ n.soundManager.setBGMVol(e.bgm);
 n.soundManager.setBgmMute(e.bgmMute);
 n.soundManager.setSeMute(e.seMute);
 n.soundManager.setVoiceMute(e.voiceMute);
-s.setTempUserPref(p.PREF_KEY.DROP_EQUIPMENT_DESTINATION, t.getDropEquipmentDestinationType());
-s.setTempUserPref(p.PREF_KEY.DROP_COMMON_EQUIPMENT_AUTO_SELL, t.getIsDropCommonEquipmentAutoSellMode());
+s.setTempUserPref(m.PREF_KEY.DROP_EQUIPMENT_DESTINATION, t.getDropEquipmentDestinationType());
+s.setTempUserPref(m.PREF_KEY.DROP_COMMON_EQUIPMENT_AUTO_SELL, t.getIsDropCommonEquipmentAutoSellMode());
 if (cc.sys.isBrowser && cc.sys.isMobile) {
-s.setTempUserPref(p.PREF_KEY.PLAY_SKILL_ANIMATION_SP, t.getIsSkillSkipMode());
-s.setTempUserPref(p.PREF_KEY.PLAY_UNIT_PLAYER_ANIMATION_SP, t.getIsUnitPlayerAnimationMode());
+s.setTempUserPref(m.PREF_KEY.PLAY_SKILL_ANIMATION_SP, t.getIsSkillSkipMode());
+s.setTempUserPref(m.PREF_KEY.PLAY_UNIT_PLAYER_ANIMATION_SP, t.getIsUnitPlayerAnimationMode());
 } else if (cc.sys.isMobile) {
-s.setTempUserPref(p.PREF_KEY.PLAY_SKILL_ANIMATION, t.getIsSkillSkipMode());
-s.setTempUserPref(p.PREF_KEY.PLAY_UNIT_PLAYER_ANIMATION_ANDROID, t.getIsUnitPlayerAnimationMode());
+s.setTempUserPref(m.PREF_KEY.PLAY_SKILL_ANIMATION, t.getIsSkillSkipMode());
+s.setTempUserPref(m.PREF_KEY.PLAY_UNIT_PLAYER_ANIMATION_ANDROID, t.getIsUnitPlayerAnimationMode());
 } else {
-s.setTempUserPref(p.PREF_KEY.PLAY_SKILL_ANIMATION, t.getIsSkillSkipMode());
-s.setTempUserPref(p.PREF_KEY.PLAY_UNIT_PLAYER_ANIMATION, t.getIsUnitPlayerAnimationMode());
+s.setTempUserPref(m.PREF_KEY.PLAY_SKILL_ANIMATION, t.getIsSkillSkipMode());
+s.setTempUserPref(m.PREF_KEY.PLAY_UNIT_PLAYER_ANIMATION, t.getIsUnitPlayerAnimationMode());
 }
-s.setTempUserPref(p.PREF_KEY.PLAY_ABILITY_ENEMY_ANIMATION, t.getIsAbilityEnemySkipMode());
-s.setTempUserPref(p.PREF_KEY.PLAY_ABILITY_PLAYER_ANIMATION, t.getIsAbilityPlayerSkipMode());
-s.setTempUserPref(p.PREF_KEY.GACHA_LOADING_BAR, t.getIsGachaLoadingBarDisplay());
+s.setTempUserPref(m.PREF_KEY.PLAY_ABILITY_ENEMY_ANIMATION, t.getIsAbilityEnemySkipMode());
+s.setTempUserPref(m.PREF_KEY.PLAY_ABILITY_PLAYER_ANIMATION, t.getIsAbilityPlayerSkipMode());
+s.setTempUserPref(m.PREF_KEY.GACHA_LOADING_BAR, t.getIsGachaLoadingBarDisplay());
 var o = n.dao[n.USER].getDesignPattern();
-s.setTempUserPref(p.PREF_KEY.HOME_SCREEN_DESIGN_PATTERN, t.getHomeScreenDesignPattern());
+s.setTempUserPref(m.PREF_KEY.HOME_SCREEN_DESIGN_PATTERN, t.getHomeScreenDesignPattern());
 s.getRoot().requestUpdateSetting(e, i, a);
 var r = cc.director.getScene()._name;
-if (o !== t.getHomeScreenDesignPattern() && m.SCENE.FILE_NAME.HOME === r) {
+if (o !== t.getHomeScreenDesignPattern() && g.SCENE.FILE_NAME.HOME === r) {
 this.close();
 s.getRoot().redrawHomeRoot();
 }
@@ -88617,11 +88984,29 @@ this._openMyPageDeckPopup();
 },
 _openMyPageDeckPopup: function() {
 this.node.active = !1;
-var t = cc.instantiate(c.getResource(_.MYPAGE_DECK_POPUP_PATH)).getComponent("MyPageDeckPopup");
+var t = cc.instantiate(c.getResource(f.MYPAGE_DECK_POPUP_PATH)).getComponent("MyPageDeckPopup");
 t.setCloseCallBack(function() {
 this.node.active = !0;
 }.bind(this));
 t.openMyPageDeckPopup();
+},
+_onTapUpdateInfoBtn: function() {
+this.getMyPageNewsMasters();
+cc.instantiate(this.updateInfoPopupPrefab).getComponent("MyPageNewsPopup").openMyPageNewsPopup(this._myPageNewsMasters, void 0);
+},
+getMyPageNewsMasters: function() {
+if (null === this._myPageNewsMasters) {
+var t = n[E.ENVIRONMENT].getAdultFlg() ? C.NEWS_ADULT_TYPE.ADULT : C.NEWS_ADULT_TYPE.WHITE, e = n.dao.MyPageNewsMasters.filter(function(e) {
+return h.isDateInRange(h.getNowDateTime(), e.getDateFrom(), e.getDateTo()) && this.isNewsMatchAdultType(e, t) && d.checkOpenCondition(e);
+}.bind(this)).slice();
+e.sort(function(t, e) {
+return t.getOrder() > e.getOrder() ? 1 : -1;
+});
+this._myPageNewsMasters = e;
+}
+},
+isNewsMatchAdultType: function(t, e) {
+return t.getAdultType() === C.NEWS_ADULT_TYPE.NONE || t.getAdultType() === e;
 },
 _closeEvent: function(t) {
 this._closeCallBack && this._closeCallBack();
@@ -88630,7 +89015,7 @@ t();
 _transitionEvent: function(t) {
 this._closeEvent(function() {
 cc.director.getScene().getChildByName("Canvas").getComponent("OutGameRootBase").clearScene();
-s.getRoot().pushScene(t, m.SCENE.FILE_NAME.HOME);
+s.getRoot().pushScene(t, g.SCENE.FILE_NAME.HOME);
 });
 },
 _initTransitionBtn: function(t, e, i) {
@@ -88646,7 +89031,9 @@ cc._RF.pop();
 CommonButton: "CommonButton",
 CommonUtils: "CommonUtils",
 GameConst: "GameConst",
+HomeConst: "HomeConst",
 LocalDataConst: "LocalDataConst",
+NewsUtils: "NewsUtils",
 NoticeBadgeCheckUtils: "NoticeBadgeCheckUtils",
 PopupBase: "PopupBase",
 ResourceConst: "ResourceConst",
@@ -88655,6 +89042,7 @@ SceneConst: "SceneConst",
 Singleton: "Singleton",
 SingletonConst: "SingletonConst",
 StaticResourceConst: "StaticResourceConst",
+TimeUtils: "TimeUtils",
 UserPrefConst: "UserPrefConst",
 ViewUtils: "ViewUtils"
 } ],
@@ -93197,7 +93585,7 @@ this._videoPlayer = t;
 this.autoplayOnReady && this.playVideo();
 if (this._callbackToLoaded) {
 this._callbackToLoaded(this, t);
-this._playConfirmPopup = a.openPlayConfirmPopup("画面をクリックすると動画が再生されます。");
+this.autoplayOnReady || (this._playConfirmPopup = a.openPlayConfirmPopup("画面をクリックすると動画が再生されます。"));
 }
 },
 _onPlaying: function(t) {
@@ -93215,7 +93603,7 @@ this._isLoop && this.playVideo();
 this._callbackToEnd && this._callbackToEnd(this, t);
 },
 _onClicked: function(t) {
-if (!t.isPlaying()) {
+if (!this.autoplayOnReady && !t.isPlaying()) {
 this._playConfirmPopup && this._playConfirmPopup.close();
 t._impl._video.style.opacity = 1;
 this.playVideo();
@@ -93297,7 +93685,7 @@ SingletonConst: "SingletonConst"
 MyPageCharacterView: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "a45aad8GpFCxrHlYWCRR7hT", "MyPageCharacterView");
-var a = t("Singleton"), n = t("CommonFunction"), o = t("CommonUtils"), r = t("ResourceUtils"), s = t("ViewUtils"), c = t("PictureBookUtils"), l = t("CharacterUtils"), u = t("DeckUtils"), h = t("MemorialUtils"), d = t("SpecialRoomUtils"), p = t("ExtensionAdvUtils"), m = t("RoomUtils"), g = t("TutorialUtils"), f = t("CharacterResourceUtils"), E = t("AtlasNestView"), C = t("AtlasNestUtils"), T = t("AnimationUtils"), S = t("HomeConst"), R = t("UserPrefConst"), A = t("LocalDataConst"), M = t("RoomConst"), b = t("CharacterConst"), I = t("SingletonConst"), P = t("ErrorCode"), y = t("GameConst"), v = t("DeckConst"), N = 1, L = 2, B = 3, w = 0, D = 1;
+var a = t("Singleton"), n = t("CommonFunction"), o = t("CommonUtils"), r = t("ResourceUtils"), s = t("ViewUtils"), c = t("PictureBookUtils"), l = t("CharacterUtils"), u = t("DeckUtils"), h = t("MemorialUtils"), d = t("SpecialRoomUtils"), p = t("ExtensionAdvUtils"), m = t("RoomUtils"), g = t("TutorialUtils"), f = t("CharacterResourceUtils"), E = t("AtlasNestView"), C = t("AtlasNestUtils"), T = t("AnimationUtils"), S = t("HomeConst"), A = t("UserPrefConst"), R = t("LocalDataConst"), M = t("RoomConst"), b = t("CharacterConst"), I = t("SingletonConst"), P = t("ErrorCode"), y = t("GameConst"), v = t("DeckConst"), N = 1, L = 2, B = 3, w = 0, D = 1;
 cc.Class({
 extends: cc.Component,
 properties: {
@@ -93385,7 +93773,7 @@ this._partsTapBtns = [];
 this.schedule(this.specialRoomUpdate.bind(this), .2);
 },
 _getMyPageDeckCharacterArray: function() {
-var t = o.getUserPref(R.PREF_KEY.MY_PAGE_DECK_CHARACTER_IDS, R.USER_PREF_GET_TYPE.STRING, ""), e = a.dao[a.USER].getPartnerId(), i = [];
+var t = o.getUserPref(A.PREF_KEY.MY_PAGE_DECK_CHARACTER_IDS, A.USER_PREF_GET_TYPE.STRING, ""), e = a.dao[a.USER].getPartnerId(), i = [];
 "" !== t && _.forEach(t.split(","), function(t) {
 i.push(parseInt(t));
 });
@@ -93397,11 +93785,11 @@ n.push(s);
 return n;
 },
 _getMyPageDeckMemorial: function() {
-var t = o.getUserPref(R.PREF_KEY.MY_PAGE_DECK_MEMORIAL_IDS, R.USER_PREF_GET_TYPE.STRING, "");
+var t = o.getUserPref(A.PREF_KEY.MY_PAGE_DECK_MEMORIAL_IDS, A.USER_PREF_GET_TYPE.STRING, "");
 if ("" !== t) return h.getMemorialMainModel(parseInt(t));
 },
 _getMyPageDeckSpecialRoom: function() {
-var t = o.getUserPref(R.PREF_KEY.MY_PAGE_DECK_SPECIAL_ROOM_IDS, R.USER_PREF_GET_TYPE.STRING, "");
+var t = o.getUserPref(A.PREF_KEY.MY_PAGE_DECK_SPECIAL_ROOM_IDS, A.USER_PREF_GET_TYPE.STRING, "");
 if ("" !== t) return d.getUserSpecialRoomModel(parseInt(t));
 },
 _getMyPageDeckInfoArray: function() {
@@ -93420,7 +93808,7 @@ model: o,
 displayType: S.MY_PAGE_DECK.DISPLAY_TYPE.SPECIAL_ROOM
 });
 if (t.length < 1) {
-var r = u.createDeckMap()[v.DECK_TYPE.QUEST][a.localData[A.SELECT_QUEST_DECK_ORDER]][v.DECK_LEADER_POSITION][v.ROLE_TYPE.MAIN].getCharacterMainMaster();
+var r = u.createDeckMap()[v.DECK_TYPE.QUEST][a.localData[R.SELECT_QUEST_DECK_ORDER]][v.DECK_LEADER_POSITION][v.ROLE_TYPE.MAIN].getCharacterMainMaster();
 t.push({
 model: r,
 displayType: S.MY_PAGE_DECK.DISPLAY_TYPE.CHARACTER
@@ -93511,8 +93899,8 @@ this.getCurrentMyPageDeckInfo().displayType === S.MY_PAGE_DECK.DISPLAY_TYPE.SPEC
 }.bind(this)) : this._serifBalloon.setFinishVoiceCallback(function() {
 this.switchIsTimerAdd(!0);
 }.bind(this));
-if (a.localData[A.MY_PAGE_LOGIN_VOICE]) {
-a.localData[A.MY_PAGE_LOGIN_VOICE] = !1;
+if (a.localData[R.MY_PAGE_LOGIN_VOICE]) {
+a.localData[R.MY_PAGE_LOGIN_VOICE] = !1;
 t = !0;
 } else t = !1;
 if (t) this._setCurrentSerifGroup(S.SERIF_GROUP.LOGIN); else {
@@ -93543,7 +93931,7 @@ this._redrawSpecialRoomView(e, t);
 },
 _redrawCharacterView: function(t, e) {
 this._serifBalloon.setViewActive(this._designPattern === N);
-var i = [], a = o.getUserPref(R.PREF_KEY.MY_PAGE_BACKGROUND, R.USER_PREF_GET_TYPE.BOOLEAN, !1);
+var i = [], a = o.getUserPref(A.PREF_KEY.MY_PAGE_BACKGROUND, A.USER_PREF_GET_TYPE.BOOLEAN, !1);
 this.specialRoomBackGround.node.active = !1;
 this.specialRoomFrontGround.node.active = !1;
 this.characterAtlas.resetAtlas();
@@ -93864,9 +94252,9 @@ this.characterAvatar.setCompleteListener(null);
 if (!this.characterAvatar.setAnimation(0, b.ROOM_SPINE_ANIM_TYPE.HOME, !0)) throw new Error(t.getCharacterId() + " character spine `" + b.ROOM_SPINE_ANIM_TYPE.HOME + "` animation not found");
 },
 switchCharacterShowMode: function() {
-var t = o.getUserPref(R.PREF_KEY.MY_PAGE_BACKGROUND, R.USER_PREF_GET_TYPE.BOOLEAN, !1);
+var t = o.getUserPref(A.PREF_KEY.MY_PAGE_BACKGROUND, A.USER_PREF_GET_TYPE.BOOLEAN, !1);
 t = !t;
-o.setTempUserPref(R.PREF_KEY.MY_PAGE_BACKGROUND, t);
+o.setTempUserPref(A.PREF_KEY.MY_PAGE_BACKGROUND, t);
 return t;
 },
 redrawCharacterShowMode: function(t, e) {
@@ -93921,7 +94309,7 @@ this._openThrowError(t);
 }
 },
 _getAutoChangeUserPref: function() {
-return o.getUserPref(R.PREF_KEY.MY_PAGE_DECK_OUT_CHANGE, R.USER_PREF_GET_TYPE.BOOLEAN, !1);
+return o.getUserPref(A.PREF_KEY.MY_PAGE_DECK_OUT_CHANGE, A.USER_PREF_GET_TYPE.BOOLEAN, !1);
 },
 _characterTap: function(t) {
 try {
@@ -93967,15 +94355,15 @@ setCharacterTapEvent: function(t) {
 var e = this.characterAvatar, i = t.getSpecialRoomId(), a = d.getSpecialRoomTapPointMasterArray(i), n = [], o = !0, r = !1, s = void 0;
 try {
 for (var c, l = a[Symbol.iterator](); !(o = (c = l.next()).done); o = !0) {
-var u = c.value, h = u.getBoneName(), p = e.findBone(h), m = cc.instantiate(this.partsTapBtnPrefab);
-e.node.addChild(m);
-for (var _ = u.getSlotName(), g = e.findSlot(_), f = 0, E = g.bone.data.parent; E; ) {
+var u = c.value, h = u.getBoneName(), p = e.findBone(h), _ = cc.instantiate(this.partsTapBtnPrefab);
+e.node.addChild(_);
+for (var m = u.getSlotName(), g = e.findSlot(m), f = 0, E = g.bone.data.parent; E; ) {
 f += E.rotation;
 E = E.parent;
 }
 f += g.bone.data.rotation;
 n.push({
-node: m,
+node: _,
 bone: p,
 slot: g,
 worldRotation: f
@@ -93984,15 +94372,15 @@ if (cc.sys.isNative && cc.sys.os === cc.sys.OS_ANDROID) {
 var C = g.getAttachment();
 if (C) {
 var T = C.width, S = C.height;
-m.width = T;
-m.height = S;
-} else cc.warn("setCharacterTapEvent error : " + h + " : " + _);
+_.width = T;
+_.height = S;
+} else cc.warn("setCharacterTapEvent error : " + h + " : " + m);
 } else if (g.attachment && g.attachment.region) {
-var R = g.attachment.region.originalWidth, A = g.attachment.region.originalHeight;
-m.width = R;
-m.height = A;
-} else cc.warn("setCharacterTapEvent error : " + h + " : " + _);
-m.getComponent("CommonButton").setTapEvent(this._onTapPartsTapBtn.bind(this, u.getTapPoint()));
+var A = g.attachment.region.originalWidth, R = g.attachment.region.originalHeight;
+_.width = A;
+_.height = R;
+} else cc.warn("setCharacterTapEvent error : " + h + " : " + m);
+_.getComponent("CommonButton").setTapEvent(this._onTapPartsTapBtn.bind(this, u.getTapPoint()));
 }
 } catch (t) {
 r = !0;
@@ -94020,8 +94408,8 @@ return;
 var e = !0, i = !1, a = void 0;
 try {
 for (var n, o = this._partsTapBtns[Symbol.iterator](); !(e = (n = o.next()).done); e = !0) {
-var r = n.value, s = r.bone, c = s.worldX, l = s.worldY, u = s.data.length, h = r.worldRotation, d = h * (Math.PI / 180), p = c + u / 2 * Math.cos(d), m = l + u / 2 * Math.sin(d);
-r.node.position = cc.v3(p, m);
+var r = n.value, s = r.bone, c = s.worldX, l = s.worldY, u = s.data.length, h = r.worldRotation, d = h * (Math.PI / 180), p = c + u / 2 * Math.cos(d), _ = l + u / 2 * Math.sin(d);
+r.node.position = cc.v3(p, _);
 r.node.angle = -h;
 }
 } catch (t) {
@@ -94102,14 +94490,14 @@ this.serifWindowPos.setPosition(cc.v2(a, n));
 var o = t.getCharacterShortName(), r = [], s = d.getSpecialRoomTextMasterArray(e), c = !0, l = !1, u = void 0;
 try {
 for (var h, p = s[Symbol.iterator](); !(c = (h = p.next()).done); c = !0) {
-var m = h.value, _ = {
-textId: m.getTextId(),
-text: m.getText(),
-voice: m.getVoiceFile(),
-skin: m.getSkinName(),
-anim: m.getAnimation()
+var _ = h.value, m = {
+textId: _.getTextId(),
+text: _.getText(),
+voice: _.getVoiceFile(),
+skin: _.getSkinName(),
+anim: _.getAnimation()
 };
-r.push(_);
+r.push(m);
 }
 } catch (t) {
 l = !0;
@@ -94134,9 +94522,9 @@ _getPlayAction: function(t, e) {
 var i = this.getCurrentMyPageDeckInfo().model.getSpecialRoomId(), a = d.getSpecialRoomConditionalMasterArrayByDayTime(i), o = d.getSpecialRoomActionMasterArray(i), r = [], s = !0, c = !1, l = void 0;
 try {
 for (var u, h = a[Symbol.iterator](); !(s = (u = h.next()).done); s = !0) {
-var p = u.value, m = !0, _ = !1, g = void 0;
+var p = u.value, _ = !0, m = !1, g = void 0;
 try {
-for (var f, E = o[Symbol.iterator](); !(m = (f = E.next()).done); m = !0) {
+for (var f, E = o[Symbol.iterator](); !(_ = (f = E.next()).done); _ = !0) {
 var C = f.value;
 p.getActionId() === C.getActionId() && C.getPlayType() === t && ("" === C.getTapPoint() && null === e || C.getTapPoint() === e) && r.push({
 textId: C.getTextId(),
@@ -94144,13 +94532,13 @@ isAdv: C.getIsAdv()
 });
 }
 } catch (t) {
-_ = !0;
+m = !0;
 g = t;
 } finally {
 try {
-!m && E.return && E.return();
+!_ && E.return && E.return();
 } finally {
-if (_) throw g;
+if (m) throw g;
 }
 }
 }
@@ -95215,7 +95603,7 @@ MyPageMainView: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "05755/Sm7hAhLwYY1w2u8XC", "MyPageMainView");
 var a = t("CommonButton"), n = t("CommonUtils"), o = t("ResourceUtils"), r = t("Singleton"), s = t("RaceDataUtils"), c = t("TimeUtils"), l = t("ShopUtils"), u = t("EventUtils"), h = t("MissionUtils"), d = t("NoticeBadgeCheckUtils"), p = t("ViewUtils"), m = t("UserUtils"), g = t("VipMissionUtils"), f = t("GameConst"), E = t("StaticResourceConst"), C = t("EventQuestConst"), T = t("ItemConst"), S = (t("LocalDataConst"), 
-t("SceneConst")), R = (t("MissionConst"), t("SingletonConst")), A = (t("StoryConst"), 
+t("SceneConst")), A = (t("MissionConst"), t("SingletonConst")), R = (t("StoryConst"), 
 t("MinigameRootUtils")), M = {
 POSITION: cc.v2(28, 32),
 SCALE: cc.v2(1, 1)
@@ -95303,7 +95691,7 @@ this.shopAppealBtn.node.runAction(cc.repeatForever(cc.sequence(cc.delayTime(2), 
 } else this.shopAppealBtn.node.active = !1;
 },
 _initMinigameBtn: function() {
-A.canPlayMinigame() || s.getIsRaceSeasonAvailable() ? this.minigameSelectBtn.node.active = !0 : this.minigameSelectBtn.node.active = !1;
+R.canPlayMinigame() || s.getIsRaceSeasonAvailable() ? this.minigameSelectBtn.node.active = !0 : this.minigameSelectBtn.node.active = !1;
 },
 initVipMissionBtn: function() {
 var t = this._getCurrentVipMission();
@@ -95399,7 +95787,7 @@ this.scheduleOnce(this._playSubMenuBtnAnimation.bind(this), n.getRandom(2, 4));
 },
 _initRaidBattleAppearView: function() {
 var t = m.getUserSceneProgressInfo("RaidScene");
-if (r[R.ENVIRONMENT].getDebugContentsRelease() || !t || t.isReleased) {
+if (r[A.ENVIRONMENT].getDebugContentsRelease() || !t || t.isReleased) {
 var e = u.getOpenEventMainMasterArray().find(function(t) {
 return t.getEventType() === C.EVENT_TYPE.RAID;
 });
@@ -96034,13 +96422,13 @@ c.prototype = Object.create(a.prototype);
 c.prototype.constructor = c;
 c.prototype.OnHitNormalAttack = function(t, e, i, a, c) {
 if (this.checkInvoke()) {
-var l = r.GM.actionController, u = r.curActionData, h = t, d = u.attacker, p = l.getNormalAttackPower(t), m = 1;
-m += s.getAttributeRatio(h.getAttribute(), h.getSubAttribute(), d.getAttribute());
-m = n.clamp(m, 0, 100);
-u.damageType = m < 1 ? o.DamageType.RESIST : m > 1 ? o.DamageType.WEAK : o.DamageType.NONE;
-var _ = l.calculateBaseDamage(p, m, d);
-_ = d.checkImmortal(_);
-var g = l.getCounterActionQuery(u, t, this, _, "通常攻撃カウンター");
+var l = r.GM.actionController, u = r.curActionData, h = t, d = u.attacker, p = l.getNormalAttackPower(t), _ = 1;
+_ += s.getAttributeRatio(h.getAttribute(), h.getSubAttribute(), d.getAttribute());
+_ = n.clamp(_, 0, 100);
+u.damageType = _ < 1 ? o.DamageType.RESIST : _ > 1 ? o.DamageType.WEAK : o.DamageType.NONE;
+var m = l.calculateBaseDamage(p, _, d);
+m = d.checkImmortal(m);
+var g = l.getCounterActionQuery(u, t, this, m, "通常攻撃カウンター");
 h.tryIncrementTrialMissionCount(null);
 c.isHit = !1;
 c.afterActionQuery = g;
@@ -96252,10 +96640,10 @@ QUEST: 1,
 EVENT: 2,
 OTHER: 3,
 TUTORIAL: 6
-}, R = {
+}, A = {
 TUTORIAL: 1
 };
-function A(t) {
+function R(t) {
 return !n.getUserPref(g.PREF_KEY_PREFIX.EVENT_FIRST_LOOK + t, g.USER_PREF_GET_TYPE.BOOLEAN, !1);
 }
 function M() {
@@ -96277,7 +96665,7 @@ return _.some(e, function(t) {
 return 0 === t.userData.getPlayCount();
 });
 },
-isNewEventQuest: A,
+isNewEventQuest: R,
 hasNewEventQuest: function() {
 for (var t = _.filter(u.getOpenEventMainMasterArray(), function(t) {
 switch (t.getEventType()) {
@@ -96288,7 +96676,7 @@ return !1;
 default:
 return !0;
 }
-}), e = 0; e < t.length; e += 1) if (A(t[e].getEventId())) return !0;
+}), e = 0; e < t.length; e += 1) if (R(t[e].getEventId())) return !0;
 return !1;
 },
 isNewEventSubHowTo: function(t) {
@@ -96386,7 +96774,7 @@ case S.OTHER:
 return !t.getIsRead();
 
 case S.TUTORIAL:
-return t.getStoryGroupId() === R.TUTORIAL && !t.getIsRead();
+return t.getStoryGroupId() === A.TUTORIAL && !t.getIsRead();
 
 default:
 return !1;
@@ -96404,7 +96792,7 @@ return e.getStoryCategory() === t && !e.getIsRead();
 case S.OTHER:
 case S.TUTORIAL:
 return !!_.find(a.dao.userStories, function(e) {
-return !e.getIsRead() && (e.getStoryCategory() === t || e.getStoryCategory() === S.TUTORIAL && e.getStoryGroupId() === R.TUTORIAL);
+return !e.getIsRead() && (e.getStoryCategory() === t || e.getStoryCategory() === S.TUTORIAL && e.getStoryGroupId() === A.TUTORIAL);
 });
 
 default:
@@ -96829,7 +97217,7 @@ UserOrderPackModel: "UserOrderPackModel"
 OutGameRootBase: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "8bde3Zuu61GQrj0RIztvNLE", "OutGameRootBase");
-var a = t("GameRootBase"), n = t("GameConst"), o = (t("CommonUtils"), t("ResourceUtils")), r = t("UserUtils"), s = t("PopupUtils"), c = t("StaticResourceConst"), l = t("ResourceConst"), u = t("ItemConst"), h = t("Singleton"), d = t("UIHeader"), p = t("BackButton"), m = t("FileLoaderManager"), _ = t("SingletonConst"), g = t("MemoryManager");
+var a = t("GameRootBase"), n = t("GameConst"), o = (t("CommonUtils"), t("ResourceUtils")), r = t("UserUtils"), s = t("PopupUtils"), c = t("StaticResourceConst"), l = t("ResourceConst"), u = t("ItemConst"), h = t("Singleton"), d = t("UIHeader"), p = t("BackButton"), _ = t("FileLoaderManager"), m = t("SingletonConst"), g = t("MemoryManager");
 cc.Class({
 extends: a,
 properties: {
@@ -96907,10 +97295,10 @@ this._switchActiveBackBtn(!0);
 },
 pushScene: function(t, e, i, a, n, o) {
 var c = r.getUserSceneProgressInfo(t);
-h[_.ENVIRONMENT].getDebugContentsRelease() || !c || c.isReleased ? this._super(t, e, i, a, n, o) : s.openSimpleMessageWindow(c.description);
+h[m.ENVIRONMENT].getDebugContentsRelease() || !c || c.isReleased ? this._super(t, e, i, a, n, o) : s.openSimpleMessageWindow(c.description);
 },
 playSceneBgm: function(t) {
-m.instance.loadFile(o.getFileNameBGM(t), cc.AudioClip, function(t, e) {
+_.instance.loadFile(o.getFileNameBGM(t), cc.AudioClip, function(t, e) {
 t ? cc.error(t) : h.soundManager.continuePlayBGM(e, 0);
 });
 },
@@ -97511,10 +97899,10 @@ n.addChild(l, o.Z_ORDER.POPUP);
 l.setPosition(h);
 var d = r.getItemInfo(e, i);
 s.node.setPosition(cc.v2(h.x + 350, h.y));
-var p = cc.director.getScene().getChildByName("Canvas").getChildByName("PopupGrayBack"), m = p ? p.zIndex : void 0;
+var p = cc.director.getScene().getChildByName("Canvas").getChildByName("PopupGrayBack"), _ = p ? p.zIndex : void 0;
 s.openModelDetailPopup(c, d.name, d.text, function() {
 l.destroy();
-p && (p.zIndex = m);
+p && (p.zIndex = _);
 });
 this._setModelDetailPopupZOrder(s, l, p);
 }
@@ -98121,10 +98509,10 @@ n.addChild(l, s.Z_ORDER.POPUP);
 l.setPosition(h);
 var d = c.getItemInfo(e, i);
 o.node.setPosition(cc.v2(h.x - 250, h.y + 100));
-var p = cc.director.getScene().getChildByName("Canvas").getChildByName("PopupGrayBack"), m = p ? p.zIndex : void 0;
+var p = cc.director.getScene().getChildByName("Canvas").getChildByName("PopupGrayBack"), _ = p ? p.zIndex : void 0;
 o.openModelDetailPopup(r, d.name, d.text, function() {
 l.destroy();
-p && (p.zIndex = m);
+p && (p.zIndex = _);
 });
 this._setModelDetailPopupZOrder(o, l, p);
 }
@@ -99250,7 +99638,7 @@ h[o.ROOM_CONTENTS_TYPE.VOICE_SCENARIO] = f(t, e, r, u);
 return h;
 }
 function f(t, e, i, a) {
-var n = {}, o = R();
+var n = {}, o = A();
 for (var r in i) {
 var s = i[r], c = s.getStoryId(), l = o[c], u = a[c], h = v(s, l, u, t, e, !!u);
 n[c] = h;
@@ -99286,7 +99674,7 @@ return e.getCharacterGroupId() === t;
 for (var n in i) e[i[n].getCharacterId()] = i[n];
 return e;
 }
-function R() {
+function A() {
 var t = {}, e = a.dao.CharacterContentsMasters;
 for (var i in e) {
 var n = e[i], o = n.getStoryId();
@@ -99294,7 +99682,7 @@ o > 0 && (t[o] = n);
 }
 return t;
 }
-function A(t, e, i, r) {
+function R(t, e, i, r) {
 switch (t) {
 case o.RELEASE_CONDITION_TYPE.NON:
 return !0;
@@ -99513,10 +99901,10 @@ return a.dao.pictureBookDetail.find(function(e) {
 return e.getCharacterId() === t;
 });
 },
-isReleasedContentsCondition: A,
+isReleasedContentsCondition: R,
 getContentsReleaseConditionText: function(t, e, i) {
 if (!t) return "開放条件：???";
-var a = A(t.getConditionType1(), t.getConditionValue1(), e, i), n = t.getConditionType1(), r = M(t.getConditionType1(), t.getConditionValue1(), t), s = A(t.getConditionType2(), t.getConditionValue2(), e, i), c = t.getConditionType2(), l = M(t.getConditionType2(), t.getConditionValue2(), t);
+var a = R(t.getConditionType1(), t.getConditionValue1(), e, i), n = t.getConditionType1(), r = M(t.getConditionType1(), t.getConditionValue1(), t), s = R(t.getConditionType2(), t.getConditionValue2(), e, i), c = t.getConditionType2(), l = M(t.getConditionType2(), t.getConditionValue2(), t);
 return a || n === o.RELEASE_CONDITION_TYPE.NON || s || c === o.RELEASE_CONDITION_TYPE.NON ? a && s ? void 0 : a ? l + "で開放" : r + "で開放" : r + "と" + l + "で開放";
 },
 getCharacterTextMasterArray: function(t, e, i) {
@@ -99691,15 +100079,15 @@ this.characterAvatar.setEventListener(this._onSpineEvent.bind(this, t.fileNamePa
 _onSpineEvent: function(t, e, i, n) {
 var o = n.data.name.split(",")[0];
 if (0 === o.indexOf("gr_")) ; else if (0 === o.indexOf("se_")) a.soundManager.playSE(r.getResource(e + o)); else if (0 === o.indexOf("vo_")) a.soundManager.playVoice(r.getResource(e.replace("/se/", "/sound/") + o.substr(3, o.length - 3))); else {
-var s = n.stringValue ? n.stringValue.split(",") : [], c = s.length >= 3 ? s[2] - 1 : null, l = "" !== s[4] ? s[4] : "animation", u = "animation" !== l, h = t + o, d = this._layerNodeList[c], p = new cc.Node(), m = p.addComponent(sp.Skeleton);
-m.skeletonData = this._root.getResource(h);
-m.timeScale = 1;
+var s = n.stringValue ? n.stringValue.split(",") : [], c = s.length >= 3 ? s[2] - 1 : null, l = "" !== s[4] ? s[4] : "animation", u = "animation" !== l, h = t + o, d = this._layerNodeList[c], p = new cc.Node(), _ = p.addComponent(sp.Skeleton);
+_.skeletonData = this._root.getResource(h);
+_.timeScale = 1;
 p.parent = d;
 p.setPosition(cc.v2(0, 0));
-u || m.setCompleteListener(function() {
-m.node.destroy();
+u || _.setCompleteListener(function() {
+_.node.destroy();
 });
-m.setAnimation(0, l, u);
+_.setAnimation(0, l, u);
 }
 },
 _setSkillAnimCompleteListener: function() {
@@ -99855,10 +100243,10 @@ h /= n.NORMAL_ATTACK_SPEED_RATIO;
 var d = this.myBattleUnit.mainAvatar.node;
 d.color = new cc.Color(0, 0, 0);
 d.opacity = 0;
-var p = cc.moveTo(0, 0, 90), m = cc.fadeIn(.1), _ = cc.tintTo(.1, 255, 255, 255), g = cc.spawn(_, m), f = cc.moveBy(.3, 0, 80), E = cc.fadeOut(.1), C = cc.tintTo(.1, 0, 0, 0), T = cc.spawn(C, E), S = cc.delayTime(h), R = cc.callFunc(function() {
+var p = cc.moveTo(0, 0, 90), _ = cc.fadeIn(.1), m = cc.tintTo(.1, 255, 255, 255), g = cc.spawn(m, _), f = cc.moveBy(.3, 0, 80), E = cc.fadeOut(.1), C = cc.tintTo(.1, 0, 0, 0), T = cc.spawn(C, E), S = cc.delayTime(h), A = cc.callFunc(function() {
 e.get("isWaitAllSpainAnim") || t();
-}.bind(this)), A = cc.sequence(p, g, f, S, T, R);
-d.runAction(A);
+}.bind(this)), R = cc.sequence(p, g, f, S, T, A);
+d.runAction(R);
 },
 playBeAttacked: function(t, e) {
 this.cardMoveAnm.once("finished", function(e) {
@@ -99970,9 +100358,9 @@ h /= n.NORMAL_ATTACK_SPEED_RATIO;
 d.color = new cc.Color(255, 255, 255);
 cc.log("spineNode = ");
 cc.log(d);
-var p = d.parent.convertToNodeSpace(cc.v2(640, 360)), m = cc.moveTo(0, p.x, p.y), _ = cc.fadeIn(.1), g = cc.fadeOut(.1), f = cc.tintTo(.1, 0, 0, 0), E = cc.spawn(f, g), C = cc.delayTime(h), T = cc.callFunc(function() {
+var p = d.parent.convertToNodeSpace(cc.v2(640, 360)), _ = cc.moveTo(0, p.x, p.y), m = cc.fadeIn(.1), g = cc.fadeOut(.1), f = cc.tintTo(.1, 0, 0, 0), E = cc.spawn(f, g), C = cc.delayTime(h), T = cc.callFunc(function() {
 t();
-}.bind(this)), S = cc.sequence(m, _, C, E, T);
+}.bind(this)), S = cc.sequence(_, m, C, E, T);
 d.runAction(S);
 },
 playCardFlip: function(t, e) {
@@ -100221,7 +100609,7 @@ EnumTypes: "EnumTypes"
 PoolManager: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "3a736F4EnZNSIA0lNyQ6nTM", "PoolManager");
-var a = t("BattleData"), n = t("EnumTypes"), o = t("BattleConstants"), r = t("SkillCutinView"), s = t("SkillCutinMessageView"), c = t("AbilityCutinView"), l = t("CommonUtils"), u = t("BattleResourceFunction"), h = t("BattleFunction"), d = t("UnisonCutinView"), p = t("GameConst"), m = t("UserPrefConst"), _ = cc.Class({
+var a = t("BattleData"), n = t("EnumTypes"), o = t("BattleConstants"), r = t("SkillCutinView"), s = t("SkillCutinMessageView"), c = t("AbilityCutinView"), l = t("CommonUtils"), u = t("BattleResourceFunction"), h = t("BattleFunction"), d = t("UnisonCutinView"), p = t("GameConst"), _ = t("UserPrefConst"), m = cc.Class({
 extends: cc.Component,
 properties: {
 attackUpIcon: cc.SpriteFrame,
@@ -100379,8 +100767,8 @@ var i = e.get("damage"), n = e.get("dmgShowNode"), o = e.get("parentNode"), r = 
 p.parent = a.UI_M.damageCenter;
 p.setPosition(l.x, l.y);
 p.setScale(u);
-var m = n.convertToWorldSpace(cc.v2(0, 0));
-p.setPosition(o.convertToNodeSpace(m));
+var _ = n.convertToWorldSpace(cc.v2(0, 0));
+p.setPosition(o.convertToNodeSpace(_));
 p.getComponent("damageShow").init(i, r, s, d, h, c, t);
 e.get("isEnemy") && a.GM.updateTotalDamage(i);
 },
@@ -100430,7 +100818,7 @@ r.once("finished", function(e) {
 t();
 }.bind(this), this);
 r.play(r.getClips()[0].name).speed = 1 + .5 * (e.speed - 1);
-l.getUserPref(m.PREF_KEY.RESOURCE_QUALITY, m.USER_PREF_GET_TYPE.INTEGER, 1) === p.RESOURCE_QUALITY.HIGH && (s.spriteStand.node.scale = o.HIGH_QUALITY_UNISON_THUMB_SCALE);
+l.getUserPref(_.PREF_KEY.RESOURCE_QUALITY, _.USER_PREF_GET_TYPE.INTEGER, 1) === p.RESOURCE_QUALITY.HIGH && (s.spriteStand.node.scale = o.HIGH_QUALITY_UNISON_THUMB_SCALE);
 s.spriteStand._isTrimmedMode = !0;
 s.spriteStand.spriteFrame = e.standTextureResource;
 },
@@ -100466,8 +100854,8 @@ var p = {
 main: "AbilityCutin_Main_Anim",
 sub: "AbilityCutin_Sub_Anim",
 enemy: "AbilityCutin_Enemy_Anim"
-}, m = p[e.animationKind];
-e.battleUnit.unitController.abilityEffectAnm && ((d = e.battleUnit.unitController.abilityEffectAnm.play(m)).speed = a.cur_GameSpeed);
+}, _ = p[e.animationKind];
+e.battleUnit.unitController.abilityEffectAnm && ((d = e.battleUnit.unitController.abilityEffectAnm.play(_)).speed = a.cur_GameSpeed);
 a.GM.soundManager.playSE(a.RM.soundResourceList.SoloCutIN);
 } else {
 a.currentTurnAbilityCount -= 1;
@@ -100713,6 +101101,7 @@ case n.BuffType.HIGH_HP_ATK_UP:
 return this.hpAttackUpIcon;
 
 case n.BuffType.LOW_HP_DEF_UP:
+case n.BuffType.HIGH_HP_DEF_UP:
 return this.hpDefenceUpIcon;
 
 case n.BuffType.LOW_HP_ATK_CHANGE:
@@ -100930,6 +101319,7 @@ return e >= 0 ? this.attackUpHitPrefab : this.attackDownHitPrefab;
 
 case n.BuffType.DEF_CHANGE:
 case n.BuffType.LOW_HP_DEF_UP:
+case n.BuffType.HIGH_HP_DEF_UP:
 case n.BuffType.LOW_HP_DEF_CHANGE:
 return e >= 0 ? this.defenceUpHitPrefab : this.defenceDownHitPrefab;
 
@@ -101048,7 +101438,7 @@ openAutoStopPopup: function() {
 cc.instantiate(this.autoStopPopupPre).getComponent("AutoStopPopup").openAutoStopPopup();
 }
 });
-e.exports = _;
+e.exports = m;
 cc._RF.pop();
 }, {
 AbilityCutinView: "AbilityCutinView",
@@ -102862,7 +103252,7 @@ BaseService: "BaseService"
 PresentThumbnailView: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "0700anlgkVIB7FZFMG4kTZ8", "PresentThumbnailView");
-var a = t("CommonButton"), n = t("CommonScrollLabel"), o = t("Singleton"), r = t("ItemUtils"), s = t("PresentUtils"), c = t("TimeUtils"), l = t("MatrixThumbnailUtils"), u = t("EquipmentUtils"), h = t("CommonUtils"), d = t("PopupUtils"), p = t("MemorialUtils"), m = t("PresentConst"), _ = t("ItemConst"), g = t("UserPrefConst");
+var a = t("CommonButton"), n = t("CommonScrollLabel"), o = t("Singleton"), r = t("ItemUtils"), s = t("PresentUtils"), c = t("TimeUtils"), l = t("MatrixThumbnailUtils"), u = t("EquipmentUtils"), h = t("CommonUtils"), d = t("PopupUtils"), p = t("MemorialUtils"), _ = t("PresentConst"), m = t("ItemConst"), g = t("UserPrefConst");
 p = t("MemorialUtils"), cc.Class({
 extends: cc.Component,
 properties: {
@@ -102889,11 +103279,11 @@ var u = r.getItemInfo(e.itemType, e.masterId);
 this.itemName.setString(u.name);
 this.descriptionLabel.string = s.getMessage(e);
 this.presentCheckNode.active = !1;
-e.receiveEndDate !== m.PRESENT_NO_PERIOD_DATE ? this.limitPeriodLabel.string = c.parseTimeToYmdhm(e.receiveEndDate) : this.limitPeriodLabel.string = "無期限";
+e.receiveEndDate !== _.PRESENT_NO_PERIOD_DATE ? this.limitPeriodLabel.string = c.parseTimeToYmdhm(e.receiveEndDate) : this.limitPeriodLabel.string = "無期限";
 this.limitPeriodNode.active = !0;
 this.receiveDateNode.active = !1;
 switch (e.itemType) {
-case _.ITEM_TYPE.USABLE_MAX_FORTIFY_SET_ITEM:
+case m.ITEM_TYPE.USABLE_MAX_FORTIFY_SET_ITEM:
 this.presentCheckBtn.node.active = !1;
 break;
 
@@ -102920,11 +103310,11 @@ this.infoBtn.node.active = !1;
 _createUniqueParam: function(t) {
 var e;
 switch (t.itemType) {
-case _.ITEM_TYPE.EQUIPMENT:
+case m.ITEM_TYPE.EQUIPMENT:
 e = u.getRarityByEquipmentIdAndExceedLimit(t.masterId, t.exceedLimit);
 break;
 
-case _.ITEM_TYPE.MEMORIAL:
+case m.ITEM_TYPE.MEMORIAL:
 e = p.getRarityByMemorialIdAndExceedLimit(t.masterId, t.exceedLimit);
 break;
 
@@ -102951,8 +103341,8 @@ this.presentGetBtn.setTouchEnable(!0);
 },
 _openReceiveCompletePopup: function(t, e, i, a, n, o) {
 switch (t.itemType) {
-case _.ITEM_TYPE.USABLE_SET_ITEM:
-case _.ITEM_TYPE.USABLE_MAX_FORTIFY_SET_ITEM:
+case m.ITEM_TYPE.USABLE_SET_ITEM:
+case m.ITEM_TYPE.USABLE_MAX_FORTIFY_SET_ITEM:
 this._openMemorialConvertPopup(e, function() {
 this._root.openPresentRandomReceiveCompletePopup(t, e, i, a, n, o, this._redrawCallback);
 }.bind(this));
@@ -102972,15 +103362,15 @@ if (e) return e();
 _setButtonEvent: function(t, e) {
 this.presentGetBtn.setTapEvent(function() {
 this.presentGetBtn.setTouchEnable(!1);
-var e = o.dao.userBasicData.getFreeGem(), i = o.dao.userBasicData.getPaidGem(), a = o.dao.userItems.slice(), n = o.dao.userFurniture.slice(), r = h.getUserPref(g.PREF_KEY.RECEIVE_TYPE_PRESENT, g.USER_PREF_GET_TYPE.INTEGER, m.RECEIVE_TYPE.HOLDING);
-t.itemType !== _.ITEM_TYPE.USABLE_MAX_FORTIFY_SET_ITEM && void 0 === t.parameterId || 1 !== r ? this._requestReceive(t, e, i, a, n) : d.openCommonPopupOk("ユニット収納警告", "※このユニットは倉庫に収納することが出来ません\n\n※「手持ち」タブを選択後に受け取れるようになります", "", !1, function() {
+var e = o.dao.userBasicData.getFreeGem(), i = o.dao.userBasicData.getPaidGem(), a = o.dao.userItems.slice(), n = o.dao.userFurniture.slice(), r = h.getUserPref(g.PREF_KEY.RECEIVE_TYPE_PRESENT, g.USER_PREF_GET_TYPE.INTEGER, _.RECEIVE_TYPE.HOLDING);
+t.itemType !== m.ITEM_TYPE.USABLE_MAX_FORTIFY_SET_ITEM && void 0 === t.parameterId || 1 !== r ? this._requestReceive(t, e, i, a, n) : d.openCommonPopupOk("ユニット収納警告", "※このユニットは倉庫に収納することが出来ません\n\n※「手持ち」タブを選択後に受け取れるようになります", "", !1, function() {
 this.presentGetBtn.setTouchEnable(!0);
 }.bind(this), "OK");
 }.bind(this), a.SE_NAME.EXECUTE);
 this.presentCheckBtn.setTapEvent(this._setCheckBtnEvent.bind(this, t, e), a.SE_NAME.EQUIP);
 switch (t.itemType) {
-case _.ITEM_TYPE.USABLE_SET_ITEM:
-case _.ITEM_TYPE.USABLE_MAX_FORTIFY_SET_ITEM:
+case m.ITEM_TYPE.USABLE_SET_ITEM:
+case m.ITEM_TYPE.USABLE_MAX_FORTIFY_SET_ITEM:
 this.infoBtn.node.active = !0;
 this.infoBtn.setTapEvent(this._onTapInfoBtn.bind(this, t), "");
 break;
@@ -102990,7 +103380,7 @@ this.infoBtn.node.active = !1;
 }
 },
 _setCheckBtnEvent: function(t, e) {
-if (!this.presentCheckNode.active && Object.keys(this._root.selectPresentModelMap).length >= m.PRESENT_MAX_COUNT) this._root.openMaxCheckPopup(); else {
+if (!this.presentCheckNode.active && Object.keys(this._root.selectPresentModelMap).length >= _.PRESENT_MAX_COUNT) this._root.openMaxCheckPopup(); else {
 this.presentCheckNode.active = !this.presentCheckNode.active;
 this._setSelectPresentModelMap(this.presentCheckNode.active, t);
 e();
@@ -104674,11 +105064,11 @@ ItemConst: "ItemConst"
 PromoteCharacterDetailImageView: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "eed3bidd8JJi60xhVOYmxBa", "PromoteCharacterDetailImageView");
-var a = t("CommonButton"), n = t("ResourceUtils"), o = t("Singleton"), r = t("PopupUtils"), s = t("CharacterConst"), c = t("GameConst"), l = t("UserUtils"), u = t("SceneConst"), h = t("SingletonConst"), d = t("ResourceConst"), p = t("UserPrefConst"), m = t("CharacterUtils"), _ = t("CommonScrollLabel");
+var a = t("CommonButton"), n = t("ResourceUtils"), o = t("Singleton"), r = t("PopupUtils"), s = t("CharacterConst"), c = t("GameConst"), l = t("UserUtils"), u = t("SceneConst"), h = t("SingletonConst"), d = t("ResourceConst"), p = t("UserPrefConst"), _ = t("CharacterUtils"), m = t("CommonScrollLabel");
 cc.Class({
 extends: cc.Component,
 properties: {
-characterNameLabel: _,
+characterNameLabel: m,
 attributeIconImageSprite: cc.Sprite,
 subAttributeIconImageSprite: cc.Sprite,
 rarityIconImageSprite: cc.Sprite,
@@ -104769,7 +105159,7 @@ var t = l.getUserSceneProgressInfo(u.SCENE.FILE_NAME.CHARACTER_AWAKE);
 o[h.ENVIRONMENT].getDebugContentsRelease() || !t || t.isReleased ? this._root.openAwakeInfoPopup(this._root.getCurrentCharacterModel().getCharacterMainMaster(), this._root.getCurrentCharacterModel()) : r.openSimpleMessageWindow(t.description);
 },
 _onTapWUnitSwitchBtn: function() {
-m.setLinkModelPriority(p.PREF_KEY_PREFIX.CHARACTER_LINK_PRIORITY, this._root.getCurrentCharacterModel().getCharacterCd());
+_.setLinkModelPriority(p.PREF_KEY_PREFIX.CHARACTER_LINK_PRIORITY, this._root.getCurrentCharacterModel().getCharacterCd());
 this._root.redraw();
 },
 _redrawButtons: function() {
@@ -105170,7 +105560,7 @@ Singleton: "Singleton"
 PromoteCharacterDetailRoot: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "8e5c7vXfWpEErMS1Rvwjq71", "PromoteCharacterDetailRoot");
-var a = t("Singleton"), n = t("CharacterUtils"), o = t("EquipmentUtils"), r = t("CharacterAbilityUtils"), s = t("PopupUtils"), c = t("CharacterSkillUtils"), l = t("ItemUtils"), u = t("AnimationUtils"), h = t("ResourceUtils"), d = t("UnlockEffectUtils"), p = t("ExchangeUtils"), m = t("QuestRootUtils"), g = t("CommonUtils"), f = t("FilterUtils"), E = t("PromoteCharacterRootBase"), C = t("PromoteCharacterDetailViewSetting"), T = t("GameConst"), S = t("StaticResourceConst"), R = t("ResourceConst"), A = t("CharacterConst"), M = t("WarehouseConst"), b = t("ItemConst"), I = t("UserPrefConst"), P = t("CharacterSortConst"), y = t("CharacterFilterConst"), v = t("LocalDataConst");
+var a = t("Singleton"), n = t("CharacterUtils"), o = t("EquipmentUtils"), r = t("CharacterAbilityUtils"), s = t("PopupUtils"), c = t("CharacterSkillUtils"), l = t("ItemUtils"), u = t("AnimationUtils"), h = t("ResourceUtils"), d = t("UnlockEffectUtils"), p = t("ExchangeUtils"), m = t("QuestRootUtils"), g = t("CommonUtils"), f = t("FilterUtils"), E = t("PromoteCharacterRootBase"), C = t("PromoteCharacterDetailViewSetting"), T = t("GameConst"), S = t("StaticResourceConst"), A = t("ResourceConst"), R = t("CharacterConst"), M = t("WarehouseConst"), b = t("ItemConst"), I = t("UserPrefConst"), P = t("CharacterSortConst"), y = t("CharacterFilterConst"), v = t("LocalDataConst");
 cc.Class({
 extends: E,
 properties: {
@@ -105238,7 +105628,7 @@ if (this.sceneParam) {
 var t = JSON.parse(this.sceneParam), e = t[Object.keys(t)[0]];
 this._initPromoteCharacterDetailRootData(e);
 }
-this.materialCharacterType = A.CHARACTER_TYPE.NORMAL;
+this.materialCharacterType = R.CHARACTER_TYPE.NORMAL;
 this._initStorageTypes();
 this._materialCharacterModelArray = [];
 this._warehouseSelectMaterialCountInfoArray = [];
@@ -105249,9 +105639,9 @@ this._lastSelectedMaterialCharacterModelArray = [];
 },
 _initStorageTypes: function() {
 this.storageTypes = {
-fortify: A.MATERIAL_DATA_TYPE.CHARACTER,
-exceed: A.MATERIAL_DATA_TYPE.CHARACTER,
-skill: A.MATERIAL_DATA_TYPE.CHARACTER
+fortify: R.MATERIAL_DATA_TYPE.CHARACTER,
+exceed: R.MATERIAL_DATA_TYPE.CHARACTER,
+skill: R.MATERIAL_DATA_TYPE.CHARACTER
 };
 },
 _initPromoteCharacterDetailRootData: function(t) {
@@ -105259,9 +105649,9 @@ t.targetCharacterCd && this.setCurrentCharacterCd(t.targetCharacterCd);
 },
 initResource: function() {
 this._super();
-this.requestRes(R.SORT_FILTER_POPUP_PREFAB_PATH.CHARACTER_FORTIFY, cc.Prefab);
-this.requestRes(R.SORT_FILTER_POPUP_PREFAB_PATH.EQUIPMENT_BASE, cc.Prefab);
-this.requestRes(R.SORT_FILTER_POPUP_PREFAB_PATH.STORAGE_CHARACTER_WAREHOUSE, cc.Prefab);
+this.requestRes(A.SORT_FILTER_POPUP_PREFAB_PATH.CHARACTER_FORTIFY, cc.Prefab);
+this.requestRes(A.SORT_FILTER_POPUP_PREFAB_PATH.EQUIPMENT_BASE, cc.Prefab);
+this.requestRes(A.SORT_FILTER_POPUP_PREFAB_PATH.STORAGE_CHARACTER_WAREHOUSE, cc.Prefab);
 },
 initialize: function() {
 this.initOutGameRootBase();
@@ -105426,14 +105816,14 @@ this.closeCharacterExceedLimitConfirmPopup();
 this._promoteCharacterExceedLimitConfirmPopup = cc.instantiate(this.promoteCharacterExceedLimitConfirmPopupPrefab).getComponent("PromoteCharacterExceedLimitConfirmPopup");
 this._promoteCharacterExceedLimitConfirmPopup.openPromoteCharacterExceedLimitConfirmPopup(this.getCurrentCharacterModel(), i, t, e, function() {
 switch (i) {
-case A.EXCEED_LIMIT_MATERIAL_TYPE.CHARACTER:
+case R.EXCEED_LIMIT_MATERIAL_TYPE.CHARACTER:
 if (n.isCharacterExceedLimitMaterialAlert(a)) {
 this.closeCharacterExceedLimitConfirmPopup();
 this.openCharacterExceedLimitAlertPopup(a);
 } else this.requestCharacterExceedLimit(a);
 break;
 
-case A.EXCEED_LIMIT_MATERIAL_TYPE.ITEM:
+case R.EXCEED_LIMIT_MATERIAL_TYPE.ITEM:
 this.requestCharacterExceedLimitByItem();
 }
 }.bind(this));
@@ -105520,8 +105910,8 @@ this._promoteCharacterSkillBulkFortifyConfirmPopup = null;
 }
 },
 _isSkillFortifyRateOverMaterialCharacterArray: function() {
-for (var t = 0; t < this.getAlreadySelectedMaterialCharacterModelsArray().length; t += 1) if (c.calcTotalSkillUpRateBySelectLevel(this.getAlreadySelectedMaterialCharacterModelsArray()[t], this.getCurrentCharacterModel(), this.getCurrentCharacterModel().getSkillLevel() + t) > A.SKILL_FORTIFY_MAX_RATE) return !0;
-return c.calcTotalSkillUpRateBySelectLevel(this.getMaterialCharacterModelArray(), this.getCurrentCharacterModel(), this.getCurrentCharacterModel().getSkillLevel() + t) > A.SKILL_FORTIFY_MAX_RATE;
+for (var t = 0; t < this.getAlreadySelectedMaterialCharacterModelsArray().length; t += 1) if (c.calcTotalSkillUpRateBySelectLevel(this.getAlreadySelectedMaterialCharacterModelsArray()[t], this.getCurrentCharacterModel(), this.getCurrentCharacterModel().getSkillLevel() + t) > R.SKILL_FORTIFY_MAX_RATE) return !0;
+return c.calcTotalSkillUpRateBySelectLevel(this.getMaterialCharacterModelArray(), this.getCurrentCharacterModel(), this.getCurrentCharacterModel().getSkillLevel() + t) > R.SKILL_FORTIFY_MAX_RATE;
 },
 openPromoteCharacterSkillFortifyCompletePopup: function(t, e, i, n) {
 this.closePromoteCharacterSkillFortifyCompletePopup();
@@ -105680,14 +106070,14 @@ this.pushScene("ExchangeScene", this.getCurrentSceneName(), e, i);
 },
 requestCharacterFortify: function(t, e, i) {
 switch (this.storageTypes.fortify) {
-case A.MATERIAL_DATA_TYPE.WAREHOUSE:
+case R.MATERIAL_DATA_TYPE.WAREHOUSE:
 var a;
 switch (this.materialCharacterType) {
-case A.CHARACTER_TYPE.NORMAL:
+case R.CHARACTER_TYPE.NORMAL:
 a = M.WAREHOUSE_STORAGE_TYPE.CHARACTER;
 break;
 
-case A.CHARACTER_TYPE.FORTIFY:
+case R.CHARACTER_TYPE.FORTIFY:
 a = M.WAREHOUSE_STORAGE_TYPE.MATERIAL;
 }
 this._requestCharacterFortifyWarehouse(t, this.getMaterialSelectCountInfoArray(), a, e, i);
@@ -105715,11 +106105,11 @@ r && r();
 },
 requestCharacterExceedLimit: function(t) {
 switch (this.storageTypes.exceed) {
-case A.MATERIAL_DATA_TYPE.CHARACTER:
+case R.MATERIAL_DATA_TYPE.CHARACTER:
 this._requestCharacterExceedLimitNormal(t);
 break;
 
-case A.MATERIAL_DATA_TYPE.WAREHOUSE:
+case R.MATERIAL_DATA_TYPE.WAREHOUSE:
 this._requestCharacterExceedLimitWarehouse(t);
 }
 },
@@ -105825,11 +106215,11 @@ var i = [];
 Array.prototype.push.apply(i, this.getAlreadySelectedMaterialCharacterModelsArray());
 e.length > 0 && i.push(e);
 switch (this.storageTypes.skill) {
-case A.MATERIAL_DATA_TYPE.CHARACTER:
+case R.MATERIAL_DATA_TYPE.CHARACTER:
 this._requestSkillFortifyNormal(t, i);
 break;
 
-case A.MATERIAL_DATA_TYPE.WAREHOUSE:
+case R.MATERIAL_DATA_TYPE.WAREHOUSE:
 this._requestSkillFortifyWarehouse(t, i);
 }
 },
@@ -105927,7 +106317,7 @@ return this._materialCharacterModelArray;
 },
 setMaterialSelectCountInfoArray: function(t) {
 switch (this.materialCharacterType) {
-case A.CHARACTER_TYPE.NORMAL:
+case R.CHARACTER_TYPE.NORMAL:
 this._warehouseSelectMaterialCountInfoArray = [];
 this._warehouseSelectCharacterCountInfoArray = t;
 break;
@@ -105939,7 +106329,7 @@ this._warehouseSelectMaterialCountInfoArray = t;
 },
 getMaterialSelectCountInfoArray: function() {
 switch (this.materialCharacterType) {
-case A.CHARACTER_TYPE.NORMAL:
+case R.CHARACTER_TYPE.NORMAL:
 return this._warehouseSelectCharacterCountInfoArray;
 
 default:
@@ -105990,11 +106380,11 @@ return this.getCurrentCharacterModel().getMaxLevelByExceedLimit(t);
 },
 getPageIndexFortifyMaterialSelectListView: function() {
 switch (this.storageTypes.fortify) {
-case A.MATERIAL_DATA_TYPE.CHARACTER:
-return this.materialCharacterType === A.CHARACTER_TYPE.FORTIFY ? this._pageIndexFortifyByMaterial : this._pageIndexFortifyByCharacter;
+case R.MATERIAL_DATA_TYPE.CHARACTER:
+return this.materialCharacterType === R.CHARACTER_TYPE.FORTIFY ? this._pageIndexFortifyByMaterial : this._pageIndexFortifyByCharacter;
 
-case A.MATERIAL_DATA_TYPE.WAREHOUSE:
-return this.materialCharacterType === A.CHARACTER_TYPE.FORTIFY ? this._pageIndexFortifyByWarehouseMaterial : this._pageIndexFortifyByWarehouseCharacter;
+case R.MATERIAL_DATA_TYPE.WAREHOUSE:
+return this.materialCharacterType === R.CHARACTER_TYPE.FORTIFY ? this._pageIndexFortifyByWarehouseMaterial : this._pageIndexFortifyByWarehouseCharacter;
 
 default:
 return 0;
@@ -106002,12 +106392,12 @@ return 0;
 },
 setPageIndexFortifyMaterialSelectListView: function(t) {
 switch (this.storageTypes.fortify) {
-case A.MATERIAL_DATA_TYPE.CHARACTER:
-this.materialCharacterType === A.CHARACTER_TYPE.FORTIFY ? this._pageIndexFortifyByMaterial = t : this._pageIndexFortifyByCharacter = t;
+case R.MATERIAL_DATA_TYPE.CHARACTER:
+this.materialCharacterType === R.CHARACTER_TYPE.FORTIFY ? this._pageIndexFortifyByMaterial = t : this._pageIndexFortifyByCharacter = t;
 break;
 
-case A.MATERIAL_DATA_TYPE.WAREHOUSE:
-this.materialCharacterType === A.CHARACTER_TYPE.FORTIFY ? this._pageIndexFortifyByWarehouseMaterial = t : this._pageIndexFortifyByWarehouseCharacter = t;
+case R.MATERIAL_DATA_TYPE.WAREHOUSE:
+this.materialCharacterType === R.CHARACTER_TYPE.FORTIFY ? this._pageIndexFortifyByWarehouseMaterial = t : this._pageIndexFortifyByWarehouseCharacter = t;
 }
 },
 getCharacterModelArray: function() {
@@ -108627,7 +109017,7 @@ ResourceUtils: "ResourceUtils"
 PromoteCharacterFortifyMaterialSelectListView: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "b49a95K3NRH9ay4oTt3RG6+", "PromoteCharacterFortifyMaterialSelectListView");
-var a = t("CharacterUtils"), n = t("WarehouseUtils"), o = t("DeckUtils"), r = t("Singleton"), s = t("ResourceUtils"), c = t("CommonButton"), l = t("CommonUtils"), u = t("WarehouseConvertUtils"), h = t("PopupUtils"), d = t("PromoteCharacterSelectListViewBase"), p = t("PromoteCharacterFortifyMaterialSelectSideView"), m = t("MatrixMultipleSelectCountUpPageView"), g = t("LocalDataConst"), f = t("UserPrefConst"), E = t("WarehouseConst"), C = t("CharacterSortConst"), T = t("CharacterConst"), S = t("ItemConst"), R = t("ResourceConst"), A = t("StaticResourceConst"), M = t("GameConst"), b = {
+var a = t("CharacterUtils"), n = t("WarehouseUtils"), o = t("DeckUtils"), r = t("Singleton"), s = t("ResourceUtils"), c = t("CommonButton"), l = t("CommonUtils"), u = t("WarehouseConvertUtils"), h = t("PopupUtils"), d = t("PromoteCharacterSelectListViewBase"), p = t("PromoteCharacterFortifyMaterialSelectSideView"), m = t("MatrixMultipleSelectCountUpPageView"), g = t("LocalDataConst"), f = t("UserPrefConst"), E = t("WarehouseConst"), C = t("CharacterSortConst"), T = t("CharacterConst"), S = t("ItemConst"), A = t("ResourceConst"), R = t("StaticResourceConst"), M = t("GameConst"), b = {
 ADD_HP: 12,
 ADD_ATK: 13,
 ADD_DEF: 14
@@ -108790,8 +109180,8 @@ i += e[o].getCharacterMaterialMaster().getAddHp();
 a += e[o].getCharacterMaterialMaster().getAddAtk();
 n += e[o].getCharacterMaterialMaster().getAddDef();
 }
-var r = this._root.getCurrentCharacterModel().getAddHp(), s = this._root.getCurrentCharacterModel().getAddAtk(), c = this._root.getCurrentCharacterModel().getAddDef(), l = t.getCharacterMaterialMaster().getAddHp(), u = t.getCharacterMaterialMaster().getAddAtk(), h = t.getCharacterMaterialMaster().getAddDef(), d = this._root.getCurrentCharacterModel().getMaxFortifyHp(), p = this._root.getCurrentCharacterModel().getMaxFortifyAtk(), m = this._root.getCurrentCharacterModel().getMaxFortifyDef();
-return !(r + i + l > d || s + a + u > p || c + n + h > m);
+var r = this._root.getCurrentCharacterModel().getAddHp(), s = this._root.getCurrentCharacterModel().getAddAtk(), c = this._root.getCurrentCharacterModel().getAddDef(), l = t.getCharacterMaterialMaster().getAddHp(), u = t.getCharacterMaterialMaster().getAddAtk(), h = t.getCharacterMaterialMaster().getAddDef(), d = this._root.getCurrentCharacterModel().getMaxFortifyHp(), p = this._root.getCurrentCharacterModel().getMaxFortifyAtk(), _ = this._root.getCurrentCharacterModel().getMaxFortifyDef();
+return !(r + i + l > d || s + a + u > p || c + n + h > _);
 }
 return !(this._isLimitOver(t, e) && !e.find(function(e) {
 return e.getCharacterCd() === t.getCharacterCd();
@@ -108811,8 +109201,8 @@ i += e[o].getCharacterMaterialMaster().getAddHp();
 a += e[o].getCharacterMaterialMaster().getAddAtk();
 n += e[o].getCharacterMaterialMaster().getAddDef();
 }
-var r = this._root.getCurrentCharacterModel().getAddHp(), s = this._root.getCurrentCharacterModel().getAddAtk(), c = this._root.getCurrentCharacterModel().getAddDef(), l = t.getCharacterMaterialMaster().getAddHp(), u = t.getCharacterMaterialMaster().getAddAtk(), d = t.getCharacterMaterialMaster().getAddDef(), p = this._root.getCurrentCharacterModel().getMaxFortifyHp(), m = this._root.getCurrentCharacterModel().getMaxFortifyAtk(), _ = this._root.getCurrentCharacterModel().getMaxFortifyDef();
-if (r + i + l > p || s + a + u > m || c + n + d > _) {
+var r = this._root.getCurrentCharacterModel().getAddHp(), s = this._root.getCurrentCharacterModel().getAddAtk(), c = this._root.getCurrentCharacterModel().getAddDef(), l = t.getCharacterMaterialMaster().getAddHp(), u = t.getCharacterMaterialMaster().getAddAtk(), d = t.getCharacterMaterialMaster().getAddDef(), p = this._root.getCurrentCharacterModel().getMaxFortifyHp(), _ = this._root.getCurrentCharacterModel().getMaxFortifyAtk(), m = this._root.getCurrentCharacterModel().getMaxFortifyDef();
+if (r + i + l > p || s + a + u > _ || c + n + d > m) {
 var g = t.getName();
 h.openSimpleMessageWindow(g + "で強化できるステータスの上限に達しています。");
 return !1;
@@ -108824,7 +109214,7 @@ return e.getCharacterCd() === t.getCharacterCd();
 }));
 },
 _callbackToCreateSortFilterPopup: function() {
-return cc.instantiate(s.getResource(R.SORT_FILTER_POPUP_PREFAB_PATH.CHARACTER_BASE)).getComponent("CharacterBaseSortFilterPopup");
+return cc.instantiate(s.getResource(A.SORT_FILTER_POPUP_PREFAB_PATH.CHARACTER_BASE)).getComponent("CharacterBaseSortFilterPopup");
 },
 _isLimitOver: function(t, e) {
 return e.length >= this._getCheckLimit() || a.getCharacterLevelByTotalExp(this._root.getCurrentCharacterModel().getCharacterExp() + a.calcTotalMaterialExp(e, this._root.getCurrentCharacterModel()), this._root.getCurrentCharacterModel().getCharacterMainMaster().getExpType()) >= this._root.getCurrentCharacterModel().getMaxLevel();
@@ -108904,8 +109294,8 @@ a += i[r].getCharacterMaterialMaster().getAddHp();
 n += i[r].getCharacterMaterialMaster().getAddAtk();
 o += i[r].getCharacterMaterialMaster().getAddDef();
 }
-var s = this._root.getCurrentCharacterModel().getAddHp(), c = this._root.getCurrentCharacterModel().getAddAtk(), l = this._root.getCurrentCharacterModel().getAddDef(), h = t.getMainMaster().getCharacterMaterialMaster().getAddHp(), d = t.getMainMaster().getCharacterMaterialMaster().getAddAtk(), p = t.getMainMaster().getCharacterMaterialMaster().getAddDef(), m = this._root.getCurrentCharacterModel().getMaxFortifyHp(), _ = this._root.getCurrentCharacterModel().getMaxFortifyAtk(), g = this._root.getCurrentCharacterModel().getMaxFortifyDef();
-return !(s + a + h > m || c + n + d > _ || l + o + p > g);
+var s = this._root.getCurrentCharacterModel().getAddHp(), c = this._root.getCurrentCharacterModel().getAddAtk(), l = this._root.getCurrentCharacterModel().getAddDef(), h = t.getMainMaster().getCharacterMaterialMaster().getAddHp(), d = t.getMainMaster().getCharacterMaterialMaster().getAddAtk(), p = t.getMainMaster().getCharacterMaterialMaster().getAddDef(), _ = this._root.getCurrentCharacterModel().getMaxFortifyHp(), m = this._root.getCurrentCharacterModel().getMaxFortifyAtk(), g = this._root.getCurrentCharacterModel().getMaxFortifyDef();
+return !(s + a + h > _ || c + n + d > m || l + o + p > g);
 }
 return !this._isLimitOver(t, i);
 },
@@ -108922,8 +109312,8 @@ a += i[r].getCharacterMaterialMaster().getAddHp();
 n += i[r].getCharacterMaterialMaster().getAddAtk();
 o += i[r].getCharacterMaterialMaster().getAddDef();
 }
-var s = this._root.getCurrentCharacterModel().getAddHp(), c = this._root.getCurrentCharacterModel().getAddAtk(), l = this._root.getCurrentCharacterModel().getAddDef(), d = t.getMainMaster().getCharacterMaterialMaster().getAddHp(), p = t.getMainMaster().getCharacterMaterialMaster().getAddAtk(), m = t.getMainMaster().getCharacterMaterialMaster().getAddDef(), _ = this._root.getCurrentCharacterModel().getMaxFortifyHp(), g = this._root.getCurrentCharacterModel().getMaxFortifyAtk(), f = this._root.getCurrentCharacterModel().getMaxFortifyDef();
-if (s + a + d > _ || c + n + p > g || l + o + m > f) {
+var s = this._root.getCurrentCharacterModel().getAddHp(), c = this._root.getCurrentCharacterModel().getAddAtk(), l = this._root.getCurrentCharacterModel().getAddDef(), d = t.getMainMaster().getCharacterMaterialMaster().getAddHp(), p = t.getMainMaster().getCharacterMaterialMaster().getAddAtk(), _ = t.getMainMaster().getCharacterMaterialMaster().getAddDef(), m = this._root.getCurrentCharacterModel().getMaxFortifyHp(), g = this._root.getCurrentCharacterModel().getMaxFortifyAtk(), f = this._root.getCurrentCharacterModel().getMaxFortifyDef();
+if (s + a + d > m || c + n + p > g || l + o + _ > f) {
 var C = t.getMainMaster().getName();
 h.openSimpleMessageWindow(C + "で強化できるステータスの上限に達しています。");
 return !1;
@@ -108942,7 +109332,7 @@ this.promoteCharacterSelectSideView.drawPromoteCharacterSelectSideView(u.convert
 },
 _callbackToCreateWarehouseMaterialThumbnailNode: function(t, e) {
 var i;
-e ? (i = e.getComponentInChildren("WarehouseMaterialMatrixThumbnail")).resetWarehouseMaterialMatrixThumbnail() : i = cc.instantiate(s.getResource(A.WAREHOUSE_MATERIAL_MATRIX_THUMBNAIL_PREFAB_PATH)).getComponent("WarehouseMaterialMatrixThumbnail");
+e ? (i = e.getComponentInChildren("WarehouseMaterialMatrixThumbnail")).resetWarehouseMaterialMatrixThumbnail() : i = cc.instantiate(s.getResource(R.WAREHOUSE_MATERIAL_MATRIX_THUMBNAIL_PREFAB_PATH)).getComponent("WarehouseMaterialMatrixThumbnail");
 i.initWarehouseMaterialMatrixThumbnail(t.getMaterialId(), t.getAttribute(), t.getRarity(), t.getCategory());
 i.setParameter("x", t.getCount());
 return i.node;
@@ -109047,7 +109437,7 @@ this._root.setMaterialSelectCountInfoArray(this.countUpMatrixCharacterPageView.g
 this.promoteCharacterSelectSideView.drawPromoteCharacterSelectSideView(u.convertWarehouseModelCountInfoArrayToCharacters(this.countUpMatrixCharacterPageView.getCountInfoArray(), E.WAREHOUSE_STORAGE_TYPE.CHARACTER));
 },
 _callbackToCreateSortFilterPopupForWarehouseCharacter: function() {
-return cc.instantiate(s.getResource(R.SORT_FILTER_POPUP_PREFAB_PATH.STORAGE_CHARACTER_WAREHOUSE)).getComponent("SortFilterPopup");
+return cc.instantiate(s.getResource(A.SORT_FILTER_POPUP_PREFAB_PATH.STORAGE_CHARACTER_WAREHOUSE)).getComponent("SortFilterPopup");
 },
 _getCurrentSortTypeForWarehouseCharacter: function() {
 return l.getUserPref(f.PREF_KEY.SORT_TYPE_WAREHOUSE_STORAGE_CHARACTER, f.USER_PREF_GET_TYPE.INTEGER, E.WAREHOUSE_STORAGE_CHARACTER_SORT_TYPE.UPDATING);
@@ -109065,7 +109455,7 @@ for (var a = 0; a < i.length; a += 1) r.localData[g.FILTER.TEN.WAREHOUSE_STORAGE
 },
 _callbackToCreateWarehouseCharacterThumbnailNode: function(t, e) {
 var i;
-e ? (i = e.getComponentInChildren("CharacterMatrixThumbnail")).resetCharacterMatrixThumbnail() : i = cc.instantiate(s.getResource(A.CHARACTER_MATRIX_THUMBNAIL_PREFAB_PATH)).getComponent("CharacterMatrixThumbnail");
+e ? (i = e.getComponentInChildren("CharacterMatrixThumbnail")).resetCharacterMatrixThumbnail() : i = cc.instantiate(s.getResource(R.CHARACTER_MATRIX_THUMBNAIL_PREFAB_PATH)).getComponent("CharacterMatrixThumbnail");
 i.initCharacterMatrixThumbnail(t.getMainMaster(), t.getRarity(), t.getExceedLimit(), void 0, void 0);
 i.setBottomParams("x", t.getCount());
 return i.node;
@@ -110322,11 +110712,11 @@ if (o.calcTotalMaterialExp(g, this.getCurrentCharacterModel()) + this.getCurrent
 g.pop();
 return !1;
 }.bind(this));
-var f = this.getCurrentCharacterModel().getAddHp(), E = this.getCurrentCharacterModel().getAddAtk(), C = this.getCurrentCharacterModel().getAddDef(), T = this.getCurrentCharacterModel().getMaxFortifyHp(), S = this.getCurrentCharacterModel().getMaxFortifyAtk(), R = this.getCurrentCharacterModel().getMaxFortifyDef(), A = 0, M = 0, b = 0;
+var f = this.getCurrentCharacterModel().getAddHp(), E = this.getCurrentCharacterModel().getAddAtk(), C = this.getCurrentCharacterModel().getAddDef(), T = this.getCurrentCharacterModel().getMaxFortifyHp(), S = this.getCurrentCharacterModel().getMaxFortifyAtk(), A = this.getCurrentCharacterModel().getMaxFortifyDef(), R = 0, M = 0, b = 0;
 this._recommendMaterialArray = _.filter(this._recommendMaterialArray, function(t) {
 var e = t.getCharacterMaterialMaster().getAddHp(), i = t.getCharacterMaterialMaster().getAddAtk(), a = t.getCharacterMaterialMaster().getAddDef();
-if (!(f + A + e > T || E + M + i > S || C + b + a > R)) {
-A += e;
+if (!(f + R + e > T || E + M + i > S || C + b + a > A)) {
+R += e;
 M += i;
 b += a;
 return !0;
@@ -111185,11 +111575,11 @@ Singleton: "Singleton"
 PromoteCharacterSellSelectSideView: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "39dfeKgqF9FhI1hIfVzIg9x", "PromoteCharacterSellSelectSideView");
-var a = t("CommonButton"), n = (t("EquipmentUtils"), t("CommonUtils")), o = t("PopupUtils"), r = t("CharacterUtils"), s = t("ResourceUtils"), c = t("GameConst"), l = t("ItemConst"), u = 0, h = 1, d = 255, p = 0, m = t("MaterialCharacterInfoView");
+var a = t("CommonButton"), n = (t("EquipmentUtils"), t("CommonUtils")), o = t("PopupUtils"), r = t("CharacterUtils"), s = t("ResourceUtils"), c = t("GameConst"), l = t("ItemConst"), u = 0, h = 1, d = 255, p = 0, _ = t("MaterialCharacterInfoView");
 cc.Class({
 extends: cc.Component,
 properties: {
-materialCharacterInfoView: m,
+materialCharacterInfoView: _,
 thumbnailPrefab: cc.Prefab,
 thumbnailParentNode: cc.Node,
 sellSubNode: cc.Node,
@@ -111739,7 +112129,7 @@ ViewUtils: "ViewUtils"
 PromoteCharacterSkillFortifyMaterialSelectListView: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "4b025RFBS5JX4BObPopHJuK", "PromoteCharacterSkillFortifyMaterialSelectListView");
-var a = t("Singleton"), n = t("CommonButton"), o = t("CharacterUtils"), r = t("CharacterSkillUtils"), s = t("DeckUtils"), c = t("ResourceUtils"), l = t("WarehouseUtils"), u = t("WarehouseConvertUtils"), h = t("CommonUtils"), d = t("PopupUtils"), p = t("PromoteCharacterSelectListViewBase"), m = t("PromoteCharacterSkillFortifyMaterialSelectSideView"), g = t("MatrixMultipleSelectCountUpDisplayAlreadySelectPageView"), f = t("GameConst"), E = t("UserPrefConst"), C = t("CharacterConst"), T = t("CharacterSortConst"), S = t("StaticResourceConst"), R = t("ResourceConst"), A = t("CharacterFilterConst"), M = t("WarehouseConst"), b = t("LocalDataConst");
+var a = t("Singleton"), n = t("CommonButton"), o = t("CharacterUtils"), r = t("CharacterSkillUtils"), s = t("DeckUtils"), c = t("ResourceUtils"), l = t("WarehouseUtils"), u = t("WarehouseConvertUtils"), h = t("CommonUtils"), d = t("PopupUtils"), p = t("PromoteCharacterSelectListViewBase"), m = t("PromoteCharacterSkillFortifyMaterialSelectSideView"), g = t("MatrixMultipleSelectCountUpDisplayAlreadySelectPageView"), f = t("GameConst"), E = t("UserPrefConst"), C = t("CharacterConst"), T = t("CharacterSortConst"), S = t("StaticResourceConst"), A = t("ResourceConst"), R = t("CharacterFilterConst"), M = t("WarehouseConst"), b = t("LocalDataConst");
 cc.Class({
 extends: p,
 properties: {
@@ -111808,16 +112198,16 @@ getterName: "getCharacterCd"
 return i;
 },
 _callbackToCreateFilterConditions: function(t) {
-for (var e = [], i = A.PROPERTY_NAME, a = !0, n = [], o = [], r = 0; r < A.SKILL_FILTER_TYPE.RARITY_1; r += 1) t[r] || o.push(Object.values(f.ATTRIBUTE)[r + 1]);
+for (var e = [], i = R.PROPERTY_NAME, a = !0, n = [], o = [], r = 0; r < R.SKILL_FILTER_TYPE.RARITY_1; r += 1) t[r] || o.push(Object.values(f.ATTRIBUTE)[r + 1]);
 o.length > 0 && e.push({
 propertyName: i,
-getterName: A.SKILL_FILTER_FUNC_NAME.ATTRIBUTE_MULTIPLE,
+getterName: R.SKILL_FILTER_FUNC_NAME.ATTRIBUTE_MULTIPLE,
 params: o
 });
-for (var s = A.SKILL_FILTER_TYPE.RARITY_1; s < t.length; s += 1) {
+for (var s = R.SKILL_FILTER_TYPE.RARITY_1; s < t.length; s += 1) {
 t[s] ? a = !1 : n.push({
 propertyName: i,
-getterName: A.SKILL_FILTER_FUNC_NAME[Object.keys(A.SKILL_FILTER_TYPE)[s]]
+getterName: R.SKILL_FILTER_FUNC_NAME[Object.keys(R.SKILL_FILTER_TYPE)[s]]
 });
 if (this._isGroupEnd(s)) {
 a || (e = e.concat(n));
@@ -111828,7 +112218,7 @@ n = [];
 return e;
 },
 _isGroupEnd: function(t) {
-return Object.values(A.FILTER_GROUP_END).indexOf(t) >= 0;
+return Object.values(R.FILTER_GROUP_END).indexOf(t) >= 0;
 },
 _getCheckLimit: function() {
 return f.SKILL_FORTIFY_MAX_MATERIAL;
@@ -111871,7 +112261,7 @@ this.matrixPageView.redraw();
 this.promoteCharacterSelectSideView.drawPromoteCharacterSelectSideView([]);
 },
 _callbackToCreateSortFilterPopup: function() {
-return cc.instantiate(c.getResource(R.SORT_FILTER_POPUP_PREFAB_PATH.CHARACTER_FORTIFY)).getComponent("SortFilterPopup");
+return cc.instantiate(c.getResource(A.SORT_FILTER_POPUP_PREFAB_PATH.CHARACTER_FORTIFY)).getComponent("SortFilterPopup");
 },
 _callbackToIsAlreadySelected: function(t) {
 return _.find(_.flatten(this._root.getAlreadySelectedMaterialCharacterModelsArray()), function(e) {
@@ -112025,7 +112415,7 @@ return t.getCount() > 0 && t.getCategory() === M.MATERIAL_CATEGORY.CHARACTER && 
 return n;
 },
 _callbackToCreateSortFilterPopupForWarehouseCharacter: function() {
-return cc.instantiate(c.getResource(R.SORT_FILTER_POPUP_PREFAB_PATH.STORAGE_CHARACTER_WAREHOUSE)).getComponent("SortFilterPopup");
+return cc.instantiate(c.getResource(A.SORT_FILTER_POPUP_PREFAB_PATH.STORAGE_CHARACTER_WAREHOUSE)).getComponent("SortFilterPopup");
 },
 _getCurrentSortTypeForWarehouseCharacter: function() {
 return h.getUserPref(E.PREF_KEY.SORT_TYPE_WAREHOUSE_STORAGE_CHARACTER, E.USER_PREF_GET_TYPE.INTEGER, M.WAREHOUSE_STORAGE_CHARACTER_SORT_TYPE.UPDATING);
@@ -114155,7 +114545,7 @@ order: "desc"
 t = a.sortModels(t, e);
 for (var i in t) {
 var o = t[i].getClass();
-p.push(A(t[i], f(o)));
+p.push(R(t[i], f(o)));
 }
 return p;
 }
@@ -114184,19 +114574,19 @@ playerLevel: e,
 deck: i
 };
 }
-function S(t, e, i, a, n, p, m) {
-for (var _ = {}, g = 0; g < t.length; g += 1) {
+function S(t, e, i, a, n, p, _) {
+for (var m = {}, g = 0; g < t.length; g += 1) {
 var f = t[g], E = new c(f);
-_[E.getEquipmentCd()] = E;
+m[E.getEquipmentCd()] = E;
 }
 var C = {};
 for (g = 0; g < e.length; g += 1) {
 var T = e[g], S = new l(T);
 C[S.getEquipmentCd()] = S;
 }
-for (var R = {}, A = 0; A < i.length; A += 1) R[i[A].characterId] = new s(i[A]);
+for (var A = {}, R = 0; R < i.length; R += 1) A[i[R].characterId] = new s(i[R]);
 for (var M = [], b = {}, I = 0; I < a.length; I += 1) {
-var P = a[I], y = new r(P, R, _, C, b);
+var P = a[I], y = new r(P, A, m, C, b);
 M.push(y);
 }
 for (var v = [], N = 0; N < n.length; N += 1) {
@@ -114207,13 +114597,13 @@ for (var w = 0; w < p.length; w += 1) {
 var D = p[w], U = new h(D);
 v.push(U);
 }
-for (var F = [], O = 0; O < m.length; O += 1) {
-var k = m[O], x = new d(k);
+for (var F = [], O = 0; O < _.length; O += 1) {
+var k = _[O], x = new d(k);
 F.push(x);
 }
 return o.createDeckMapByModels(M, v, F);
 }
-function R(t, e) {
+function A(t, e) {
 return {
 userCd: t.userCd,
 level: t.level,
@@ -114225,7 +114615,7 @@ userName: t.userName,
 deckMap: S([], [], [], t.characters, t.decks, [], [])
 };
 }
-function A(t, e) {
+function R(t, e) {
 return {
 pvpClassMaster: t,
 pvpClassRewardMasterArray: e
@@ -114248,7 +114638,7 @@ i = a.sortModels(i, n);
 var s = [];
 for (var c in i) {
 i[c].point !== r && (o += 1);
-s.push(R(i[c], o));
+s.push(A(i[c], o));
 r = i[c].point;
 }
 return t(s, e.isNewSeason);
@@ -116110,7 +116500,7 @@ QuestUtils: "QuestUtils"
 QuestGameManager: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "af69aTvIqBB3bhK3TGiharh", "QuestGameManager");
-var a = t("BaseGameManager"), n = t("GameEffectQueue").EffectQuery, o = t("GameEffectQueue").EffectData, r = t("BattleData"), s = t("EnumTypes"), c = t("BattleFunction"), l = t("BattleResult"), u = t("Singleton"), h = t("SingletonConst"), d = t("BattleBossFunction"), p = t("BattleDebugLogManager"), m = t("GameConst"), _ = t("QuestConst"), g = t("EventUtils"), f = cc.Class({
+var a = t("BaseGameManager"), n = t("GameEffectQueue").EffectQuery, o = t("GameEffectQueue").EffectData, r = t("BattleData"), s = t("EnumTypes"), c = t("BattleFunction"), l = t("BattleResult"), u = t("Singleton"), h = t("SingletonConst"), d = t("BattleBossFunction"), p = t("BattleDebugLogManager"), _ = t("GameConst"), m = t("QuestConst"), g = t("EventUtils"), f = cc.Class({
 extends: a,
 properties: {},
 ctor: function() {
@@ -116149,7 +116539,7 @@ for (var i in t) {
 var a = e[i], n = t[i];
 a && n ? a.restoreBattleTransaction(n) : cc.log("curBattleUnit or curBattleUnitData error");
 }
-if (r.selectedQuestModel && r.selectedQuestModel.getWorldCategory() === m.WORLD_CATEGORY.TRIAL_EVENT) {
+if (r.selectedQuestModel && r.selectedQuestModel.getWorldCategory() === _.WORLD_CATEGORY.TRIAL_EVENT) {
 var o = c.getTrialTurn(r.cur_TurnCount);
 r.UI_M.set_turn_label(o);
 } else r.UI_M.set_turn_label(r.cur_TurnCount);
@@ -116301,10 +116691,10 @@ this.resetBattleSession();
 }.bind(this));
 },
 _createEndBattleParams: function(t) {
-var e = c.getEndBattleParam(t), i = _.QUEST_PRACTICE_KEY + r.selectedQuestModel.getStageId().toString();
+var e = c.getEndBattleParam(t), i = m.QUEST_PRACTICE_KEY + r.selectedQuestModel.getStageId().toString();
 if (u.localData[i]) return e;
 var a = r.selectedQuestModel;
-if (a.getWorldCategory() === m.WORLD_CATEGORY.TRIAL_EVENT && 1 === e.status) {
+if (a.getWorldCategory() === _.WORLD_CATEGORY.TRIAL_EVENT && 1 === e.status) {
 var n = g.getEventMainMasterByWorldId(a.getWorldId()).getEventId();
 n && g.setPrefByTrialMission(n, e);
 }
@@ -116382,11 +116772,11 @@ this.bgBattleNode.addChild(p.node);
 p.setAnimation(0, c.BACKGROUND_SPINE_ANIM_NAME, !0);
 l.instance.storeRes(p.skeletonData, sp.SkeletonData);
 } else {
-var m = new cc.Node().addComponent(cc.Sprite);
-m.spriteFrame = h;
-m.node.scale /= d;
-this.bgBattleNode.addChild(m.node);
-l.instance.storeRes(m.spriteFrame, cc.SpriteFrame);
+var _ = new cc.Node().addComponent(cc.Sprite);
+_.spriteFrame = h;
+_.node.scale /= d;
+this.bgBattleNode.addChild(_.node);
+l.instance.storeRes(_.spriteFrame, cc.SpriteFrame);
 }
 },
 nextQuery: function() {
@@ -117298,7 +117688,7 @@ QuestRootBase: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "02737R3+UZDP7Dfy/AQGPSi", "QuestRootBase");
 t("BattleData");
-var a = t("DeckRootBase"), n = t("Singleton"), o = t("Async"), r = t("CommonUtils"), s = t("ResourceUtils"), c = t("QuestUtils"), l = t("PopupUtils"), u = t("ExtensionAdvUtils"), h = t("ExtensionAdvUtils"), d = t("UnlockEffectUtils"), p = t("CharacterUtils"), m = t("QuestConditionUtils"), g = t("EquipmentUtils"), f = t("ItemUtils"), E = t("ShopUtils"), C = t("CharacterEquipmentUtils"), T = t("TimeUtils"), S = t("GameConst"), R = t("DeckConst"), A = t("SceneConst"), M = t("QuestConst"), b = (t("EquipmentConst"), 
+var a = t("DeckRootBase"), n = t("Singleton"), o = t("Async"), r = t("CommonUtils"), s = t("ResourceUtils"), c = t("QuestUtils"), l = t("PopupUtils"), u = t("ExtensionAdvUtils"), h = t("ExtensionAdvUtils"), d = t("UnlockEffectUtils"), p = t("CharacterUtils"), m = t("QuestConditionUtils"), g = t("EquipmentUtils"), f = t("ItemUtils"), E = t("ShopUtils"), C = t("CharacterEquipmentUtils"), T = t("TimeUtils"), S = t("GameConst"), A = t("DeckConst"), R = t("SceneConst"), M = t("QuestConst"), b = (t("EquipmentConst"), 
 t("ResourceConst")), I = t("LocalDataConst"), P = t("ItemConst"), y = t("UserPrefConst"), v = (t("BattleStartConfirmSubRoot"), 
 t("BattleFunction")), N = cc.Class({
 extends: a,
@@ -117556,7 +117946,7 @@ break;
 case M.STAGE_CONDITION_STATE.OUT_RANGE_PERIOD:
 l.openCommonPopupOk("開催期間が終了しました。", "対象のステージは現在開催されていません。", void 0, !1, function() {
 this.clearScene();
-this.pushScene(A.SCENE.FILE_NAME.QUEST, A.SCENE.FILE_NAME.HOME);
+this.pushScene(R.SCENE.FILE_NAME.QUEST, R.SCENE.FILE_NAME.HOME);
 }.bind(this), void 0);
 break;
 
@@ -117610,11 +118000,11 @@ _getUserDeckCharacterByStageId: function(t) {
 var e = n.localData[I.SELECT_QUEST_DECK_ORDER], i = 0;
 switch (c.getWorldMasterByStageId(t).getCategory()) {
 case S.WORLD_CATEGORY.TOWER:
-i = R.DECK_TYPE.TOWER;
+i = A.DECK_TYPE.TOWER;
 break;
 
 default:
-i = R.DECK_TYPE.QUEST;
+i = A.DECK_TYPE.QUEST;
 }
 var a = _.filter(n.dao.userDecks, function(t) {
 return t.getDeckType() === i && t.getDeckId() === e;
@@ -117731,7 +118121,7 @@ s.addSprite(e.getComponent(cc.Sprite), s.getFileNameWorldBG(t));
 }
 },
 transitionBattleScene: function(t, e, i, a) {
-v.setQuestStartBattleData(t, e.stage, v.createSessionObjectData(e.session.sessionId, e.session.stageId, e.session.deckId, R.DECK_TYPE.QUEST), v.createBattleCallbacks(this.requestSaveBattleTransaction, this.requestEndBattle, this.requestEndBattle, this.transitionEventForEndBattle.bind(this)));
+v.setQuestStartBattleData(t, e.stage, v.createSessionObjectData(e.session.sessionId, e.session.stageId, e.session.deckId, A.DECK_TYPE.QUEST), v.createBattleCallbacks(this.requestSaveBattleTransaction, this.requestEndBattle, this.requestEndBattle, this.transitionEventForEndBattle.bind(this)));
 n.soundManager.bgmStop();
 i && "function" == typeof i && i();
 this.pushScene("battleLoading", void 0, {}, void 0);
@@ -119853,18 +120243,18 @@ return a.dao.QuestStageMasters.find(function(e) {
 return e.getStageId() === t;
 });
 }
-function R(t) {
+function A(t) {
 return a.dao.QuestStageMasters.filter(function(e) {
 return e.getWorldId() === t;
 });
 }
-function A(t) {
+function R(t) {
 return a.dao.QuestStageMasters.filter(function(e) {
 return e.getAreaId() === t;
 });
 }
 function M(t) {
-var e = A(t);
+var e = R(t);
 e = r.sortModels(e, [ {
 getterName: "getStageId"
 } ]);
@@ -119975,7 +120365,7 @@ return !!t.find(function(t) {
 return t.getWorldId() === e.getWorldId();
 }) && (!e.getFromDate() || e.getFromDate() <= o.getNowDateTime()) && (!e.getToDate() || o.getNowDateTime() <= e.getToDate()) && b(e.getAreaId());
 }).forEach(function(t) {
-var i = A(t.getAreaId());
+var i = R(t.getAreaId());
 Array.prototype.push.apply(e, i.filter(function(t) {
 return !!a.dao[a.USER_QUEST].find(function(e) {
 return t.getStageId() === e.getStageId();
@@ -119991,13 +120381,13 @@ return t.getBoostType() === n.BOOST_TYPE.QUEST_UNLOCK && o.isDateInRange(o.getNo
 var e = t.getParameter();
 switch (e.questType) {
 case n.QUEST_TYPE.WORLD:
-Array.prototype.push.apply(i, R(e.questId).map(function(t) {
+Array.prototype.push.apply(i, A(e.questId).map(function(t) {
 return t.getStageId();
 }));
 break;
 
 case n.QUEST_TYPE.AREA:
-Array.prototype.push.apply(i, A(e.questId).map(function(t) {
+Array.prototype.push.apply(i, R(e.questId).map(function(t) {
 return t.getStageId();
 }));
 break;
@@ -120129,11 +120519,11 @@ getterName: "getOrder"
 }
 return n;
 },
-getStageMasterArrayByWorldId: R,
-getStageMasterArrayByAreaId: A,
+getStageMasterArrayByWorldId: A,
+getStageMasterArrayByAreaId: R,
 getStageMasterByReleaseAreaId: M,
 getAreaMasterByReleaseAreaId: function(t) {
-var e = A(t);
+var e = R(t);
 e = r.sortModels(e, [ {
 getterName: "getStageId"
 } ]);
@@ -120299,7 +120689,7 @@ return "土";
 }
 },
 getStageCountByWorldIdAndDifficult: function(t, e) {
-var i = R(t);
+var i = A(t);
 return (i = i.filter(function(t) {
 return T(t.getAreaId()).getDifficult() === e;
 })).length;
@@ -121245,26 +121635,26 @@ l = i;
 i = void 0;
 }
 }
-var d = s[r.OAUTH], p = s[r.ENVIRONMENT].getApiPrefix() + t.path, m = this._prepareUrl(p, i), _ = {
+var d = s[r.OAUTH], p = s[r.ENVIRONMENT].getApiPrefix() + t.path, _ = this._prepareUrl(p, i), m = {
 masterVersion: s.localData[c.USER_VERSION].masterVersion,
 webVersion: s.localData[c.USER_VERSION].webVersion,
 apkVersion: s.localData[c.USER_VERSION].apkVersion,
 apkHotUpdateVersion: s.localData[c.USER_VERSION].apkHotUpdateVersion
 };
 if ("GET" === t.method) {
-return loadTranslatedMasterData(t,i,m,h,function(){
+return loadTranslatedMasterData(t,i,_,h,function(){
 (g = {
-authorization: d.getAuthorization(t.method, m)
-})["x-deep-one-app-version"] = JSON.stringify(_);
-return "binary" === t.type ? n.httpGetBinary(m, g, h) : n.httpGetJson(m, g, h);});
+authorization: d.getAuthorization(t.method, _)
+})["x-deep-one-app-version"] = JSON.stringify(m);
+return "binary" === t.type ? n.httpGetBinary(_, g, h) : n.httpGetJson(_, g, h);});
 }
 if ("POST" === t.method) {
 "object" === ("undefined" == typeof l ? "undefined" : a(l)) && (l = JSON.stringify(l));
 var g;
 (g = {
-authorization: d.getAuthorization(t.method, m)
-})["x-deep-one-app-version"] = JSON.stringify(_);
-return "binary" === t.type ? n.httpPostBinary(m, l, g, h) : n.httpPostJson(m, l, g, h);
+authorization: d.getAuthorization(t.method, _)
+})["x-deep-one-app-version"] = JSON.stringify(m);
+return "binary" === t.type ? n.httpPostBinary(_, l, g, h) : n.httpPostJson(_, l, g, h);
 }
 e.throwError(o.API_METHOD_NOT_SUPPORTED, void 0, void 0, "Unsupported API method: " + t.method);
 };
@@ -129366,7 +129756,7 @@ cc._RF.pop();
 RaidRoot: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "d3165hPwKlLKJDqyRQc1gwg", "RaidRoot");
-var a = t("QuestRootBase"), n = t("Singleton"), o = t("EventUtils"), r = t("RaidUtils"), s = t("CharacterUtils"), c = t("ResourceUtils"), l = t("QuestUtils"), u = t("StoryUtils"), h = t("ExtensionAdvUtils"), d = t("ExtensionAdvUtils"), p = t("PopupUtils"), m = t("UnlockEffectUtils"), g = t("CommonUtils"), f = t("RaidViewSetting"), E = t("EventQuestConst"), C = t("StoryConst"), T = t("UserPrefConst"), S = t("BattleFunction"), R = t("DeckConst"), A = t("RaidConst"), M = t("SceneConst");
+var a = t("QuestRootBase"), n = t("Singleton"), o = t("EventUtils"), r = t("RaidUtils"), s = t("CharacterUtils"), c = t("ResourceUtils"), l = t("QuestUtils"), u = t("StoryUtils"), h = t("ExtensionAdvUtils"), d = t("ExtensionAdvUtils"), p = t("PopupUtils"), m = t("UnlockEffectUtils"), g = t("CommonUtils"), f = t("RaidViewSetting"), E = t("EventQuestConst"), C = t("StoryConst"), T = t("UserPrefConst"), S = t("BattleFunction"), A = t("DeckConst"), R = t("RaidConst"), M = t("SceneConst");
 cc.Class({
 extends: a,
 properties: {
@@ -129554,7 +129944,7 @@ this.closeRaidResultPopup();
 this._raidResultPopup = cc.instantiate(this.raidResultPopupPrefab).getComponent("RaidResultPopup");
 this._raidResultPopup.openRaidResultPopup(t, function() {
 if (t.raidRewards.find(function(t) {
-return t.rewardType === A.RAID_REWARD_TYPE.NORMAL;
+return t.rewardType === R.RAID_REWARD_TYPE.NORMAL;
 })) {
 this.reload();
 this.redraw();
@@ -129597,7 +129987,7 @@ RaidQuestSelectSubRoot: {}
 },
 transitionBattleScene: function(t, e, i, a) {
 var o = this.getRaidBattleMasterMap()[t.getStageId()], r = this.getRaidBattleTypeMasterMap()[o.getRaidBattleType()];
-S.setRaidStartBattleData(t, e.stage, e.raidBattleSession, r.getMaxTurn(), S.createSessionObjectData(e.session.sessionId, e.session.stageId, e.session.deckId, R.DECK_TYPE.QUEST), S.createBattleCallbacks(this.requestSaveBattleTransaction, this.requestEndBattle, this.requestEndBattle, this.transitionEventForEndBattle.bind(this)));
+S.setRaidStartBattleData(t, e.stage, e.raidBattleSession, r.getMaxTurn(), S.createSessionObjectData(e.session.sessionId, e.session.stageId, e.session.deckId, A.DECK_TYPE.QUEST), S.createBattleCallbacks(this.requestSaveBattleTransaction, this.requestEndBattle, this.requestEndBattle, this.transitionEventForEndBattle.bind(this)));
 n.soundManager.bgmStop();
 i && "function" == typeof i && i();
 this.pushScene("battleLoading", void 0, {}, void 0);
@@ -129635,12 +130025,12 @@ n.RaidService.appearBattle(t, e, i, a, function(t) {
 cc.log(t);
 o && o(t);
 switch (t.resultStatus) {
-case A.RAID_RESULT_STATUS.MAX_ENTRY_COUNT_OVER:
-p.openCommonPopupOk("参加制限", "同時に参加できるレイドバトルは\n最大" + A.RAID_ENTRY_LIMIT_COUNT + "つまでです。", "", !1, this.popScene.bind(this), "OK");
+case R.RAID_RESULT_STATUS.MAX_ENTRY_COUNT_OVER:
+p.openCommonPopupOk("参加制限", "同時に参加できるレイドバトルは\n最大" + R.RAID_ENTRY_LIMIT_COUNT + "つまでです。", "", !1, this.popScene.bind(this), "OK");
 break;
 
-case A.RAID_RESULT_STATUS.MAX_APPEAR_COUNT_OVER:
-p.openCommonPopupOk("挑戦制限", "クエスト選択から開始できるレイドバトルは\n最大" + A.RAID_APPEAR_LIMIT_COUNT + "つまでです。", "", !1, function() {});
+case R.RAID_RESULT_STATUS.MAX_APPEAR_COUNT_OVER:
+p.openCommonPopupOk("挑戦制限", "クエスト選択から開始できるレイドバトルは\n最大" + R.RAID_APPEAR_LIMIT_COUNT + "つまでです。", "", !1, function() {});
 break;
 
 default:
@@ -129652,28 +130042,28 @@ requestStartBattle: function(t, e, i) {
 n.RaidService.startBattle(t, e, function(t) {
 i && i();
 switch (t.resultStatus) {
-case A.RAID_RESULT_STATUS.NON:
+case R.RAID_RESULT_STATUS.NON:
 var e = this.getStageMasterFlatMap()[t.session.stageId];
 this.transitionBattleScene(e, t, null, null);
 break;
 
-case A.RAID_RESULT_STATUS.FINISHED:
+case R.RAID_RESULT_STATUS.FINISHED:
 this.requestGetList();
 p.openCommonPopupOk("バトル結果", "他のユーザーがレイドボスを討伐しました。", "", !1, this.popScene.bind(this), "OK");
 break;
 
-case A.RAID_RESULT_STATUS.TIME_OVER:
-case A.RAID_RESULT_STATUS.OTHER_TIME_OVER:
+case R.RAID_RESULT_STATUS.TIME_OVER:
+case R.RAID_RESULT_STATUS.OTHER_TIME_OVER:
 this.requestGetList();
 p.openCommonPopupOk("時間制限", "出撃したレイドは制限時間を超えています。", "", !1, this.popScene.bind(this), "OK");
 break;
 
-case A.RAID_RESULT_STATUS.MAX_ENTRY_COUNT_OVER:
+case R.RAID_RESULT_STATUS.MAX_ENTRY_COUNT_OVER:
 this.requestGetList();
-p.openCommonPopupOk("参加制限", "同時に参加できるレイドバトルは\n最大" + A.RAID_ENTRY_LIMIT_COUNT + "つまでです。", "", !1, this.popScene.bind(this), "OK");
+p.openCommonPopupOk("参加制限", "同時に参加できるレイドバトルは\n最大" + R.RAID_ENTRY_LIMIT_COUNT + "つまでです。", "", !1, this.popScene.bind(this), "OK");
 break;
 
-case A.RAID_RESULT_STATUS.ENTRY_LIMIT_OVER:
+case R.RAID_RESULT_STATUS.ENTRY_LIMIT_OVER:
 this.requestGetList();
 p.openCommonPopupOk("人数制限", "出撃したレイドは最大参加人数を超えています。", "", !1, this.popScene.bind(this), "OK");
 }
@@ -129699,7 +130089,7 @@ this.redraw();
 },
 requestReceiveResult: function(t, e) {
 n.RaidService.receiveResult(t, function(t) {
-t.raidBattleSession.finishStatus === A.RAID_FINISH_STATUS.WIN ? this.openRaidResultPopup(t) : this.openRaidBattleDetailConfirmPopup("レイド確認", t.raidBattleSession, t.entryUsers, 3, function() {
+t.raidBattleSession.finishStatus === R.RAID_FINISH_STATUS.WIN ? this.openRaidResultPopup(t) : this.openRaidBattleDetailConfirmPopup("レイド確認", t.raidBattleSession, t.entryUsers, 3, function() {
 this.reload();
 this.redraw();
 }.bind(this));
@@ -129746,7 +130136,7 @@ return t.discovererId === n.dao[n.USER].getUserCd();
 },
 getUnfinishedRaidBattleSessions: function() {
 return this.getCurrentRaidBattleList().getEntryRaidBattleSessions().filter(function(t) {
-return t.finishStatus === A.RAID_FINISH_STATUS.NON;
+return t.finishStatus === R.RAID_FINISH_STATUS.NON;
 });
 },
 getFinishedRaidBattleSessions: function() {
@@ -130931,7 +131321,8 @@ GACHA_MOVIE_PATH: "download/gacha/movie/",
 LOGIN_BONUS_PREFAB_PATH: "prefab/outGame/loginBonus/window/",
 LOGIN_BONUS_BG_PATH_PREFIX: "download/loginBonus/",
 LOGIN_BONUS_BG_PATH_SUFFIX: cc.Enum({
-BG: "bg/"
+BG: "bg/",
+MOVIE: "movie/"
 }),
 RACE_RANK_ICON_PATH: "download/race/class/icon/",
 RACE_TRAP_ICON_PATH: "download/race/trap/icon/",
@@ -131104,8 +131495,8 @@ TutorialUtils: "TutorialUtils"
 ResourceManager: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "5c998U+YV1EmKSCi2zgHMRG", "ResourceManager");
-var a = t("EnumTypes"), n = t("BattleFunction"), o = t("ResourceUtils"), r = t("BattleConstants"), s = t("FileLoaderManager"), c = t("PictureBookUtils"), l = t("CharacterConst"), u = t("ResourceConst"), h = t("SingletonConst"), d = t("Singleton"), p = t("DownManifestManager"), m = t("BattlePlayerDoubleUnit");
-function _(t, e, i) {
+var a = t("EnumTypes"), n = t("BattleFunction"), o = t("ResourceUtils"), r = t("BattleConstants"), s = t("FileLoaderManager"), c = t("PictureBookUtils"), l = t("CharacterConst"), u = t("ResourceConst"), h = t("SingletonConst"), d = t("Singleton"), p = t("DownManifestManager"), _ = t("BattlePlayerDoubleUnit");
+function m(t, e, i) {
 s.instance.loadFile(t, e, function(e, a) {
 if (!e) return i(a);
 cc.error(e + ", filename:" + t);
@@ -131138,7 +131529,7 @@ loadPlayerResource: function(t, e, i, a) {
 this._playerResourceRemainCount = 0;
 this._callBackCompletePlayerResource = a;
 t.forEach(function(t) {
-if (t instanceof m) for (var a = 0; a < t.LinkUnits.length; a++) {
+if (t instanceof _) for (var a = 0; a < t.LinkUnits.length; a++) {
 var n = t.LinkUnits[a].deckUnit.mainChara.getCharacterModel().getCharacterMainMaster(a + 1).getCharacterId();
 this.loadPlayerUnitResource.bind(this)(t.LinkUnits[a], e, i, this._completePlayerResource.bind(this), n);
 this.loadWUnitThumbnailResource(t);
@@ -131147,17 +131538,17 @@ this.loadWUnitThumbnailResource(t);
 0 === this._playerResourceRemainCount && a && a();
 },
 loadPlayerUnitResource: function(t, e, i, r, s) {
-var u = t.deckUnit.mainChara.getSpineDirectoryPath(), m = t.deckUnit.mainChara.getSpineName(), f = o.getDirectoryIngameDefSpine(u);
-e || i || (m += l.CHARACTER_SPINE_MINIFY.FILE.MINIFIED);
-var E = f + m, C = o.getDirectoryIngameHitSpine(u), T = o.getDirectoryIngameSe(u);
+var u = t.deckUnit.mainChara.getSpineDirectoryPath(), _ = t.deckUnit.mainChara.getSpineName(), f = o.getDirectoryIngameDefSpine(u);
+e || i || (_ += l.CHARACTER_SPINE_MINIFY.FILE.MINIFIED);
+var E = f + _, C = o.getDirectoryIngameHitSpine(u), T = o.getDirectoryIngameSe(u);
 if (e && d[h.ENVIRONMENT].getForceLoadMinifiedResourceFlg()) {
 this._playerResourceRemainCount++;
-_(E + l.CHARACTER_SPINE_MINIFY.FILE.MINIFIED, sp.SkeletonData, function(t) {
+m(E + l.CHARACTER_SPINE_MINIFY.FILE.MINIFIED, sp.SkeletonData, function(t) {
 r();
 }.bind(this));
 }
 this._playerResourceRemainCount++;
-_(E, sp.SkeletonData, function(e) {
+m(E, sp.SkeletonData, function(e) {
 t.unitObjectSpine = e;
 var i = t.myNormalAttack.getAniName(), c = t.unitObjectSpine;
 this._playerResourceRemainCount++;
@@ -131170,35 +131561,35 @@ var h = l.getAniName(), d = t.unitObjectSpine;
 this._playerResourceRemainCount++;
 this.loadSpineEventResource(t, f, C, T, d, h, r, s);
 } else if (u === a.SkillEffectShowType.FULL_SPINE_EFFECT_BY_SPINE_EVENT) {
-var p = l.getSpineName(), m = s || t.getId(), g = n.getRefName(m, p);
+var p = l.getSpineName(), _ = s || t.getId(), g = n.getRefName(_, p);
 if (!this.checkExist(g)) {
 this.checkLoadingResource(g);
-var E = l.getSpineDirectoryPath(), S = l.getAniName(), R = o.getDirectoryIngameSkillSpine(E), A = R + p;
+var E = l.getSpineDirectoryPath(), S = l.getAniName(), A = o.getDirectoryIngameSkillSpine(E), R = A + p;
 this._playerResourceRemainCount++;
-_(A, sp.SkeletonData, function(e) {
+m(R, sp.SkeletonData, function(e) {
 this.resourceList[g] = e;
-this.loadSpineEventResource(t, R, C, T, e, S, r, s);
+this.loadSpineEventResource(t, A, C, T, e, S, r, s);
 }.bind(this));
-var M = l.getHitEffectName(), b = C + M, I = n.getRefName(m, M);
+var M = l.getHitEffectName(), b = C + M, I = n.getRefName(_, M);
 this._playerResourceRemainCount++;
-_(b, sp.SkeletonData, function(e) {
+m(b, sp.SkeletonData, function(e) {
 this.resourceList[I] = e;
 var i = t.getHitEffectAniNameFromMultiple(l);
-this.loadSpineEventResource(t, R, C, T, e, i, r, s);
+this.loadSpineEventResource(t, A, C, T, e, i, r, s);
 }.bind(this));
 }
 }
 }
 r();
 }.bind(this));
-var S = t.deckUnit.mainChara.getCharaId(), R = o.getFileNameIngameCharacterCutin(S);
+var S = t.deckUnit.mainChara.getCharaId(), A = o.getFileNameIngameCharacterCutin(S);
 this._playerResourceRemainCount++;
-g(R, function(e) {
+g(A, function(e) {
 t.cutinTextureResource = e;
 r();
 });
 if (!i && (!e || d[h.ENVIRONMENT].getForceLoadMinifiedResourceFlg())) {
-var A = l.CHARACTER_SPINE_MINIFY.IMAGE.AVATAR, M = l.CHARACTER_SPINE_MINIFY.PATH.CHARACTER + S + l.CHARACTER_SPINE_MINIFY.PATH.IMAGE + A + ".png";
+var R = l.CHARACTER_SPINE_MINIFY.IMAGE.AVATAR, M = l.CHARACTER_SPINE_MINIFY.PATH.CHARACTER + S + l.CHARACTER_SPINE_MINIFY.PATH.IMAGE + R + ".png";
 this._playerResourceRemainCount++;
 g(M, e ? function(t) {
 r();
@@ -131238,7 +131629,7 @@ c = r.GENERAL_SPINE;
 }
 var d = n.getRefName(t.deckUnit.supportChara.getCharaId(), u);
 this._playerResourceRemainCount++;
-_(c + h, sp.SkeletonData, function(e) {
+m(c + h, sp.SkeletonData, function(e) {
 this.resourceList[d] = e;
 this._playerResourceRemainCount++;
 this._loadSupportCharaNormalAttackSE(e, t.deckUnit.supportChara, l, this._completePlayerResource.bind(this));
@@ -131261,23 +131652,23 @@ s.setResource(t, e);
 o--;
 if (a && o <= 0) return a();
 }, l = function(t, e, i) {
-_(t, i, function(t) {
+m(t, i, function(t) {
 c(e, t);
 });
 }, u = t.skeletonJson;
 for (var h in u.animations) {
 var d = u.animations[h].events;
 for (var p in d) {
-var m = d[p].name;
-if (0 === m.indexOf("gr_se_") || 0 === m.indexOf("se_")) {
-var g = n.getRefName(e.getCharaId(), m);
+var _ = d[p].name;
+if (0 === _.indexOf("gr_se_") || 0 === _.indexOf("se_")) {
+var g = n.getRefName(e.getCharaId(), _);
 if (!s.checkExist(g)) {
 o++;
 s.checkLoadingResource(g);
-var f = i + m;
-if (0 === m.lastIndexOf("gr_", 0)) {
-m = m.substr(3, m.length - 3);
-f = r.GENERAL_SE + m;
+var f = i + _;
+if (0 === _.lastIndexOf("gr_", 0)) {
+_ = _.substr(3, _.length - 3);
+f = r.GENERAL_SE + _;
 }
 l(f, g, cc.AudioClip);
 }
@@ -131296,23 +131687,23 @@ h.setResource(n, r);
 h.loadSpineEventResource(t, e, i, a, r, s, null, l);
 u--;
 if (c && u <= 0) return c();
-}, m = function(t, e, i) {
-_(t, i, function(t) {
+}, _ = function(t, e, i) {
+m(t, i, function(t) {
 d(e, 0, t);
 });
 }, g = l || t.getId(), f = o.skeletonJson;
 for (var s in f.animations) {
 var E = f.animations[s].events;
 for (var C in E) {
-var T = E[C], S = T.name, R = T.name.split(","), A = null;
-T.string && (A = T.string.split(","));
-if (!A || "spine" !== A[0] && "spine_on_target" !== A[0] && "eventkey" !== A[0]) {
-if (A && "particle" === A[0]) {
+var T = E[C], S = T.name, A = T.name.split(","), R = null;
+T.string && (R = T.string.split(","));
+if (!R || "spine" !== R[0] && "spine_on_target" !== R[0] && "eventkey" !== R[0]) {
+if (R && "particle" === R[0]) {
 var M = n.getRefName(g, S);
 if (!h.checkExist(M)) {
 h.checkLoadingResource(M);
 u++;
-m(e + S, M, cc.ParticleAsset);
+_(e + S, M, cc.ParticleAsset);
 }
 } else if (0 === S.indexOf("gr_se_") || 0 === S.indexOf("se_")) {
 var b = n.getRefName(g, S);
@@ -131324,21 +131715,21 @@ if (0 === S.lastIndexOf("gr_", 0)) {
 S = S.substr(3, S.length - 3);
 I = r.GENERAL_SE + S;
 }
-m(I, b, cc.AudioClip);
+_(I, b, cc.AudioClip);
 }
 } else if (0 === S.indexOf("vo_")) {
 b = n.getRefName(g, S);
 if (!h.checkExist(b)) {
 u++;
 h.checkLoadingResource(b);
-m(I = a.replace("/se/", "/sound/") + S.substr(3, S.length - 3), b, cc.AudioClip);
+_(I = a.replace("/se/", "/sound/") + S.substr(3, S.length - 3), b, cc.AudioClip);
 }
 }
 } else {
 var P, y, v, N;
 (function() {
 var a = !1;
-R.length > 1 && (S = R[0]);
+A.length > 1 && (S = A[0]);
 var o = n.getRefName(g, S);
 0 == S.lastIndexOf("gr_", 0) && (a = !0);
 if (!h.checkExist(o)) {
@@ -131355,7 +131746,7 @@ if (a) {
 S = S.substr(3, S.length - 3);
 s = r.GENERAL_SPINE + S;
 }
-_(s, sp.SkeletonData, function(t) {
+m(s, sp.SkeletonData, function(t) {
 p(o, sp.SkeletonData, t);
 });
 }
@@ -131373,7 +131764,7 @@ return t in this.resourceList;
 },
 loadStageObject: function(t, e) {
 ;"bgm014";
-_(r.BGM_RES_FOLDER + "bgm014", cc.AudioClip, function(t) {
+m(r.BGM_RES_FOLDER + "bgm014", cc.AudioClip, function(t) {
 this.stage_bgm = t;
 e();
 }.bind(this));
@@ -131386,25 +131777,25 @@ t.forEach(function(t) {
 t.forEach(function(t) {
 var e = t.battleMonsterModel.getSpineDirectoryPath(), l = t.battleMonsterModel.getSpineName(), u = o.getDirectoryIngameMonsterSpine(e) + l, h = o.getDirectoryIngameMonsterSpine(e), d = o.getDirectoryIngameMonsterHitSpine(e), p = o.getDirectoryIngameMonsterSe(e);
 s++;
-_(u, sp.SkeletonData, function(e) {
+m(u, sp.SkeletonData, function(e) {
 t.unitObjectSpine = e;
 var o = t.myNormalAttack.getAniName(), l = t.unitObjectSpine;
 s++;
 i.loadSpineEventResource(t, h, d, p, l, o, c);
 var u = t.battleSkillList;
-for (var m in u) {
-var g = u[m].getEffectShowType();
+for (var _ in u) {
+var g = u[_].getEffectShowType();
 if (g == a.SkillEffectShowType.SPINE_ANI_SHOW) {
-var f = u[m].getAniName(), E = r.SPINE_EFFECT_RES_FOLDER + u[m].getSpineDirectoryPath();
+var f = u[_].getAniName(), E = r.SPINE_EFFECT_RES_FOLDER + u[_].getSpineDirectoryPath();
 s++;
 i.loadSpineEventResource(t, E, d, p, l, f, c);
 } else g == a.SkillEffectShowType.FULL_SPINE_EFFECT_BY_SPINE_EVENT && function() {
-var e = u[m].getSpineName(), a = n.getRefName(t.getId(), e);
+var e = u[_].getSpineName(), a = n.getRefName(t.getId(), e);
 if (!i.checkExist(a)) {
 i.checkLoadingResource(a);
-var o = u[m].getAniName(), l = r.SPINE_EFFECT_RES_FOLDER + u[m].getSpineDirectoryPath();
+var o = u[_].getAniName(), l = r.SPINE_EFFECT_RES_FOLDER + u[_].getSpineDirectoryPath();
 s++;
-_(r.SPINE_EFFECT_RES_FOLDER + l + e, sp.SkeletonData, function(e) {
+m(r.SPINE_EFFECT_RES_FOLDER + l + e, sp.SkeletonData, function(e) {
 i.setResource(a, e);
 i.loadSpineEventResource(t, l, d, p, e, o, c);
 });
@@ -131413,16 +131804,16 @@ i.loadSpineEventResource(t, l, d, p, e, o, c);
 }
 c();
 });
-var m = t.battleMonsterModel.getIconName();
+var _ = t.battleMonsterModel.getIconName();
 s++;
-g(r.SPRITE_FRAME_RES_FOLDER + m, function(e) {
+g(r.SPRITE_FRAME_RES_FOLDER + _, function(e) {
 t.monsterUnitIconResource = e;
 c();
 });
 }, this);
 }, this);
 var l = "download/monster/90101/spine/def/ef_raging_red";
-_(l, sp.SkeletonData, function(t) {
+m(l, sp.SkeletonData, function(t) {
 i.setResource(l, t);
 });
 s <= 0 && e();
@@ -131478,7 +131869,7 @@ cc.error(t);
 loadCommonHitEffect: function(t) {
 var e = this, i = Object.values(u.NORMAL_ATTACK_EFFECT), a = function(t, i, a) {
 setTimeout(function() {
-_(t, sp.SkeletonData, function(t) {
+m(t, sp.SkeletonData, function(t) {
 e.setResource("gr_" + i, t);
 a();
 });
@@ -131496,7 +131887,7 @@ e(n + 1);
 loadCommonHitSe: function(t) {
 var e = this, i = Object.values(u.NORMAL_ATTACK_EFFECT_SE), a = function(t, i, a) {
 setTimeout(function() {
-_(t, cc.AudioClip, function(t) {
+m(t, cc.AudioClip, function(t) {
 e.setResource("gr_" + i, t);
 a();
 });
@@ -131546,10 +131937,10 @@ return r.SOUND_FILE_PATH_PREFIX + r.SOUND_FILE_PATH_CONJUNCTION.SE + t;
 function S(t) {
 return r.SOUND_FILE_PATH_PREFIX + r.SOUND_FILE_PATH_CONJUNCTION.VOICE + t;
 }
-function R() {
+function A() {
 return r.STORY_COMMON_SYNOPSIS_FILE_PATH;
 }
-function A(t) {
+function R(t) {
 return r.CHARACTER_FILE_PATH_PREFIX + t + r.CHARACTER_FILE_PATH_CONJUNCTION.IMAGE + r.CHARACTER_FILE_PATH_SUFFIX.THUMB;
 }
 function M(t) {
@@ -131737,66 +132128,66 @@ return r.PVP_CLASS_ICON_PATH + t;
 getFileNameBuffIcon: function(t) {
 return o.BUFF_ICON_PATH + t;
 },
-getFileNameStoryCommonSynopsis: R,
+getFileNameStoryCommonSynopsis: A,
 getFileNameStoryQuestScript: function(t, e) {
 return r.STORY_QUEST_FILE_PATH + t + "/" + e;
 },
 getFileNameStoryQuestSynopsis: function(t, e) {
-return R();
+return A();
 },
 getFileNameStoryEventScript: function(t, e) {
 return r.STORY_EVENT_FILE_PATH + t + "/" + e;
 },
 getFileNameStoryEventSynopsis: function(t, e) {
-return R();
+return A();
 },
 getFileNameStoryOtherScript: function(t, e) {
 return r.STORY_OTHER_FILE_PATH + t + "/" + e;
 },
 getFileNameStoryOtherSynopsis: function(t, e) {
-return R();
+return A();
 },
 getFileNameStoryOtherScriptRW: function(t, e) {
 return a[n.ENVIRONMENT].getAdultFlg() ? r.STORY_OTHER_FILE_PATH + t + r.STORY_OTHER_FILE_PATH_CONJUNCTION.ADULT_R + e : r.STORY_OTHER_FILE_PATH + t + r.STORY_OTHER_FILE_PATH_CONJUNCTION.ADULT_W + e;
 },
 getFileNameStoryOtherSynopsisRW: function(t, e) {
-return R();
+return A();
 },
 getFileNameStoryPictureBookDetailNormalScript: function(t, e) {
 return r.STORY_PICTURE_BOOK_DETAIL_FILE_PATH + t + r.STORY_PICTURE_BOOK_FILE_PATH_CONJUNCTION.NORMAL + e;
 },
 getFileNameStoryPictureBookDetailNormalSynopsis: function(t, e) {
-return R();
+return A();
 },
 getFileNameStoryPictureBookDetailAdultScript: function(t, e) {
 return a[n.ENVIRONMENT].getAdultFlg() ? r.STORY_PICTURE_BOOK_DETAIL_FILE_PATH + t + r.STORY_PICTURE_BOOK_FILE_PATH_CONJUNCTION.ADULT_R + e : r.STORY_PICTURE_BOOK_DETAIL_FILE_PATH + t + r.STORY_PICTURE_BOOK_FILE_PATH_CONJUNCTION.ADULT_W + e;
 },
 getFileNameStoryPictureBookDetailAdultSynopsis: function(t, e) {
-return R();
+return A();
 },
 getFileNameStoryRoomScript: function(t) {
 return r.STORY_ROOM_FILE_PATH + t;
 },
 getFileNameStoryRoomSynopsis: function(t) {
-return R();
+return A();
 },
 getFileNameStoryRoomAdultScript: function(t) {
 return a[n.ENVIRONMENT].getAdultFlg() ? r.STORY_ROOM_FILE_ADULT_R_PATH + t : r.STORY_ROOM_FILE_ADULT_W_PATH + t;
 },
 getFileNameStoryRoomAdultSynopsis: function(t) {
-return R();
+return A();
 },
 getFileNameStoryGachaScript: function(t) {
 return a[n.ENVIRONMENT].getAdultFlg() ? r.STORY_GACHA_FILE_ADULT_R_PATH + t : r.STORY_GACHA_FILE_ADULT_W_PATH + t;
 },
 getFileNameStoryGachaSynopsis: function(t) {
-return R();
+return A();
 },
 getFileNameStoryCabinScript: function(t) {
 return a[n.ENVIRONMENT].getAdultFlg() ? r.STORY_CABIN_FILE_ADULT_R_PATH + t : r.STORY_CABIN_FILE_ADULT_W_PATH + t;
 },
 getFileNameCabinSynopsis: function(t) {
-return R();
+return A();
 },
 getFileNameStoryMemorialScript: function(t) {
 return r.STORY_MEMORIAL_FILE_PATH + t;
@@ -131805,7 +132196,7 @@ getFileNameTutorialScript: function(t) {
 return a[n.ENVIRONMENT].getAdultFlg() ? r.STORY_TUTORIAL_FILE_PATH + r.STORY_TUTORIAL_FILE_PATH_CONJUNCTION.ADULT_R + t : r.STORY_TUTORIAL_FILE_PATH + r.STORY_TUTORIAL_FILE_PATH_CONJUNCTION.ADULT_W + t;
 },
 getFileNameTutorialSynopsis: function(t) {
-return R();
+return A();
 },
 getFileNameStoryCategoryThumbnail: function(t) {
 return r.STORY_CATEGORY_THUMBNAIL_PATH + t;
@@ -131813,7 +132204,7 @@ return r.STORY_CATEGORY_THUMBNAIL_PATH + t;
 getFileNameThumbnailByItemType: function(t, e) {
 switch (e) {
 case s.ITEM_TYPE.CHARACTER:
-return A(t);
+return R(t);
 
 case s.ITEM_TYPE.EQUIPMENT_RECIPE:
 return I(c.getItemRecipeMaster(t).getItemId());
@@ -131876,7 +132267,7 @@ return r.CHARACTER_FILE_PATH_PREFIX + t + r.CHARACTER_FILE_PATH_CONJUNCTION.IMAG
 getFileNameCharacterMainSmall: function(t) {
 return r.CHARACTER_FILE_PATH_PREFIX + t + r.CHARACTER_FILE_PATH_CONJUNCTION.IMAGE + r.CHARACTER_FILE_PATH_SUFFIX.MAIN_S;
 },
-getFileNameCharacterThumbnail: A,
+getFileNameCharacterThumbnail: R,
 getFileNameCharacterSupportThumbnail: function(t) {
 return r.CHARACTER_FILE_PATH_PREFIX + t + r.CHARACTER_FILE_PATH_CONJUNCTION.IMAGE + r.CHARACTER_FILE_PATH_SUFFIX.THUMB_PARTY_SUB;
 },
@@ -132081,6 +132472,10 @@ return r.LOGIN_BONUS_PREFAB_PATH + t;
 },
 getFileNameLoginLoginBonusBG: function(t) {
 return r.LOGIN_BONUS_BG_PATH_PREFIX + r.LOGIN_BONUS_BG_PATH_SUFFIX.BG + t;
+},
+getFileNameLoginLoginBonusMovie: function(t) {
+var e = r.LOGIN_BONUS_BG_PATH_PREFIX + r.LOGIN_BONUS_BG_PATH_SUFFIX.MOVIE, i = t.split(",");
+return i.length <= 0 ? null : i.length <= 1 ? e + i[0] : a[n.ENVIRONMENT].getAdultFlg() ? e + i[0] : e + i[1];
 },
 getFileNameCharacterMinigame: function(t) {
 return r.CHARACTER_FILE_PATH_PREFIX + t + r.CHARACTER_FILE_PATH_CONJUNCTION.IMAGE + r.CHARACTER_FILE_PATH_SUFFIX.MINIGAME;
@@ -133939,7 +134334,7 @@ cc._RF.push(e, "c6873fsybFB17M3N/9hzej/", "RoomCardDetailImageView");
 var a = t("Singleton"), n = t("SingletonConst"), o = (t("CommonUtils"), t("CommonButton")), r = t("CharacterUtils"), s = t("ResourceUtils"), c = (t("PopupUtils"), 
 t("ExtensionAdvUtils")), l = t("ViewUtils"), u = (t("CharacterResourceUtils"), t("PictureBookUtils"), 
 t("ResourceConst")), h = (t("CharacterConst"), t("HomeConst"), t("GameConst")), d = (t("CharacterStandView"), 
-t("RoomCardDetailVoicePlayPopup"), t("CommonScrollLabel")), p = 0, m = 1;
+t("RoomCardDetailVoicePlayPopup"), t("CommonScrollLabel")), p = 0, _ = 1;
 cc.Class({
 extends: cc.Component,
 properties: {
@@ -134013,7 +134408,7 @@ _isLowRarityCharacter: function() {
 return this._getCharacterRarity() <= 2;
 },
 _initSwitchImageType: function() {
-this._isLowRarityCharacter() ? this._setSwitchImageType(p) : this._setSwitchImageType(m);
+this._isLowRarityCharacter() ? this._setSwitchImageType(p) : this._setSwitchImageType(_);
 },
 _initHeader: function() {
 this.characterNameLabel.setString(this._getCharacterModel().getShortName() + "[" + this._getCharacterModel().getSkinName() + "]");
@@ -134064,7 +134459,7 @@ this._characterStandView.setCharacterStandImageInCardEpisode(this._getCharacterI
 c.setFadeIn(this.characterStandViewParentNode, .3);
 break;
 
-case m:
+case _:
 c.setFadeOut(this.characterStandViewParentNode, .3);
 this.characterMainMidImageSprite.node.opacity = 0;
 s.addSprite(this.characterMainMidImageSprite, s.getFileNameCharacterMainMid(this._getCharacterId()));
@@ -134080,7 +134475,7 @@ cc.instantiate(s.getResource(u.MYPAGE_DECK_POPUP_PATH)).getComponent("MyPageDeck
 }
 },
 _onTapSwitchImageBtn: function() {
-this._isLowRarityCharacter() ? this._setSwitchImageType(p) : this._getSwitchImageType() === p ? this._setSwitchImageType(m) : this._setSwitchImageType(p);
+this._isLowRarityCharacter() ? this._setSwitchImageType(p) : this._getSwitchImageType() === p ? this._setSwitchImageType(_) : this._setSwitchImageType(p);
 this.redrawRoomCardDetailImageView();
 },
 _onTapWholeDisplayBtn: function() {
@@ -134766,13 +135161,13 @@ h.zIndex = d;
 this._layerNodeList.push(h);
 }
 this.stillSpine.setEventListener(function(e, i) {
-var a = i.data.name.split(","), o = a[0], s = (a.length >= 2 && a[1], i.stringValue ? i.stringValue.split(",") : []), c = s.length >= 3 ? s[2] - 1 : null, h = n + o, d = c, p = t._layerNodeList[d], m = new cc.Node(), _ = m.addComponent(sp.Skeleton);
-_.skeletonData = r.getResource(h);
-_.timeScale = 1;
-m.parent = p;
-m.setPosition(cc.v2(0, 0));
-l.setFadeIn(m, .3);
-if (!_.setAnimation(0, u.ROOM_SPINE_ANIM_TYPE.HOME, !0)) {
+var a = i.data.name.split(","), o = a[0], s = (a.length >= 2 && a[1], i.stringValue ? i.stringValue.split(",") : []), c = s.length >= 3 ? s[2] - 1 : null, h = n + o, d = c, p = t._layerNodeList[d], _ = new cc.Node(), m = _.addComponent(sp.Skeleton);
+m.skeletonData = r.getResource(h);
+m.timeScale = 1;
+_.parent = p;
+_.setPosition(cc.v2(0, 0));
+l.setFadeIn(_, .3);
+if (!m.setAnimation(0, u.ROOM_SPINE_ANIM_TYPE.HOME, !0)) {
 this.node.destroy();
 throw new Error(this._characterMainModel.getCharacterId() + " character spine `" + u.ROOM_SPINE_ANIM_TYPE.HOME + "` animation not found");
 }
@@ -135593,7 +135988,7 @@ UserPrefConst: "UserPrefConst"
 RoomCharacterRoot: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "9cb30ZG/jtPj5vrj+n4YsVD", "RoomCharacterRoot");
-var a = t("Async"), n = t("Singleton"), o = t("CommonUtils"), r = t("CharacterUtils"), s = t("PictureBookUtils"), c = t("SpecialRoomUtils"), l = t("FurnitureUtils"), u = t("RoomUtils"), h = t("PopupUtils"), d = t("ExtensionAdvUtils"), p = t("ExtensionAdvUtils"), m = t("ResourceUtils"), g = t("StoryUtils"), f = t("EventUtils"), E = t("ItemUtils"), C = t("QuestUtils"), T = t("MatrixThumbnailUtils"), S = t("TimeUtils"), R = t("GameConst"), A = t("RoomConst"), M = t("CharacterConst"), b = t("LocalDataConst"), I = t("ItemConst"), P = t("StoryConst"), y = t("SingletonConst"), v = t("UserPrefConst"), N = t("RoomRootBase"), L = t("RoomCharacterViewSetting");
+var a = t("Async"), n = t("Singleton"), o = t("CommonUtils"), r = t("CharacterUtils"), s = t("PictureBookUtils"), c = t("SpecialRoomUtils"), l = t("FurnitureUtils"), u = t("RoomUtils"), h = t("PopupUtils"), d = t("ExtensionAdvUtils"), p = t("ExtensionAdvUtils"), m = t("ResourceUtils"), g = t("StoryUtils"), f = t("EventUtils"), E = t("ItemUtils"), C = t("QuestUtils"), T = t("MatrixThumbnailUtils"), S = t("TimeUtils"), A = t("GameConst"), R = t("RoomConst"), M = t("CharacterConst"), b = t("LocalDataConst"), I = t("ItemConst"), P = t("StoryConst"), y = t("SingletonConst"), v = t("UserPrefConst"), N = t("RoomRootBase"), L = t("RoomCharacterViewSetting");
 cc.Class({
 extends: N,
 properties: {
@@ -135649,7 +136044,7 @@ this._addRoomCharacterUIView();
 this._uiHeader.hideTitle();
 },
 _getSceneBgmName: function() {
-return R.BGM.ROOM;
+return A.BGM.ROOM;
 },
 callSceneTargetListener: function(t) {
 this.callSceneTargetListenerBase(t, L.ROOMCHARACTER_SETTING);
@@ -135699,7 +136094,7 @@ this.subRootParent.addChild(this._roomBackGroundSprite.node);
 _addRoomCharacterUIView: function() {
 this._roomCharacterUIView = cc.instantiate(this.roomCharacterUIViewPrefab).getComponent("RoomCharacterUIView");
 this._roomCharacterUIView.initRoomCharacterUIView(this);
-this.subRootParent.addChild(this._roomCharacterUIView.node, R.Z_ORDER.UI);
+this.subRootParent.addChild(this._roomCharacterUIView.node, A.Z_ORDER.UI);
 },
 deleteFacialExpression: function() {
 this._roomCharacterUIView.deleteFacialExpressionNode();
@@ -135930,7 +136325,7 @@ this.redraw();
 }.bind(this), null, "開放する", "キャンセル");
 },
 _getStoryReleaseItemModel: function(t) {
-var e = t.getConditionType1() === A.RELEASE_CONDITION_TYPE.ITEM ? t.getConditionValue1() : t.getConditionValue2();
+var e = t.getConditionType1() === R.RELEASE_CONDITION_TYPE.ITEM ? t.getConditionValue1() : t.getConditionValue2();
 return E.getItemMaster(e);
 },
 openConditionAchievementPopup: function(t, e) {
@@ -135941,12 +136336,12 @@ if (a) {
 if (!s.isReleasedContentsCondition(a.getConditionType2(), a.getConditionValue2(), this.getCurrentPictureBookDetailModel(), this.getCurrentPictureBookDetailInfoMap()[this.getCurrentCharacterId()].characterContentsInfoMap)) {
 var n;
 switch (a.getContentType()) {
-case A.ROOM_CONTENTS_TYPE.NORMAL_SCENARIO:
-case A.ROOM_CONTENTS_TYPE.ADULT_SCENARIO:
+case R.ROOM_CONTENTS_TYPE.NORMAL_SCENARIO:
+case R.ROOM_CONTENTS_TYPE.ADULT_SCENARIO:
 n = "シナリオ";
 break;
 
-case A.ROOM_CONTENTS_TYPE.VOICE_SCENARIO:
+case R.ROOM_CONTENTS_TYPE.VOICE_SCENARIO:
 n = "ボイス";
 }
 h.openCommonPopupOk("適合率条件達成", n + "開放条件を一つ達成しました。", "", !1);
@@ -135956,17 +136351,17 @@ h.openCommonPopupOk("適合率条件達成", n + "開放条件を一つ達成し
 _openReleasedStoryConfrimPopup: function(t, e, i) {
 var a = this.getCurrentPictureBookContentInfoByStoryId(t), n = g.getUserStoryModelByStoryId(t);
 if (!a || !a.contentsMaster || !n) return i ? i() : null;
-if (a.contentsMaster.getConditionType1() === A.ROOM_CONTENTS_TYPE.NONE && a.contentsMaster.getConditionType2() === A.ROOM_CONTENTS_TYPE.NONE) return i ? i() : null;
-this.isAlterCharacter(a.characterId) ? this._openReleasedAlterCharacterStoryConfrimPopup(a, e, n, i) : a.contentsMaster.getContentType() === A.ROOM_CONTENTS_TYPE.VOICE_SCENARIO ? h.openCommonPopupOk(e, this.getCurrentPictureBookBaseModel().getName() + " の\nボイスが開放されました。", "", !1, i) : h.openCommonPopupYesNo(e, this.getCurrentPictureBookBaseModel().getName() + " の\nストーリーが開放されました。\nすぐに読みますか？", "", !1, function() {
+if (a.contentsMaster.getConditionType1() === R.ROOM_CONTENTS_TYPE.NONE && a.contentsMaster.getConditionType2() === R.ROOM_CONTENTS_TYPE.NONE) return i ? i() : null;
+this.isAlterCharacter(a.characterId) ? this._openReleasedAlterCharacterStoryConfrimPopup(a, e, n, i) : a.contentsMaster.getContentType() === R.ROOM_CONTENTS_TYPE.VOICE_SCENARIO ? h.openCommonPopupOk(e, this.getCurrentPictureBookBaseModel().getName() + " の\nボイスが開放されました。", "", !1, i) : h.openCommonPopupYesNo(e, this.getCurrentPictureBookBaseModel().getName() + " の\nストーリーが開放されました。\nすぐに読みますか？", "", !1, function() {
 o.getRoot().transitionAdvScene(n);
 }, null, "読む", "キャンセル");
 },
 _openReleasedAlterCharacterStoryConfrimPopup: function(t, e, i, a) {
 var n = this.getPictureBookDetailModelByCharacterId(t.characterId);
-if (t.contentsMaster.getContentType() === A.ROOM_CONTENTS_TYPE.VOICE_SCENARIO) h.openCommonPopupOk(e, this.getCurrentPictureBookBaseModel().getName() + " の\nボイスが開放されました。", "", !1, a); else if (t.contentsMaster.getConditionType1() !== A.RELEASE_CONDITION_TYPE.STAGE && t.contentsMaster.getConditionType2() !== A.RELEASE_CONDITION_TYPE.STAGE || n) h.openCommonPopupYesNo(e, this.getCurrentPictureBookBaseModel().getName() + " の\nストーリーが開放されました。\nすぐに読みますか？", "", !1, function() {
+if (t.contentsMaster.getContentType() === R.ROOM_CONTENTS_TYPE.VOICE_SCENARIO) h.openCommonPopupOk(e, this.getCurrentPictureBookBaseModel().getName() + " の\nボイスが開放されました。", "", !1, a); else if (t.contentsMaster.getConditionType1() !== R.RELEASE_CONDITION_TYPE.STAGE && t.contentsMaster.getConditionType2() !== R.RELEASE_CONDITION_TYPE.STAGE || n) h.openCommonPopupYesNo(e, this.getCurrentPictureBookBaseModel().getName() + " の\nストーリーが開放されました。\nすぐに読みますか？", "", !1, function() {
 o.getRoot().transitionAdvScene(i);
 }, null, "読む", "キャンセル"); else {
-var r = t.contentsMaster.getConditionType1() === A.RELEASE_CONDITION_TYPE.STAGE ? t.contentsMaster.getConditionValue1() : t.contentsMaster.getConditionValue2, s = C.getWorldMasterByStageId(r), c = f.getEventMainMasterByWorldId(s.getWorldId());
+var r = t.contentsMaster.getConditionType1() === R.RELEASE_CONDITION_TYPE.STAGE ? t.contentsMaster.getConditionValue1() : t.contentsMaster.getConditionValue2, s = C.getWorldMasterByStageId(r), c = f.getEventMainMasterByWorldId(s.getWorldId());
 if (!c) return;
 var l = "【" + c.getName() + "】";
 h.openCommonPopupYesNo(e, l + "イベントをクリアしたため、\n" + this.getCurrentPictureBookBaseModel().getName() + " の\nストーリーが開放されました。\nすぐに読みますか？", "", !1, function() {
@@ -135976,7 +136371,7 @@ o.getRoot().transitionAdvScene(i);
 },
 _isRoomInitializedState: function(t) {
 return _.every(t, function(t) {
-return t.getFurnitureId() === A.ROOM_INIT_FURNITURE_ID.INTERIOR || t.getFurnitureId() === A.ROOM_INIT_FURNITURE_ID.FLOOR;
+return t.getFurnitureId() === R.ROOM_INIT_FURNITURE_ID.INTERIOR || t.getFurnitureId() === R.ROOM_INIT_FURNITURE_ID.FLOOR;
 });
 },
 openFurnitureResetConfirmPopup: function(t) {
@@ -136056,7 +136451,7 @@ break;
 case P.STORY_GROUP_ROOM.ADULT:
 a = m.getFileNameStoryRoomAdultScript(e);
 o = m.getFileNameStoryRoomAdultSynopsis(e);
-r = i ? n[y.ENVIRONMENT].getAdultFlg() ? R.ADULT_TYPE.LIGHT_ADULT : R.ADULT_TYPE.LIGHT_NORMAL : n[y.ENVIRONMENT].getAdultFlg() ? R.ADULT_TYPE.ADULT : R.ADULT_TYPE.NORMAL;
+r = i ? n[y.ENVIRONMENT].getAdultFlg() ? A.ADULT_TYPE.LIGHT_ADULT : A.ADULT_TYPE.LIGHT_NORMAL : n[y.ENVIRONMENT].getAdultFlg() ? A.ADULT_TYPE.ADULT : A.ADULT_TYPE.NORMAL;
 }
 return {
 adult: r,
@@ -136067,15 +136462,15 @@ synopsisFileName: o
 _createPictureBookAdvResourceInfo: function(t, e, i, a, o) {
 var r, s, c = 0;
 switch (this.getCurrentPictureBookDetailContentInfoByStoryId(o).contentsMaster.getContentType()) {
-case A.ROOM_CONTENTS_TYPE.NORMAL_SCENARIO:
+case R.ROOM_CONTENTS_TYPE.NORMAL_SCENARIO:
 r = m.getFileNameStoryPictureBookDetailNormalScript(i, e);
 s = m.getFileNameStoryPictureBookDetailNormalSynopsis(i, e);
 break;
 
-case A.ROOM_CONTENTS_TYPE.ADULT_SCENARIO:
+case R.ROOM_CONTENTS_TYPE.ADULT_SCENARIO:
 r = m.getFileNameStoryPictureBookDetailAdultScript(i, e);
 s = m.getFileNameStoryPictureBookDetailAdultSynopsis(i, e);
-c = a ? n[y.ENVIRONMENT].getAdultFlg() ? R.ADULT_TYPE.LIGHT_ADULT : R.ADULT_TYPE.LIGHT_NORMAL : n[y.ENVIRONMENT].getAdultFlg() ? R.ADULT_TYPE.ADULT : R.ADULT_TYPE.NORMAL;
+c = a ? n[y.ENVIRONMENT].getAdultFlg() ? A.ADULT_TYPE.LIGHT_ADULT : A.ADULT_TYPE.LIGHT_NORMAL : n[y.ENVIRONMENT].getAdultFlg() ? A.ADULT_TYPE.ADULT : A.ADULT_TYPE.NORMAL;
 }
 return {
 adult: c,
@@ -136148,7 +136543,7 @@ requestSetFurniture: function(t, e) {
 var i = [ t.getFurnitureCd() ], a = [ t.getMapCategory() ], o = [ this.getCurrentPictureBookBaseModel().getCharacterGroupId() ];
 this._collectBeforeRequest(i, a, o, function() {
 n.RoomService.setFurniture(i, a, o, function() {
-var i = this.getCurrentPictureBookBaseContentsInfoMap()[A.ROOM_CONTENTS_TYPE.ROOM_SCENARIO], a = t.getFurnitureId(), n = u.getNewReleaseRoomStoryIdArray(i, a);
+var i = this.getCurrentPictureBookBaseContentsInfoMap()[R.ROOM_CONTENTS_TYPE.ROOM_SCENARIO], a = t.getFurnitureId(), n = u.getNewReleaseRoomStoryIdArray(i, a);
 if (n.length > 0) this.requestAddStory(n, function() {
 e && e();
 this.reload();
@@ -136367,7 +136762,7 @@ addCharacterQuestClearStory: function(t) {
 for (var e = [], i = 0; i < t.length; i += 1) {
 var a = s.getContentsMasterArrayByContentsGroupId(t[i].getContentsGroupId());
 a = _.filter(a, function(t) {
-return t.getConditionType1() === A.RELEASE_CONDITION_TYPE.STAGE || t.getConditionType2() === A.RELEASE_CONDITION_TYPE.STAGE;
+return t.getConditionType1() === R.RELEASE_CONDITION_TYPE.STAGE || t.getConditionType2() === R.RELEASE_CONDITION_TYPE.STAGE;
 });
 var o = _.filter(a, function(t) {
 if (g.isReleasedStory(t.getStoryId())) return !1;
@@ -136455,10 +136850,10 @@ showUI: function() {
 this._roomCharacterUIView.showUI();
 },
 convertToIdxCategory: function(t) {
-return A.IDX_CATEGORY[A.MAP_CATEGORY[t]];
+return R.IDX_CATEGORY[R.MAP_CATEGORY[t]];
 },
 convertToMapCategory: function(t) {
-return A.MAP_CATEGORY[A.IDX_CATEGORY[t]];
+return R.MAP_CATEGORY[R.IDX_CATEGORY[t]];
 },
 showHeaderTitle: function() {
 this._uiHeader.showTitle();
@@ -136510,7 +136905,7 @@ isAlterCharacter: function(t) {
 return r.getCharacterMainModelByCharacterId(t).isAlter();
 },
 existNewContentWithoutPictureBookModel: function(t) {
-return !![ A.ROOM_CONTENTS_TYPE.NORMAL_SCENARIO, A.ROOM_CONTENTS_TYPE.ADULT_SCENARIO, A.ROOM_CONTENTS_TYPE.VOICE_SCENARIO ].find(function(e) {
+return !![ R.ROOM_CONTENTS_TYPE.NORMAL_SCENARIO, R.ROOM_CONTENTS_TYPE.ADULT_SCENARIO, R.ROOM_CONTENTS_TYPE.VOICE_SCENARIO ].find(function(e) {
 return this._isNewContentType(e, t);
 }.bind(this));
 },
@@ -140734,7 +141129,7 @@ RESTClient: "RESTClient"
 SerialCodeInputPopup: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "13babXG0dtBubkGV2WNh+35", "SerialCodeInputPopup");
-var a = t("PopupBase"), n = t("CommonButton"), o = t("CommonUtils"), r = t("TimeUtils"), s = t("PopupUtils"), c = 1, l = 2, u = 3, h = 4, d = 4, p = 5;
+var a = t("PopupBase"), n = t("CommonButton"), o = t("CommonUtils"), r = t("TimeUtils"), s = t("PopupUtils"), c = 1, l = 2, u = 3, h = 4, d = 5, p = 6;
 cc.Class({
 extends: a,
 properties: {
@@ -141444,8 +141839,8 @@ var d = n[h];
 c.abiTriggerData = d;
 var p = s.abilityActionId;
 c.abilityActionId = p;
-var m = o[p];
-c.abiActionData = m.subActionList;
+var _ = o[p];
+c.abiActionData = _.subActionList;
 t[r] = c;
 }
 cc.log(t);
@@ -142733,14 +143128,14 @@ c = l.getDiffMS(n);
 var u = l.getDiffMS(a), h = l.getDiffMS(n);
 c = u < h ? u : h;
 }
-var p = l.parseMsToDay(c), m = l.parseMsToHour(c), _ = l.parseMsToMinute(c);
+var p = l.parseMsToDay(c), _ = l.parseMsToHour(c), m = l.parseMsToMinute(c);
 if (p >= 1) {
 this.dateLabel.string = p + 1;
 this.dateLabelRoot.active = !0;
-} else if (m >= 1) {
-_ -= 60 * m;
-this.timeLabel.string = "残り" + m + "時間" + _ + "分";
-} else this.timeLabel.string = "残り" + _ + "分";
+} else if (_ >= 1) {
+m -= 60 * _;
+this.timeLabel.string = "残り" + _ + "時間" + m + "分";
+} else this.timeLabel.string = "残り" + m + "分";
 this.blueTermNode.active = p >= 1;
 this.redTermNode.active = p < 1;
 }
@@ -143394,7 +143789,7 @@ TimeUtils: "TimeUtils"
 ShopItemWideThumbnail: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "10a97QEZxxBlpRz9AF1nvkE", "ShopItemWideThumbnail");
-var a = t("CommonButton"), n = t("ItemUtils"), o = t("CommonUtils"), r = t("ItemConst"), s = t("MatrixThumbnailUtils"), c = t("MemorialUtils"), l = t("ShopUtils"), u = t("ResourceUtils"), h = t("SpecialRoomUtils"), d = t("Singleton"), p = t("SingletonConst"), m = t("PopupUtils"), _ = t("StoryUtils");
+var a = t("CommonButton"), n = t("ItemUtils"), o = t("CommonUtils"), r = t("ItemConst"), s = t("MatrixThumbnailUtils"), c = t("MemorialUtils"), l = t("ShopUtils"), u = t("ResourceUtils"), h = t("SpecialRoomUtils"), d = t("Singleton"), p = t("SingletonConst"), _ = t("PopupUtils"), m = t("StoryUtils");
 cc.Class({
 extends: cc.Component,
 properties: {
@@ -143461,7 +143856,7 @@ case r.ITEM_TYPE.FURNITURE:
 if (d[p.ENVIRONMENT].getAdultFlg()) {
 var c = t.getFurnitureStorySampleMastersByItemId(e.itemId);
 if (c) {
-var l = _.createStoryGachaMasterMap()[c.getStoryId()];
+var l = m.createStoryGachaMasterMap()[c.getStoryId()];
 if (l) {
 this.infoBtnNode.active = !0;
 this.infoBtn.setTapEvent(this._openFurnitureStorySamplePopup.bind(this, t, l));
@@ -143489,7 +143884,7 @@ _openGachaTicketPopup: function(t) {
 this._root.openGachaTicketPopup(t);
 },
 _openFurnitureStorySamplePopup: function(t, e) {
-m.openCommonPopupYesNo("ストーリー再生確認", "サンプルストーリーを再生しますか？", "", !1, function() {
+_.openCommonPopupYesNo("ストーリー再生確認", "サンプルストーリーを再生しますか？", "", !1, function() {
 t.transitionAdvScene(e);
 }, null, "OK", "キャンセル");
 },
@@ -144361,7 +144756,7 @@ a(n, t);
 e.content.addChild(n);
 }
 function T(t, e, i, a, n, o, r) {
-if (A(t.shopId) && 0 !== i.content.childrenCount) {
+if (R(t.shopId) && 0 !== i.content.childrenCount) {
 var s = cc.instantiate(n.node).getComponent(cc.Label);
 s.node.active = !0;
 s.string = "________________________________________";
@@ -144373,7 +144768,7 @@ c.string = t.name;
 i.content.addChild(c.node);
 S(t, i, n);
 }
-R(t) && (n.string = "当パックは下記からランダムに一つアイテムを獲得できます。");
+A(t) && (n.string = "当パックは下記からランダムに一つアイテムを獲得できます。");
 for (var l = 0; l < e.length; l += 1) u(e[l], i, a, n, o, r);
 }
 function S(t, e, i) {
@@ -144385,11 +144780,11 @@ o.string = l.HEAD + n.unique + l.TAIL;
 e.content.addChild(o.node);
 }
 }
-function R(t) {
+function A(t) {
 var e = a.getUniqSetItemCount(t);
 return e.all !== e.unique && n.getItemSetMasterArrayBySetItemId(t.itemId)[0].getItemType() === c.ITEM_TYPE.EQUIPMENT;
 }
-function A(t) {
+function R(t) {
 var e = _.find(s.dao.ShopMainMasters, function(e) {
 return e.getShopId() === t;
 });
@@ -144521,7 +144916,7 @@ Singleton: "Singleton"
 ShopRoot: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "e447eR713xBjrjnz2Z2H7Xh", "ShopRoot");
-var a = t("OutGameRootBase"), n = t("Singleton"), o = t("LocalDataConst"), r = t("PopupUtils"), s = t("ShopUtils"), c = t("TimeUtils"), l = t("ItemUtils"), u = t("ItemConst"), h = t("ViewUtils"), d = t("EquipmentUtils"), p = t("CharacterUtils"), m = t("ExtensionAdvUtils"), g = t("ResourceUtils"), f = t("CharacterConst"), E = t("GachaConst"), C = t("ResourceConst"), T = t("GameConst"), S = t("SingletonConst"), R = t("ShopViewSetting");
+var a = t("OutGameRootBase"), n = t("Singleton"), o = t("LocalDataConst"), r = t("PopupUtils"), s = t("ShopUtils"), c = t("TimeUtils"), l = t("ItemUtils"), u = t("ItemConst"), h = t("ViewUtils"), d = t("EquipmentUtils"), p = t("CharacterUtils"), m = t("ExtensionAdvUtils"), g = t("ResourceUtils"), f = t("CharacterConst"), E = t("GachaConst"), C = t("ResourceConst"), T = t("GameConst"), S = t("SingletonConst"), A = t("ShopViewSetting");
 cc.Class({
 extends: a,
 properties: {
@@ -144572,7 +144967,7 @@ this._addBand();
 this._setTapEffect();
 },
 callSceneTargetListener: function(t) {
-this.callSceneTargetListenerBase(t, R.SHOP_SETTING);
+this.callSceneTargetListenerBase(t, A.SHOP_SETTING);
 },
 reload: function() {
 this._shopInfoArray = s.getShopInfoArray();
@@ -145113,10 +145508,10 @@ ShopSelectTabView: "ShopSelectTabView"
 ShopSelectTabView: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "708eeXaM+5LaoQM1RQ0SrRR", "ShopSelectTabView");
-var a = t("VariableTabViewBase"), n = t("NoticeBadgeCheckUtils"), o = t("ViewUtils"), r = t("UserUtils"), s = t("CommonUtils"), c = t("ShopItemListViewBase"), l = t("CommonScrollView"), u = t("ItemConst"), h = t("UserPrefConst"), d = t("Singleton"), p = 3, m = {
+var a = t("VariableTabViewBase"), n = t("NoticeBadgeCheckUtils"), o = t("ViewUtils"), r = t("UserUtils"), s = t("CommonUtils"), c = t("ShopItemListViewBase"), l = t("CommonScrollView"), u = t("ItemConst"), h = t("UserPrefConst"), d = t("Singleton"), p = 3, _ = {
 POSITION: cc.v2(57, 18),
 SCALE: cc.v2(1, 1)
-}, _ = {
+}, m = {
 POSITION: cc.v2(70, 30),
 SCALE: cc.v2(.7, .7)
 };
@@ -145146,6 +145541,11 @@ this._initShopItemActiveListViewArray(t);
 var n = this._createTabButtonArray(t.getFilteredShopInfoArrayBySelectedSideGroup());
 this.initVariableTabViewBase(t, n);
 this._setCurrentTab(i);
+this.scheduleOnce(function() {
+var t = this.tabsNode.parent.getComponent(cc.ScrollView), e = new cc.Vec2(0, 0), a = 150 + 140 * (i - 1);
+a > t.node.width / 2 && (e.x = a - (t.node.width / 2 - 70));
+t.scrollToOffset(e, 0);
+}.bind(this));
 this._activateTab(this.getCurrentTab() < 0 ? 0 : this.getCurrentTab());
 },
 _initShopItemActiveListViewArray: function(t) {
@@ -145182,8 +145582,8 @@ e.push(n);
 if (t[a].shopMainMaster.getCategory() === u.SHOP_CATEGORY.BOX && i) {
 var o = cc.instantiate(this.noticeIconPrefab);
 n.node.addChild(o);
-o.position = _.POSITION;
-o.scale = _.SCALE;
+o.position = m.POSITION;
+o.scale = m.SCALE;
 }
 this.setTabBtn(n, a);
 this._setNoticeBadge(n.node, t[a]);
@@ -145193,7 +145593,7 @@ return e;
 _setNoticeBadge: function(t, e) {
 switch (e.shopMainMaster.getCategory()) {
 case p:
-n.hasNewShopItem() && o.addNoticeBadge(t, m.POSITION, m.SCALE);
+n.hasNewShopItem() && o.addNoticeBadge(t, _.POSITION, _.SCALE);
 }
 },
 _allRedrawSideBannerThumbnail: function() {
@@ -145639,8 +146039,8 @@ return e;
 function T(t) {
 var e = [];
 e.push(S(t.getShopId(), t.getListId(), t.getItemType(), t.getItemId(), t.getCount()));
-t.getNormalBonus() > 0 && e.push(R(r.ITEM_TYPE.FREE_GEM, r.GEM_ITEM_ID.FREE, t.getNormalBonus(), t.getName()));
-t.getFirstBonus() > 0 && e.push(A(r.ITEM_TYPE.FREE_GEM, r.GEM_ITEM_ID.FREE, t.getNormalBonus(), t.getName()));
+t.getNormalBonus() > 0 && e.push(A(r.ITEM_TYPE.FREE_GEM, r.GEM_ITEM_ID.FREE, t.getNormalBonus(), t.getName()));
+t.getFirstBonus() > 0 && e.push(R(r.ITEM_TYPE.FREE_GEM, r.GEM_ITEM_ID.FREE, t.getNormalBonus(), t.getName()));
 return _.compact(e);
 }
 function S(t, e, i, a, n) {
@@ -145671,7 +146071,7 @@ o = y(t, e, i, a, n, void 0);
 }
 return o;
 }
-function R(t, e, i, n) {
+function A(t, e, i, n) {
 var o = _.find(a.dao.ItemMainMasters, function(t) {
 return t.getItemId() === e;
 });
@@ -145683,7 +146083,7 @@ text: n + "のおまけです。",
 count: i
 };
 }
-function A(t, e, i, n) {
+function R(t, e, i, n) {
 var o = _.find(a.dao.ItemMainMasters, function(t) {
 return t.getItemId() === e;
 });
@@ -145907,8 +146307,8 @@ return y(t, e, i, a, n, o);
 getShopOrderPackItemCompleteInfoArray: function(t, e) {
 var i = [];
 i.push(S(t.getShopId(), t.getListId(), t.getItemType(), t.getItemId(), t.getCount()));
-t.getNormalBonus() > 0 && i.push(R(r.ITEM_TYPE.FREE_GEM, r.GEM_ITEM_ID.FREE, t.getNormalBonus(), t.getName()));
-t.getFirstBonus() > 0 && i.push(A(r.ITEM_TYPE.FREE_GEM, r.GEM_ITEM_ID.FREE, t.getNormalBonus(), t.getName()));
+t.getNormalBonus() > 0 && i.push(A(r.ITEM_TYPE.FREE_GEM, r.GEM_ITEM_ID.FREE, t.getNormalBonus(), t.getName()));
+t.getFirstBonus() > 0 && i.push(R(r.ITEM_TYPE.FREE_GEM, r.GEM_ITEM_ID.FREE, t.getNormalBonus(), t.getName()));
 _.forEach(e, function(t) {
 Array.prototype.push.apply(i, S(t.getShopOrderPackMaster().getShopId(), t.getShopOrderPackMaster().getListId(), t.getShopOrderPackMaster().getItemType(), t.getShopOrderPackMaster().getItemId(), t.getShopOrderPackMaster().getCount()));
 i.push(S(t.getShopOrderPackMaster().getShopId(), t.getShopOrderPackMaster().getListId(), t.getShopOrderPackMaster().getItemType(), t.getShopOrderPackMaster().getItemId(), t.getShopOrderPackMaster().getCount()));
@@ -145917,8 +146317,8 @@ return _.compact(i);
 },
 getShopOrderPackDetailInfo: function(t) {
 var e, i, a = S(t.getShopId(), t.getListId(), t.getItemType(), t.getItemId(), t.getCount());
-t.getNormalBonus() > 0 && (e = R(r.ITEM_TYPE.FREE_GEM, r.GEM_ITEM_ID.FREE, t.getNormalBonus(), t.getName()));
-t.getFirstBonus() > 0 && (i = A(r.ITEM_TYPE.FREE_GEM, r.GEM_ITEM_ID.FREE, t.getNormalBonus(), t.getName()));
+t.getNormalBonus() > 0 && (e = A(r.ITEM_TYPE.FREE_GEM, r.GEM_ITEM_ID.FREE, t.getNormalBonus(), t.getName()));
+t.getFirstBonus() > 0 && (i = R(r.ITEM_TYPE.FREE_GEM, r.GEM_ITEM_ID.FREE, t.getNormalBonus(), t.getName()));
 var n = {};
 _.forEach(t.getShopOrderPackMasterArray(), function(t) {
 n[t.getBoxNo()] || (n[t.getBoxNo()] = []);
@@ -146655,9 +147055,9 @@ break;
 default:
 f = d;
 }
-var R = c.getTargetList(e.getTargetType(), e, p, h, f);
-for (var A in R) {
-var M = R[A], b = new o(), I = new Map(), P = 1e3 * m.getSkillId() + e.getIndex();
+var A = c.getTargetList(e.getTargetType(), e, p, h, f);
+for (var R in A) {
+var M = A[R], b = new o(), I = new Map(), P = 1e3 * m.getSkillId() + e.getIndex();
 u.excuteSubAction(b, e, p, M, P, n.BuffClass.SKILL);
 I.effectQueue = b;
 g.addAction(new s(I, u.playEffectqueue.bind(u)));
@@ -148678,7 +149078,7 @@ SingletonConst: "SingletonConst"
 SpecialRoomCommandTypeList: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "3167eLZ3hZIT7PLqIIyO4o4", "SpecialRoomCommandTypeList");
-var a = t("CommandSpecialRoomMessage"), n = t("CommandWindowUI"), o = t("CommandSpecialRoomEvent"), r = t("CommandSpecialRoomEventOff"), s = t("CommandFadeInBlack"), c = t("CommandFadeOutBlack"), l = t("CommandFadeInWhite"), u = t("CommandFadeOutWhite"), h = t("CommandSlideInBlack"), d = t("CommandSlideOutBlack"), p = t("CommandPlayBgm"), m = t("CommandStopBgm"), _ = t("CommandPlaySe"), g = t("CommandPlayVoice"), f = t("CommandAnimation"), E = t("CommandShake"), C = t("CommandFlash"), T = t("CommandBgOff"), S = t("CommandSpine"), R = t("CommandSpineOff"), A = t("CommandSprite"), M = t("CommandSpriteAtlas"), b = t("CommandSpriteOff"), I = t("CommandStopSe"), P = t("CommandStopVoice"), y = t("CommandPlayMovie"), v = t("CommandPlayMovieOff"), N = t("CommandClickWait"), L = t("CommandWait"), B = t("CommandEndWait"), w = t("CommandSelect"), D = t("CommandIf"), U = t("CommandElseIf"), F = t("CommandEndIf"), O = t("CommandVal"), k = t("CommandImageConfig"), x = t("CommandMask"), V = t("CommandSkip");
+var a = t("CommandSpecialRoomMessage"), n = t("CommandWindowUI"), o = t("CommandSpecialRoomEvent"), r = t("CommandSpecialRoomEventOff"), s = t("CommandFadeInBlack"), c = t("CommandFadeOutBlack"), l = t("CommandFadeInWhite"), u = t("CommandFadeOutWhite"), h = t("CommandSlideInBlack"), d = t("CommandSlideOutBlack"), p = t("CommandPlayBgm"), _ = t("CommandStopBgm"), m = t("CommandPlaySe"), g = t("CommandPlayVoice"), f = t("CommandAnimation"), E = t("CommandShake"), C = t("CommandFlash"), T = t("CommandBgOff"), S = t("CommandSpine"), A = t("CommandSpineOff"), R = t("CommandSprite"), M = t("CommandSpriteAtlas"), b = t("CommandSpriteOff"), I = t("CommandStopSe"), P = t("CommandStopVoice"), y = t("CommandPlayMovie"), v = t("CommandPlayMovieOff"), N = t("CommandClickWait"), L = t("CommandWait"), B = t("CommandEndWait"), w = t("CommandSelect"), D = t("CommandIf"), U = t("CommandElseIf"), F = t("CommandEndIf"), O = t("CommandVal"), k = t("CommandImageConfig"), x = t("CommandMask"), V = t("CommandSkip");
 e.exports = {
 msg: a,
 msgwin: n,
@@ -148691,8 +149091,8 @@ fadeoutwhite: u,
 slideinblack: h,
 slideoutblack: d,
 playbgm: p,
-stopbgm: m,
-playse: _,
+stopbgm: _,
+playse: m,
 playvoice: g,
 anm: f,
 shake: E,
@@ -148701,8 +149101,8 @@ clickwait: N,
 endwait: B,
 bgoff: T,
 spine: S,
-spineoff: R,
-sprite: A,
+spineoff: A,
+sprite: R,
 spriteatlas: M,
 spriteoff: b,
 stopse: I,
@@ -149298,16 +149698,16 @@ var l = s.value;
 i = t.getComponentsInChildren(l);
 var u = !0, h = !1, d = void 0;
 try {
-for (var p, m = i[Symbol.iterator](); !(u = (p = m.next()).done); u = !0) {
-var _ = p.value;
-if (_.node.name === e) return _.node;
+for (var p, _ = i[Symbol.iterator](); !(u = (p = _.next()).done); u = !0) {
+var m = p.value;
+if (m.node.name === e) return m.node;
 }
 } catch (t) {
 h = !0;
 d = t;
 } finally {
 try {
-!u && m.return && m.return();
+!u && _.return && _.return();
 } finally {
 if (h) throw d;
 }
@@ -149985,12 +150385,12 @@ _getPlayActionData: function(t, e) {
 var i = this._root.getCurrentSpecialRoomId(), a = o.getSpecialRoomConditionalMasterArrayByDayTime(i), r = o.getSpecialRoomActionMasterArray(i), s = null, c = [], l = !0, u = !1, h = void 0;
 try {
 for (var d, p = a[Symbol.iterator](); !(l = (d = p.next()).done); l = !0) {
-var m = d.value, _ = !0, g = !1, f = void 0;
+var _ = d.value, m = !0, g = !1, f = void 0;
 try {
-for (var E, C = r[Symbol.iterator](); !(_ = (E = C.next()).done); _ = !0) {
+for (var E, C = r[Symbol.iterator](); !(m = (E = C.next()).done); m = !0) {
 var T = E.value;
-if (m.getActionId() === T.getActionId() && T.getPlayType() === t && ("" === T.getTapPoint() && null === e || T.getTapPoint() === e)) {
-if (this._isFirstVoice && "00" !== m.getDay()) {
+if (_.getActionId() === T.getActionId() && T.getPlayType() === t && ("" === T.getTapPoint() && null === e || T.getTapPoint() === e)) {
+if (this._isFirstVoice && "00" !== _.getDay()) {
 s = {
 textId: T.getTextId(),
 isAdv: T.getIsAdv()
@@ -150008,7 +150408,7 @@ g = !0;
 f = t;
 } finally {
 try {
-!_ && C.return && C.return();
+!m && C.return && C.return();
 } finally {
 if (g) throw f;
 }
@@ -150055,15 +150455,15 @@ this._currentCharacterSkeleton = e;
 var n = [], r = !0, s = !1, c = void 0;
 try {
 for (var l, u = a[Symbol.iterator](); !(r = (l = u.next()).done); r = !0) {
-var h = l.value, d = h.getBoneName(), p = this._currentCharacterSkeleton.findBone(d), m = cc.instantiate(this.partsTapBtnPrefab);
-e.node.addChild(m);
-for (var _ = h.getSlotName(), g = this._currentCharacterSkeleton.findSlot(_), f = 0, E = g.bone.data.parent; E; ) {
+var h = l.value, d = h.getBoneName(), p = this._currentCharacterSkeleton.findBone(d), _ = cc.instantiate(this.partsTapBtnPrefab);
+e.node.addChild(_);
+for (var m = h.getSlotName(), g = this._currentCharacterSkeleton.findSlot(m), f = 0, E = g.bone.data.parent; E; ) {
 f += E.rotation;
 E = E.parent;
 }
 f += g.bone.data.rotation;
 n.push({
-node: m,
+node: _,
 bone: p,
 slot: g,
 worldRotation: f
@@ -150073,15 +150473,15 @@ if (cc.sys.isNative && cc.sys.os === cc.sys.OS_ANDROID) {
 var C = g.getAttachment();
 if (C) {
 var T = C.width, S = C.height;
-m.width = T;
-m.height = S;
-} else cc.warn("setCharacterTapEvent error : " + d + " : " + _);
+_.width = T;
+_.height = S;
+} else cc.warn("setCharacterTapEvent error : " + d + " : " + m);
 } else if (g.attachment && g.attachment.region) {
-var R = g.attachment.region.originalWidth, A = g.attachment.region.originalHeight;
-m.width = R;
-m.height = A;
-} else cc.warn("setCharacterTapEvent error : " + d + " : " + _);
-m.getComponent("CommonButton").setTapEvent(this._onTapPartsTapBtn.bind(this, h.getTapPoint()));
+var A = g.attachment.region.originalWidth, R = g.attachment.region.originalHeight;
+_.width = A;
+_.height = R;
+} else cc.warn("setCharacterTapEvent error : " + d + " : " + m);
+_.getComponent("CommonButton").setTapEvent(this._onTapPartsTapBtn.bind(this, h.getTapPoint()));
 }
 } catch (t) {
 s = !0;
@@ -150630,31 +151030,31 @@ init: function(t, e) {
 var i = this, n = a.RM.resourceList, o = e.get("damageActionArr");
 this.hitEffName = e.get("hitEffName");
 this.hitEffectAniName = e.get("hitEffectAniName");
-var r = e.get("battleUnit"), s = e.get("selfEffectNode"), c = e.get("targetEffectNodeList"), l = e.get("main_spine"), u = e.get("onEndDestroy"), h = e.get("aniName"), d = l.node, p = e.get("parentNode"), m = [], _ = [], g = [], f = !1, E = a.GM.soundManager, C = !1, T = a.GM.cameraController, S = !1;
+var r = e.get("battleUnit"), s = e.get("selfEffectNode"), c = e.get("targetEffectNodeList"), l = e.get("main_spine"), u = e.get("onEndDestroy"), h = e.get("aniName"), d = l.node, p = e.get("parentNode"), _ = [], m = [], g = [], f = !1, E = a.GM.soundManager, C = !1, T = a.GM.cameraController, S = !1;
 E && (E.curplay_skillSE_list = []);
-for (var R = 0; R < 10; R++) {
-var A = new cc.Node();
-A.parent = p;
-A.setPosition(cc.v2(0, 0));
-var M = 1 * R;
-A.zIndex = M;
-m[9 - R] = A;
+for (var A = 0; A < 10; A++) {
+var R = new cc.Node();
+R.parent = p;
+R.setPosition(cc.v2(0, 0));
+var M = 1 * A;
+R.zIndex = M;
+_[9 - A] = R;
 }
 var b = function() {
 t();
 if (u) {
 d.destroy();
-for (var e in m) {
-m[e].destroy();
+for (var e in _) {
+_[e].destroy();
 }
-_ = [];
+m = [];
 i.node.destroy();
 } else {
 i.scheduleOnce(function() {
-for (var t in m) {
-m[t].destroy();
+for (var t in _) {
+_[t].destroy();
 }
-_ = [];
+m = [];
 i.node.destroy();
 }.bind(i), .2);
 }
@@ -150670,13 +151070,13 @@ S || b();
 l.setEventListener(function(a, u) {
 var h = a.animation ? a.animation.name : "";
 cc.log("[track %s][animation %s] event: %s, %s, %s, %s", a.trackIndex, h, u.data.name, u.intValue, u.floatValue, u.stringValue);
-var d = u.data.name.split(","), E = d[0], T = d.length >= 2 ? d[1] : 1, R = u.stringValue ? u.stringValue.split(",") : [], A = R[0], M = R.length >= 2 ? R[1] : null, b = R.length >= 3 ? R[2] - 1 : null, I = R.length >= 4 ? R[3] : null, P = R.length >= 5 ? R[4] : null, y = [];
-if ("spine" === A) f = i._playCommandSpine(E, T, r, _, b, m, y, n, P, I, o, f); else if ("spine_modify" === A) i._playCommandSpineModify(E, T, _, b, m, y, P, I); else if ("spine_off" === A) i._playCommandSpineOff(E, T, _); else if ("spine_on_target" === A) i._playCommandSpineOnTarget(E, T, r, b, m, y, n, P, I, o, f, c); else if ("particle" === A) i._playCommandParticle(E, r, b, m, y, n); else if ("particle_off" === A) i._playCommandParticleOff(E, T, _); else if ("particle_stop" === A) i._playCommandParticleStop(E, T, _); else if ("particle_resume" === A) i._playCommandParticleResume(E, T, _); else if ("spine_shader" === A) i._playCommandSpineShader(E, T, _, g, R); else if (0 === E.indexOf("gr_se_") || 0 === E.indexOf("se_")) i._playCommandSe(E, r, n); else if (0 === E.indexOf("vo_")) i._playCommandVoice(E, r, n); else if ("camera_move" === A) C = i._playCommandCameraMove(e, M, c, s, C); else if ("camera_zoom" === A) C = i._playCommandCameraZoom(); else if ("camera_restore" === A) C = i._playCommandCameraRestore(); else if ("eventkey" === A) {
+var d = u.data.name.split(","), E = d[0], T = d.length >= 2 ? d[1] : 1, A = u.stringValue ? u.stringValue.split(",") : [], R = A[0], M = A.length >= 2 ? A[1] : null, b = A.length >= 3 ? A[2] - 1 : null, I = A.length >= 4 ? A[3] : null, P = A.length >= 5 ? A[4] : null, y = [];
+if ("spine" === R) f = i._playCommandSpine(E, T, r, m, b, _, y, n, P, I, o, f); else if ("spine_modify" === R) i._playCommandSpineModify(E, T, m, b, _, y, P, I); else if ("spine_off" === R) i._playCommandSpineOff(E, T, m); else if ("spine_on_target" === R) i._playCommandSpineOnTarget(E, T, r, b, _, y, n, P, I, o, f, c); else if ("particle" === R) i._playCommandParticle(E, r, b, _, y, n); else if ("particle_off" === R) i._playCommandParticleOff(E, T, m); else if ("particle_stop" === R) i._playCommandParticleStop(E, T, m); else if ("particle_resume" === R) i._playCommandParticleResume(E, T, m); else if ("spine_shader" === R) i._playCommandSpineShader(E, T, m, g, A); else if (0 === E.indexOf("gr_se_") || 0 === E.indexOf("se_")) i._playCommandSe(E, r, n); else if (0 === E.indexOf("vo_")) i._playCommandVoice(E, r, n); else if ("camera_move" === R) C = i._playCommandCameraMove(e, M, c, s, C); else if ("camera_zoom" === R) C = i._playCommandCameraZoom(); else if ("camera_restore" === R) C = i._playCommandCameraRestore(); else if ("eventkey" === R) {
 S = !0;
 i._playCommandEventKey(l, E, t, r, p, i.hitEffName, i.hitEffectAniName, o, n);
 } else cc.warn("msg error : " + E + "," + u.stringValue);
 if (y && M) {
-var v = M.split(":"), N = v[0], L = R.length >= 2 ? Number(v[1]) : 0, B = R.length >= 3 ? Number(v[2]) : 0;
+var v = M.split(":"), N = v[0], L = A.length >= 2 ? Number(v[1]) : 0, B = A.length >= 3 ? Number(v[2]) : 0;
 for (var w in y) {
 var D = y[w], U = D.getPosition();
 "self" === N ? D.parent = l.node : "pos" === N && (U = cc.v2(-640, -360));
@@ -150687,54 +151087,54 @@ D.setPosition(U);
 });
 l.setAnimation(0, h, !1);
 },
-_playCommandSpine: function(t, e, i, n, r, s, c, u, h, d, p, m) {
-var _, g = t + e, f = o.getRefName(i.getId(), t);
+_playCommandSpine: function(t, e, i, n, r, s, c, u, h, d, p, _) {
+var m, g = t + e, f = o.getRefName(i.getId(), t);
 if (null != n[g]) {
 var E = n[g];
-_ = E.getComponent(sp.Skeleton);
+m = E.getComponent(sp.Skeleton);
 E.parent !== s[r] && (E.parent = s[r]);
-!1 === _.node.active && (_.node.active = !0);
+!1 === m.node.active && (m.node.active = !0);
 c.push(E);
 } else if (null != u[f]) {
 var C = new cc.Node();
-(_ = C.addComponent(sp.Skeleton)).skeletonData = u[f];
-_.timeScale = a.cur_GameSpeed;
+(m = C.addComponent(sp.Skeleton)).skeletonData = u[f];
+m.timeScale = a.cur_GameSpeed;
 C.parent = s[r];
 C.setPosition(cc.v2(0, 0));
 n[g] = C;
 c.push(C);
-l.instance.storeRes(_.skeletonData, sp.SkeletonData);
+l.instance.storeRes(m.skeletonData, sp.SkeletonData);
 } else cc.log("not exist?!?!");
 var T = h;
 "" === h && (T = "animation");
-if (_ && "loop" === d) {
-_.loop = !0;
-_.setCompleteListener(null);
+if (m && "loop" === d) {
+m.loop = !0;
+m.setCompleteListener(null);
 } else {
-_.loop = !1;
-_.setCompleteListener(function(t, e) {
-_.node.active = !1;
+m.loop = !1;
+m.setCompleteListener(function(t, e) {
+m.node.active = !1;
 });
 }
-m = this.judgeHitEffectDamage(i, _, p, t, T, m);
-_.setAnimation(0, T, !1);
-return m;
+_ = this.judgeHitEffectDamage(i, m, p, t, T, _);
+m.setAnimation(0, T, !1);
+return _;
 },
-_playCommandSpineOnTarget: function(t, e, i, n, r, s, c, u, h, d, p, m) {
-var _ = o.getRefName(i.getId(), t), g = null;
-if (null != c[_]) for (var f in m) {
-var E = m[f], C = r[n], T = new cc.Node();
+_playCommandSpineOnTarget: function(t, e, i, n, r, s, c, u, h, d, p, _) {
+var m = o.getRefName(i.getId(), t), g = null;
+if (null != c[m]) for (var f in _) {
+var E = _[f], C = r[n], T = new cc.Node();
 g = T.addComponent(sp.Skeleton);
 T.parent = C;
-g.skeletonData = c[_];
+g.skeletonData = c[m];
 g.timeScale = a.cur_GameSpeed;
 l.instance.storeRes(g.skeletonData, sp.SkeletonData);
 T.setPosition(cc.v2(0, 0));
 s.push(T);
-var S = E.convertToWorldSpace(E.getAnchorPoint()), R = C.convertToNodeSpace(S);
-T.setPosition(R);
-var A = u;
-"" === u && (A = "animation");
+var S = E.convertToWorldSpace(E.getAnchorPoint()), A = C.convertToNodeSpace(S);
+T.setPosition(A);
+var R = u;
+"" === u && (R = "animation");
 if ("loop" === h) {
 g.loop = !0;
 g.setCompleteListener(null);
@@ -150744,7 +151144,7 @@ g.setCompleteListener(function(t, e) {
 this.node.active = !1;
 }.bind(g));
 }
-(p = this.judgeHitEffectDamage(i, g, d, t, A, p)) && g.setAnimation(0, A, !1);
+(p = this.judgeHitEffectDamage(i, g, d, t, R, p)) && g.setAnimation(0, R, !1);
 }
 return p;
 },
@@ -150789,14 +151189,14 @@ c = null != o[l] ? o[l] : u.get_blur_program();
 c = u.apply_blur_simple(s, c, d);
 o[l] = c;
 } else if ("blur_timer" === h[0]) {
-var p = Number(h[1]), m = Number(h[2]), _ = 0, g = Number(h[3]);
+var p = Number(h[1]), _ = Number(h[2]), m = 0, g = Number(h[3]);
 c = null != o[l] ? o[l] : u.get_blur_program();
 var f = function(t) {
-_ += t * a.cur_GameSpeed;
-var e = n.lerp(p, m, _ / g);
+m += t * a.cur_GameSpeed;
+var e = n.lerp(p, _, m / g);
 c = u.apply_blur_simple(s, c, e);
-if (_ >= g) {
-c = u.apply_blur_simple(s, c, m);
+if (m >= g) {
+c = u.apply_blur_simple(s, c, _);
 o[l] = c;
 var i = this.updateCallbacks.indexOf(f);
 this.updateCallbacks.splice(i, 1);
@@ -150869,21 +151269,21 @@ _playCommandEventKey: function(t, e, i, n, r, s, c, h, d) {
 t.setCompleteListener(null);
 var p = o.getRefName(n.getId(), e);
 if (null != d[p]) {
-var m = new cc.Node(), _ = m.addComponent(sp.Skeleton);
-_.skeletonData = d[p];
-_.timeScale = a.cur_GameSpeed;
-m.parent = r;
-l.instance.storeRes(_.skeletonData, sp.SkeletonData);
+var _ = new cc.Node(), m = _.addComponent(sp.Skeleton);
+m.skeletonData = d[p];
+m.timeScale = a.cur_GameSpeed;
+_.parent = r;
+l.instance.storeRes(m.skeletonData, sp.SkeletonData);
 var g = new Map();
 g.set("battleUnit", n);
 g.set("parentNode", r);
 g.set("aniName", "animation");
 g.set("onEndDestroy", !0);
-g.set("main_spine", _);
+g.set("main_spine", m);
 g.set("hitEffName", s);
 g.set("hitEffectAniName", c);
 g.set("damageActionArr", h);
-var f = new cc.Node(), E = m.addComponent(u);
+var f = new cc.Node(), E = _.addComponent(u);
 f.parent = r;
 E.init(i, g);
 } else {
@@ -151128,8 +151528,8 @@ t("LocalDataConst")), u = (t("SoundManager"), t("ApiConstants")), h = (t("Common
 t("Async")), d = t("SingletonConst"), p = (t("ApplicationServiceManager"), t("PopupUtils")), m = (t("QuestRoot"), 
 t("SceneConst"), t("TutorialConst")), g = t("EventUtils"), f = t("EventQuestConst"), E = t("ErrorCode"), C = (t("FileLoaderManager"), 
 t("GenerateMd5")), T = (t("EventQuestRoot"), t("QuestConst"), t("QuestUtils"), t("QuestConditionUtils"), 
-t("UserUtils")), S = (t("MemorialConst"), t("CharacterConst")), R = (t("BattleFunction"), 
-t("DownManifestManager")), A = t("ResLoader");
+t("UserUtils")), S = (t("MemorialConst"), t("CharacterConst")), A = (t("BattleFunction"), 
+t("DownManifestManager")), R = t("ResLoader");
 cc.Class({
 extends: a,
 ctor: function() {},
@@ -151389,7 +151789,7 @@ this.requestURLCount -= 1;
 return t();
 }
 var e = this;
-R.instance.loadDownLoadMainfest(function(i) {
+A.instance.loadDownLoadMainfest(function(i) {
 if (null == i) {
 e.requestURLCount -= 1;
 t();
@@ -151489,7 +151889,7 @@ requestStaticRes: function(t, e) {
 if (!n.staticRes[t]) {
 this._resourceRemainLoadCount += 1;
 var i = this;
-A.loader.loadRes(t, e, function(e, a) {
+R.loader.loadRes(t, e, function(e, a) {
 i._resourceRemainLoadCount -= 1;
 if (null === e) {
 n.staticRes[t] = a;
@@ -154271,10 +154671,10 @@ storyInfoArray: [],
 userStageModelMap: {},
 releaseStoryCount: 0
 });
-var m = n[r].getStoryId();
-a[p][d].storyInfoArray.push(g(n[r], e[m], i[l]));
+var _ = n[r].getStoryId();
+a[p][d].storyInfoArray.push(g(n[r], e[_], i[l]));
 i[l] && (a[p][d].userStageModelMap[l] = i[l]);
-e[m] && (a[p][d].releaseStoryCount += 1);
+e[_] && (a[p][d].releaseStoryCount += 1);
 }
 return a;
 },
@@ -155079,17 +155479,17 @@ return ("0000000000" + t).slice(-e);
 function S() {
 return n.localData[o.NOW_DATETIME].weekday();
 }
-function R() {
+function A() {
 return n.localData[o.NOW_DATETIME].valueOf();
 }
-function A(t) {
+function R(t) {
 return t.getFullYear() + ("0" + (1 + t.getMonth())).slice(-2) + ("0" + t.getDate()).slice(-2) + ("0" + t.getHours()).slice(-2) + ("0" + t.getMinutes()).slice(-2) + ("0" + t.getSeconds()).slice(-2);
 }
 function M(t, e) {
 e = e || 1;
 var i = u(t), a = new Date(i.year, i.month - 1, i.date, i.hour, i.minute, i.second);
 a.setSeconds(a.getSeconds() + e);
-return A(a);
+return R(a);
 }
 e.exports = {
 createMoment: r,
@@ -155170,9 +155570,9 @@ totalHour: n,
 totalMinute: a
 };
 },
-getNowCountMS: R,
+getNowCountMS: A,
 getNowCountSeconds: function() {
-return R() / 1e3;
+return A() / 1e3;
 },
 isRangeOfDate: function(t, e) {
 return (!t || g(t, !0) <= 0) && (!e || g(e, !0) >= 0);
@@ -155190,7 +155590,7 @@ return parseInt(t) === i;
 addMinute: function(t, e) {
 var i = u(t), a = new Date(i.year, i.month - 1, i.date, i.hour, i.minute, i.second);
 a.setMinutes(a.getMinutes() + e);
-return A(a);
+return R(a);
 },
 addSecond: M,
 getLastDay: function(t, e) {
@@ -155271,7 +155671,7 @@ SingletonConst: "SingletonConst"
 TitleRoot: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "43a5fFLBeRLuIRWNbF5knCR", "TitleRoot");
-var a = t("Async"), n = t("StartRoot"), o = t("CommonButton"), r = t("SceneConst"), s = t("Singleton"), c = t("SingletonConst"), l = t("GameConst"), u = t("ViewUtils"), h = t("ResourceUtils"), d = t("TutorialUtils"), p = t("PopupUtils"), m = t("MemoryManager"), g = t("CharacterConst"), f = t("PictureBookUtils"), E = t("StaticResourceConst"), C = t("LocalDataConst"), T = t("UserPrefConst"), S = t("CommonUtils"), R = t("ResLoader"), A = (t("MovieController"), 
+var a = t("Async"), n = t("StartRoot"), o = t("CommonButton"), r = t("SceneConst"), s = t("Singleton"), c = t("SingletonConst"), l = t("GameConst"), u = t("ViewUtils"), h = t("ResourceUtils"), d = t("TutorialUtils"), p = t("PopupUtils"), m = t("MemoryManager"), g = t("CharacterConst"), f = t("PictureBookUtils"), E = t("StaticResourceConst"), C = t("LocalDataConst"), T = t("UserPrefConst"), S = t("CommonUtils"), A = t("ResLoader"), R = (t("MovieController"), 
 t("DownManifestManager")), M = t("FileLoaderConsts"), b = 0, I = 1;
 cc.Class({
 extends: n,
@@ -155381,7 +155781,7 @@ this.requestURLCount -= 1;
 t();
 },
 _loadPaymentWaitLoading: function(t) {
-R.loader.loadRes(E.LOADING_PAYMENT_WAIT_PREFAB_PATH, cc.Prefab, function(e, i) {
+A.loader.loadRes(E.LOADING_PAYMENT_WAIT_PREFAB_PATH, cc.Prefab, function(e, i) {
 s.staticRes[E.LOADING_PAYMENT_WAIT_PREFAB_PATH] = i;
 u.addPaymentWaitLayer();
 t();
@@ -155434,7 +155834,7 @@ a.waterfall(t, function() {});
 },
 _checkRamSpace: function() {
 if (cc.sys.isNative) {
-var t, e = s[c.ENVIRONMENT], i = jsb.reflection.callStaticMethod(e.getAndroidDomain() + "NativeMethod", "getRamSpace", "()F"), a = A.instance.getNeedCapacity(), n = 0;
+var t, e = s[c.ENVIRONMENT], i = jsb.reflection.callStaticMethod(e.getAndroidDomain() + "NativeMethod", "getRamSpace", "()F"), a = R.instance.getNeedCapacity(), n = 0;
 switch (S.getUserPref(T.PREF_KEY.RESOURCE_QUALITY, T.USER_PREF_GET_TYPE.INTEGER, 1)) {
 case l.RESOURCE_QUALITY.LOW:
 n = a[0];
@@ -156163,7 +156563,7 @@ TowerBattleStartConfirmSubRoot: [ function(t, e, i) {
 cc._RF.push(e, "2d7f2IUoetEkYYqfvVR+ayr", "TowerBattleStartConfirmSubRoot");
 var a = t("Singleton"), n = t("CommonButton"), o = t("QuestUtils"), r = t("TowerUtils"), s = (t("ItemUtils"), 
 t("PopupUtils")), c = t("ResourceUtils"), l = (t("CharacterUtils"), t("DeckUtils")), u = t("MatrixThumbnailUtils"), h = (t("EquipmentUtils"), 
-t("CommonUtils")), d = t("TimeUtils"), p = t("BattleStartConfirmSubRootBase"), m = t("GameConst"), _ = t("DeckConst"), g = t("LocalDataConst"), f = (t("ItemConst"), 
+t("CommonUtils")), d = t("TimeUtils"), p = t("BattleStartConfirmSubRootBase"), _ = t("GameConst"), m = t("DeckConst"), g = t("LocalDataConst"), f = (t("ItemConst"), 
 t("BattleData")), E = t("UserPrefConst");
 cc.Class({
 extends: p,
@@ -156183,7 +156583,7 @@ initBattleStartConfirmSubRoot: function(t, e) {
 this._root = t;
 this._questModel = e;
 this._questStageMaster = e.getQuestStageMaster();
-this._initDeckTabSimpleView(t, l.getDeckArrayByDeckTypes([ _.DECK_TYPE.TOWER ]), a.localData[g.SELECT_TOWER_DECK_ORDER]);
+this._initDeckTabSimpleView(t, l.getDeckArrayByDeckTypes([ m.DECK_TYPE.TOWER ]), a.localData[g.SELECT_TOWER_DECK_ORDER]);
 this.redraw();
 this._getRequestGetStageData(this._questStageMaster.getStageId(), function(t) {
 this._initStageData(t);
@@ -156194,7 +156594,7 @@ this._super();
 this._drawTowerStageRewards(this._questStageMaster);
 },
 redrawDeckTabSimpleView: function() {
-this._initDeckTabSimpleView(this._root, l.getDeckArrayByDeckTypes([ _.DECK_TYPE.TOWER ]), a.localData[g.SELECT_TOWER_DECK_ORDER]);
+this._initDeckTabSimpleView(this._root, l.getDeckArrayByDeckTypes([ m.DECK_TYPE.TOWER ]), a.localData[g.SELECT_TOWER_DECK_ORDER]);
 },
 _getRequestGetStageData: function(t, e) {
 e && e(this._root.towerAreaEnemyInfoMap[t]);
@@ -156219,7 +156619,7 @@ subAttribute: t.enemyMain.subAttribute
 _initDeckTabSimpleView: function(t, e, i) {
 this._deckTabSimpleView = cc.instantiate(this.deckTabSimpleViewPrefab).getComponent("DeckTabSimpleView");
 this._deckTabSimpleView.setCallbackToRedraw(this._callbackToTabRedraw.bind(this));
-this._deckTabSimpleView.initDeckWithGaugeTabSimpleView(t, e, _.DECK_TYPE.TOWER, i, _.DECK_COUNT_MAX.TOWER, !0, t.towerCharacterStatus);
+this._deckTabSimpleView.initDeckWithGaugeTabSimpleView(t, e, m.DECK_TYPE.TOWER, i, m.DECK_COUNT_MAX.TOWER, !0, t.towerCharacterStatus);
 this.deckTabSimpleViewPositionNode.addChild(this._deckTabSimpleView.node);
 },
 _drawEnemies: function(t) {
@@ -156227,10 +156627,10 @@ this.enemyAddLayoutNode.destroyAllChildren();
 for (var e = 0; e < 5; e += 1) if (t[e]) {
 var i = cc.instantiate(this.enemyThumbnailPrefab).getComponent("EnemyMatrixThumbnail");
 this.enemyAddLayoutNode.addChild(i.node);
-i.initEnemyMatrixThumbnail(c.getFileNameEnemyThumbnail(t[e].enemyMain.spineDirectoryPath), c.getFileNameAttributeIcon(t[e].enemyMain.attribute), c.getFileNameRarityRing(m.RARITY.SR));
+i.initEnemyMatrixThumbnail(c.getFileNameEnemyThumbnail(t[e].enemyMain.spineDirectoryPath), c.getFileNameAttributeIcon(t[e].enemyMain.attribute), c.getFileNameRarityRing(_.RARITY.SR));
 i.setCallbackToThumbnailBtn(this._onTapEnemyThumbnail.bind(this, i, t[e], i.node.parent.scale));
 i.setLevel(t[e].enemyMain.level);
-t[e].enemyMain.subAttribute > 0 && i.setSubAttribute(c.getFileNameAttributeIcon(t[e].enemyMain.subAttribute), c.getFileNameRarityRing(m.RARITY.SR));
+t[e].enemyMain.subAttribute > 0 && i.setSubAttribute(c.getFileNameAttributeIcon(t[e].enemyMain.subAttribute), c.getFileNameRarityRing(_.RARITY.SR));
 if (this._questStageMaster.getStageId() === this._root.towerSession.getStageId()) {
 i.setHpProgress(t[e].hp, t[e].enemyMain.hp);
 i.setSkillProgress(t[e].skillGauge, 100);
@@ -156256,7 +156656,7 @@ this.battleBtn.setTapEvent(function() {
 var t = this._root.getDeckInfo(a.localData[g.SELECT_TOWER_DECK_ORDER]);
 if (t.deck) {
 if (this._root.isDeckAnnihilation(t.deckId)) s.openSimpleMessageWindow("生存ユニットが存在しません。"); else if (r.checkStartBattleByUserItemsCondition()) {
-var e = this._root.getAllDeckCountOverSolidEquipmentInfoArray([ _.DECK_TYPE.TOWER ]), i = this._questModel.getReleaseStageId(), n = 0 === i || this._questModel.getAreaId() !== o.getStageMasterByStageId(i).getAreaId(), c = h.getUserPref(E.PREF_KEY.SOLID_EQUIPMENT_COUNT_OVER_IGNORE, E.USER_PREF_GET_TYPE.STRING, void 0), l = d.getNowYear() + d.getNowMonth();
+var e = this._root.getAllDeckCountOverSolidEquipmentInfoArray([ m.DECK_TYPE.TOWER ]), i = this._questModel.getReleaseStageId(), n = 0 === i || this._questModel.getAreaId() !== o.getStageMasterByStageId(i).getAreaId(), c = h.getUserPref(E.PREF_KEY.SOLID_EQUIPMENT_COUNT_OVER_IGNORE, E.USER_PREF_GET_TYPE.STRING, void 0), l = d.getNowYear() + d.getNowMonth();
 if (t && n && e.length > 0 && (void 0 === c || c !== l)) return this._root.openTowerForceSolidEquipmentCountOverPopup(e, function() {
 this._executeStartTowerBattle();
 }.bind(this));
@@ -156289,7 +156689,7 @@ if (this.enemyDetailWindow) {
 var a = cc.instantiate(this.enemyDetailWindow).getComponent("ModelDetailPopup"), n = cc.instantiate(t.node);
 n.getComponent("EnemyMatrixThumbnail").switchActivePrgoress(!1);
 var o = cc.instantiate(t.node), r = t.node.convertToWorldSpaceAR(cc.v2(0, 0)), s = this._root.node.convertToNodeSpaceAR(r);
-this._root.node.addChild(o, m.Z_ORDER.POPUP);
+this._root.node.addChild(o, _.Z_ORDER.POPUP);
 o.setScale(i);
 o.setPosition(s);
 a.openModelDetailPopup(n, e.enemyMain.name, e.enemyMain.text, function() {
@@ -156982,7 +157382,7 @@ TowerRoot: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "669b0Hc1GVHio8V62MUx0KY", "TowerRoot");
 var a = t("DeckRootBase"), n = t("Async"), o = t("TimeUtils"), r = t("Singleton"), s = t("PopupUtils"), c = t("DeckUtils"), l = t("GameConst"), u = t("DeckConst"), h = t("QuestUtils"), d = t("CommonUtils"), p = t("TowerUtils"), m = t("ResourceUtils"), g = t("UnlockEffectUtils"), f = (t("UserUtils"), 
-t("CharacterUtils")), E = t("CharacterEquipmentUtils"), C = t("TowerViewSetting"), T = t("BattleFunction"), S = t("BattleData"), R = t("ExchangeConst"), A = t("LocalDataConst"), M = t("TowerConst"), b = (t("EquipmentConst"), 
+t("CharacterUtils")), E = t("CharacterEquipmentUtils"), C = t("TowerViewSetting"), T = t("BattleFunction"), S = t("BattleData"), A = t("ExchangeConst"), R = t("LocalDataConst"), M = t("TowerConst"), b = (t("EquipmentConst"), 
 t("SceneConst")), I = cc.Class({
 extends: a,
 properties: {
@@ -157126,9 +157526,9 @@ this._towerBG.drawTowerLargeBG(t, e);
 drawProgress: function(t, e) {
 if (t && e) this._playTowerClearAnimation(t); else if (t && this.towerSession.getStageId() <= 0) this._playTowerCompleteAnimation(t); else if (this._isTowerBattleWin(t)) this._playStageProgressAnimation(t); else {
 this.towerStageSelectSubRoot.towerStageFocusView.towerStageCharacterView.idle();
-var i = this.getDeckInfo(r.localData[A.SELECT_TOWER_DECK_ORDER]);
-if (r.localData[A.TOWER_AUTO_MODE] && this.isDeckAnnihilation(i.deckId)) {
-r.localData[A.TOWER_AUTO_MODE] = !1;
+var i = this.getDeckInfo(r.localData[R.SELECT_TOWER_DECK_ORDER]);
+if (r.localData[R.TOWER_AUTO_MODE] && this.isDeckAnnihilation(i.deckId)) {
+r.localData[R.TOWER_AUTO_MODE] = !1;
 s.openCommonPopupOk("AUTO進行停止", "指定デッキに生存ユニットがいません。", "", !1);
 }
 }
@@ -157136,7 +157536,7 @@ this.recentStageId = t;
 this.isTowerClear = e;
 },
 _playTowerCompleteAnimation: function(t, e) {
-r.localData[A.TOWER_AUTO_MODE] = !1;
+r.localData[R.TOWER_AUTO_MODE] = !1;
 this.towerStageSelectSubRoot.towerStageFocusView.towerStageCharacterView.idle();
 var i = _.find(r.dao.QuestStageMasters, function(e) {
 return e.getStageId() === t;
@@ -157164,7 +157564,7 @@ this._uiSide.node.active = !1;
 this._switchActiveBackBtn(!1);
 this.towerStageSelectSubRoot.towerStageSimpleView.node.active = !1;
 this.towerStageSelectSubRoot.progressParentNode.active = !1;
-r.localData[A.TOWER_AUTO_MODE] = !1;
+r.localData[R.TOWER_AUTO_MODE] = !1;
 var e = cc.instantiate(this.towerChestWholeViewPrefab).getComponent("TowerChestWholeView"), i = [];
 i.push(function(t) {
 this.towerStageSelectSubRoot.towerStageFocusView.towerStageCharacterView.win();
@@ -157202,7 +157602,7 @@ pushTowerDeckSelectSubRoot: function() {
 var t = {
 TowerDeckSelectSubRoot: {
 areaId: this.getCurrentAreaId(),
-deckId: r.localData[A.SELECT_TOWER_DECK_ORDER]
+deckId: r.localData[R.SELECT_TOWER_DECK_ORDER]
 }
 }, e = this.getCurrentSceneName(), i = {};
 _.each(_.keys(this.sceneParam), function(t) {
@@ -157332,7 +157732,7 @@ d.getRoot().pushScene("TowerScene", b.SCENE.FILE_NAME.QUEST, e, null);
 transitionExchangeScene: function() {
 var t = {
 ExchangeSubRoot: {
-exchangeId: R.EXCHANGE_TAB_TYPE.TOWER
+exchangeId: A.EXCHANGE_TAB_TYPE.TOWER
 }
 }, e = this.getCurrentSceneName(), i = this.sceneParam;
 if (Object.keys(t)[0] === Object.keys(i)[0]) {
@@ -157406,7 +157806,7 @@ this._playTowerCompleteAnimation(e, !0);
 },
 requestStartTowerBattle: function(t, e) {
 var i = t.getStageId();
-r.TowerService.startBattle(i, r.localData[A.SELECT_TOWER_DECK_ORDER], function(i) {
+r.TowerService.startBattle(i, r.localData[R.SELECT_TOWER_DECK_ORDER], function(i) {
 T.setTowerStartBattleData(t, i.stage, T.createSessionObjectData(i.towerSession.battleSessionId, i.towerSession.stageId, i.towerSession.deckId, u.DECK_TYPE.TOWER), T.createBattleCallbacks(this.requestSaveTowerBattleTransaction, this.requestEndTowerBattle, this.requestEndTowerBattle, this.reTransitionByEndBattle), this.towerCharacterStatus, this.towerBattleContinueData);
 r.soundManager.bgmStop();
 e && e(i);
@@ -158094,7 +158494,7 @@ TowerStageSimpleView: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "f8141L3BB1Aa7U1/8CWNCoT", "TowerStageSimpleView");
 t("Singleton");
-var a = t("CommonButton"), n = t("ResourceUtils"), o = t("QuestUtils"), r = t("TowerUtils"), s = t("PopupUtils"), c = t("MatrixThumbnailUtils"), l = t("ItemUtils"), u = t("EquipmentUtils"), h = t("GameConst"), d = t("StaticResourceConst"), p = t("TowerConst"), m = t("ItemConst");
+var a = t("CommonButton"), n = t("ResourceUtils"), o = t("QuestUtils"), r = t("TowerUtils"), s = t("PopupUtils"), c = t("MatrixThumbnailUtils"), l = t("ItemUtils"), u = t("EquipmentUtils"), h = t("GameConst"), d = t("StaticResourceConst"), p = t("TowerConst"), _ = t("ItemConst");
 t("LocalDataConst"), cc.Class({
 extends: cc.Component,
 properties: {
@@ -158197,7 +158597,7 @@ for (var e = 0; e < 3; e += 1) {
 var i = this._dropMasterArray[e];
 if (i) {
 var a = {};
-i.getItemType() === m.ITEM_TYPE.EQUIPMENT && (a.rarity = u.getRarityByEquipmentIdAndExceedLimit(i.getItemId(), i.getExceedLimit()));
+i.getItemType() === _.ITEM_TYPE.EQUIPMENT && (a.rarity = u.getRarityByEquipmentIdAndExceedLimit(i.getItemId(), i.getExceedLimit()));
 var n = c.createMatrixThumbnailByItemType(i.getItemId(), i.getItemType(), a);
 n.setCallbackToThumbnailBtn(this._onTapItemThumbnail.bind(this, n.node, i.getItemId(), i.getItemType(), this.rewardThumbnailParentNode.scale));
 this.itemThumbnailParentNode.addChild(n.node);
@@ -158438,7 +158838,7 @@ cc._RF.push(e, "e4069/8nPRBOIgBw9RuenKb", "TowerTopSubRoot");
 var a = t("WindowBase"), n = t("CommonButton"), o = (t("Singleton"), t("PopupUtils"), 
 t("ViewUtils")), r = t("PictureBookUtils"), s = t("CharacterUtils"), c = (t("ResourceUtils"), 
 t("CommonUtils")), l = t("ItemUtils"), u = t("NoticeBadgeCheckUtils"), h = t("TowerAreaSelectView"), d = (t("BattleFunction"), 
-t("GameConst")), p = t("CharacterConst"), m = t("TowerConst"), _ = {
+t("GameConst")), p = t("CharacterConst"), _ = t("TowerConst"), m = {
 POSITION: cc.v2(28, 32),
 SCALE: cc.v2(1, 1)
 };
@@ -158463,14 +158863,14 @@ onLoad: function() {
 this.characterTouchBtn.setTapEvent(this._onTapCharacterTouchBtn.bind(this));
 this.deckEditBtn.setTapEvent(this._onTapDeckEditBtn.bind(this), n.SE_NAME.SELECT);
 this.exchangeBtn.setTapEvent(this._onTapExchangeBtn.bind(this), n.SE_NAME.SELECT);
-u.hasNewMonthlyExchangeItem() && o.addNoticeBadge(this.exchangeBtn.node, _.POSITION, _.SCALE);
+u.hasNewMonthlyExchangeItem() && o.addNoticeBadge(this.exchangeBtn.node, m.POSITION, m.SCALE);
 },
 initTowerTopSubRoot: function(t, e, i) {
 this._root = t;
 this._towerSession = e;
 this.towerAreaSelectView.initTowerAreaSelectView(t, 0, i);
 this._initButtons(e.getAreaId());
-var a = m.NAVIGATE_CHARACTER_ID;
+var a = _.NAVIGATE_CHARACTER_ID;
 this._addSerifWindow();
 this._setSerifContent(a);
 this._addCharacterStandView();
@@ -158559,12 +158959,12 @@ return t.find(function(t) {
 return t.index === e && t.enemyId === i;
 });
 }
-function m(t) {
+function _(t) {
 var e = {};
 for (var i in t) e[t[i].enemyId] = t[i];
 return e;
 }
-function _(t) {
+function m(t) {
 var e = {}, i = 0;
 for (var a in t) {
 e[i = t[a].enemyGroupId] || (e[i] = []);
@@ -158627,7 +159027,7 @@ isTowerDeckEditedAlready: function(t) {
 return !!(t[0].deck && t[0].deck[o.DECK_LEADER_POSITION] && t[0].deck[o.DECK_LEADER_POSITION][o.ROLE_TYPE.MAIN]);
 },
 createTowerAreaEnemyInfoMap: function(t, e) {
-var i = m(t.enemyMains), a = _(t.enemyGroups), n = {}, o = 0, r = 0, s = 0, c = 0, l = 0, u = 0, h = 0, d = e ? e.enemyStatus : [];
+var i = _(t.enemyMains), a = m(t.enemyGroups), n = {}, o = 0, r = 0, s = 0, c = 0, l = 0, u = 0, h = 0, d = e ? e.enemyStatus : [];
 for (o = 0; o < t.stageWaves.length; o += 1) {
 s = t.stageWaves[o].stageId;
 c = t.stageWaves[o].wave;
@@ -158969,8 +159369,8 @@ a[s] = o;
 a.push(i);
 var u = 1e3;
 for (o = 0; o < a.length; o += 1) {
-var h = a[o], d = this._randTrapKind(h), p = this._createTrapByKind(d, h), m = p.trapController.createTrapView(this._root, p.spriteFrame, u, p.lane, p.aliveCharacterList, p.deathCharacterList, n);
-this._backgroundController.addTrapView(m, p.lane);
+var h = a[o], d = this._randTrapKind(h), p = this._createTrapByKind(d, h), _ = p.trapController.createTrapView(this._root, p.spriteFrame, u, p.lane, p.aliveCharacterList, p.deathCharacterList, n);
+this._backgroundController.addTrapView(_, p.lane);
 n.trapList.push(p.trapController);
 if (o !== a.length - 2) u += p.trapController.getWidth(); else {
 n.rushX = u;
@@ -160395,7 +160795,7 @@ return e.getTargetStep() === t;
 function S() {
 return !!a.dao[a.USER] && (a[f.ENVIRONMENT].getDebugTutorialSkip() || !E(a.dao[a.USER].getTutorialStep()));
 }
-function R(t) {
+function A(t) {
 switch (t) {
 case d.EXCEPTION_SCENE_NAME.ADV:
 case d.EXCEPTION_SCENE_NAME.BATTLE_LOAD:
@@ -160406,7 +160806,7 @@ return !0;
 }
 return !1;
 }
-function A(t, e) {
+function R(t, e) {
 return 1 === a.localData[h.TUTORIAL_SUB_STEP] && e.getSceneName() === t.getCurrentSceneName();
 }
 function M(t) {
@@ -160623,10 +161023,10 @@ var e = E(a.dao[a.USER].getTutorialStep());
 return !!e && !!T(e.getStep());
 },
 initTutorialForRoot: function(t) {
-if (!a[f.ENVIRONMENT].getDebugTutorialSkip() && a.dao[a.USER] && !R(t.getCurrentSceneName())) {
+if (!a[f.ENVIRONMENT].getDebugTutorialSkip() && a.dao[a.USER] && !A(t.getCurrentSceneName())) {
 var e = E(a.dao[a.USER].getTutorialStep());
 if (e) {
-if (A(t, e)) b(t, e); else if (a.localData[h.TUTORIAL_SUB_STEP] <= d.SUB_STEP_DISABLE) return;
+if (R(t, e)) b(t, e); else if (a.localData[h.TUTORIAL_SUB_STEP] <= d.SUB_STEP_DISABLE) return;
 var i = C(e.getStep());
 if (i) var o = s.createTutorial(t, i.getStoryId(), a[f.ENVIRONMENT].getAdultFlg() ? 1 : 0, [ r.createAdvTextInfo(i.getStoryId(), n.getFileNameTutorialScript(v(i.getStoryId())), n.getFileNameTutorialSynopsis(v(i.getStoryId()))) ], a.dao[a.USER].getUserName(), null, function(a) {
 y(t, o, e, i);
@@ -160845,7 +161245,7 @@ Singleton: "Singleton"
 UIHeader: [ function(t, e, i) {
 "use strict";
 cc._RF.push(e, "8b03ag9U15JCpa85h2CjeLZ", "UIHeader");
-var a = t("Singleton"), n = t("CommonUtils"), o = t("CommonButton"), r = t("UIHomeButton"), s = t("UIRankButton"), c = t("BPProgressView"), l = t("GameConst"), u = t("DeckConst"), h = t("PopupUtils"), d = t("ItemUtils"), p = t("ResourceUtils"), m = t("TimeUtils"), g = t("MissionUtils"), f = t("TutorialUtils"), E = t("UserPrefConst"), C = t("StaticResourceConst"), T = t("SceneConst"), S = t("MissionConst"), R = t("ItemConst");
+var a = t("Singleton"), n = t("CommonUtils"), o = t("CommonButton"), r = t("UIHomeButton"), s = t("UIRankButton"), c = t("BPProgressView"), l = t("GameConst"), u = t("DeckConst"), h = t("PopupUtils"), d = t("ItemUtils"), p = t("ResourceUtils"), m = t("TimeUtils"), g = t("MissionUtils"), f = t("TutorialUtils"), E = t("UserPrefConst"), C = t("StaticResourceConst"), T = t("SceneConst"), S = t("MissionConst"), A = t("ItemConst");
 cc.Class({
 extends: cc.Component,
 properties: {
@@ -161285,7 +161685,7 @@ return this._isLotteryRangeOfDate() && this._isLotteryBtnDisplayScene();
 },
 _isLotteryRangeOfDate: function() {
 return _.some(a.dao.ItemMainMasters, function(t) {
-return t.getItemType() === R.ITEM_TYPE.LOTTERY_TICKET && m.isRangeOfDate(t.getFromDate(), t.getToDate());
+return t.getItemType() === A.ITEM_TYPE.LOTTERY_TICKET && m.isRangeOfDate(t.getFromDate(), t.getToDate());
 });
 },
 _isLotteryBtnDisplayScene: function() {
@@ -164585,13 +164985,13 @@ var s = t;
 s || (s = "20180101000000");
 var c = o.createMoment(s), l = o.createMoment(o.getNowDateTime());
 c.valueOf() >= l.valueOf() && (c = l);
-var u = l.valueOf() - c.valueOf(), h = (u += 1e3 * a) / (1e3 * r), d = parseInt(h), p = parseInt(r - r * h % r), m = d + e;
-if (m >= n) {
-m = n;
+var u = l.valueOf() - c.valueOf(), h = (u += 1e3 * a) / (1e3 * r), d = parseInt(h), p = parseInt(r - r * h % r), _ = d + e;
+if (_ >= n) {
+_ = n;
 p = 0;
 } else p === r && (p = 0);
 return {
-currentValue: m += parseInt(i),
+currentValue: _ += parseInt(i),
 remainSec: p
 };
 },
@@ -165649,7 +166049,7 @@ return t.getEventId() === e && t.getItemType() === d.ITEM_TYPE.TRIAL_MAX_DAMAGE;
 });
 return n && n.getCount() >= t.getConditionFrom2();
 }
-function R() {
+function A() {
 return _.filter(a.dao.UserProgressMasters, function(t) {
 switch (t.getUserNoticeType()) {
 case c.USER_NOTICE_TYPE.MESSAGE:
@@ -165662,7 +166062,7 @@ return !1;
 }
 });
 }
-function A(t, e) {
+function R(t, e) {
 var i = e[t.getConditionId()];
 return !!i && (!(i.getClearCount() < parseInt(t.getConditionParam())) && !a.localData[u.USER_PROGRESS_NOTIFIED + t.getReleaseTargetParam()]);
 }
@@ -165807,18 +166207,18 @@ return t.getConditionType() === c.OPEN_CONDITION_TYPE.TRIAL && t.getConditionFro
 return (t === c.OPEN_CONDITION_TYPE.GACHA || t === c.OPEN_CONDITION_TYPE.EXCHANGE) && T(e);
 },
 initializeUserProgressNotice: function() {
-var t = R(), e = r.createUserStageFlatMap();
+var t = A(), e = r.createUserStageFlatMap();
 t = _.filter(t, function(t) {
-return A(t, e);
+return R(t, e);
 });
 _.forEach(t, function(t) {
 a.localData[u.USER_PROGRESS_NOTIFIED + t.getReleaseTargetParam()] = !0;
 });
 },
 getUserProgressNotice: function() {
-var t = R(), e = r.createUserStageFlatMap();
+var t = A(), e = r.createUserStageFlatMap();
 return _.find(t, function(t) {
-return A(t, e);
+return R(t, e);
 });
 },
 drawUserProgressNotice: function(t, e) {
@@ -166074,11 +166474,11 @@ return t.length > 0 && e.indexOf(t, i) !== i;
 function p(t, e) {
 return t !== e;
 }
-function m(t, e, i) {
+function _(t, e, i) {
 isNaN(e) && "." !== e || !isNaN(i) || "." === i ? !isNaN(e) || "." === e || isNaN(i) && "." !== i || (t -= 1) : t += 1;
 return t;
 }
-function _(t) {
+function m(t) {
 t.type = 1;
 t.resizeMode = 0;
 t.startAxis = 0;
@@ -166175,39 +166575,39 @@ getParamChangeColor: function(t, e) {
 return t < e ? a.COLOR_STATE.PLUS : t > e ? a.COLOR_STATE.MINUS : a.COLOR_STATE.NORMAL;
 },
 insertDiffTag: function(t, e, i, a, n, o) {
-for (var r = "", s = 0, c = !1, _ = e, g = 0, f = 0; f < e.length; f += 1) {
+for (var r = "", s = 0, c = !1, m = e, g = 0, f = 0; f < e.length; f += 1) {
 if (u(t[s + g])) {
-_ = l(!c, _, f + _.length - e.length, a, n);
+m = l(!c, m, f + m.length - e.length, a, n);
 c = !0;
 r = "";
 break;
 }
 if (h(t[s + g], e[f])) {
 r += e[f];
-g = m(g, t[s + g], e[f]);
+g = _(g, t[s + g], e[f]);
 } else if (d(r, t, f - r.length + g)) {
-_ = l(!c, _ = l(!c, _, f - r.length + _.length - e.length, a, n), f + _.length - e.length, o, i);
+m = l(!c, m = l(!c, m, f - r.length + m.length - e.length, a, n), f + m.length - e.length, o, i);
 r = "";
 if (p(t[s + g], e[f])) {
-_ = l(!c, _, f + _.length - e.length, a, n);
+m = l(!c, m, f + m.length - e.length, a, n);
 c = !0;
 }
 } else if (p(t[s + g], e[f])) {
-_ = l(!c, _, f + _.length - e.length, a, n);
+m = l(!c, m, f + m.length - e.length, a, n);
 c = !0;
 r = "";
 } else {
-_ = l(c, _, f + _.length - e.length, o, i);
+m = l(c, m, f + m.length - e.length, o, i);
 c = !1;
 r = "";
 }
 s += 1;
 }
-return i + _ + o + a;
+return i + m + o + a;
 },
 setEquallySpacedHorizontalLayout: function(t, e, i) {
 if (t && !(t.node.childrenCount <= 0)) {
-_(t);
+m(t);
 !e | e <= 0 && (e = t.node.width);
 !i | i <= 0 && (i = .1);
 var a = t.node.children.reduce(function(t, e) {
@@ -170544,7 +170944,7 @@ return Object.values(s.WAREHOUSE_STORAGE_CHARACTER_FILTER_GROUP_END).indexOf(t) 
 function S(t) {
 return Object.values(s.WAREHOUSE_OTHER_ITEM_FILTER_GROUP_END).indexOf(t) >= 0;
 }
-function R(t) {
+function A(t) {
 return Object.values(s.WAREHOUSE_STORAGE_EQUIPMENT_FILTER_GROUP_END).indexOf(t) >= 0;
 }
 e.exports = {
@@ -170750,7 +171150,7 @@ t[o] ? a = !1 : n.push({
 propertyName: i,
 getterName: s.WAREHOUSE_STORAGE_EQUIPMENT_FILTER_FUNC_NAME[Object.keys(s.WAREHOUSE_STORAGE_EQUIPMENT_FILTER_TYPE)[o]]
 });
-if (R(o)) {
+if (A(o)) {
 a || (e = e.concat(n));
 a = !0;
 n = [];
@@ -171543,18 +171943,18 @@ for (var p = 0; p < s.length; p++) {
 this.numSprites[p].spriteFrame = e[s[p]];
 this.numSprites[p].node.parent.active = !0;
 this.numSprites[p].node.active = !0;
-var m = this._createJumpAnimation(this.numSprites[p].node, p, s.length);
-this.numSprites[p].node.runAction(m);
+var _ = this._createJumpAnimation(this.numSprites[p].node, p, s.length);
+this.numSprites[p].node.runAction(_);
 }
 r();
 this.damageTextNode.setAnchorPoint(n);
 this.damageTextNode.setPosition(a);
 this.damageTextNode.getComponent(cc.Sprite).spriteFrame = i;
-var _ = this.damageTextNode.getComponent(cc.Animation);
-_.on("finished", function() {
+var m = this.damageTextNode.getComponent(cc.Animation);
+m.on("finished", function() {
 this.node.destroy();
 }.bind(this), this);
-_.play();
+m.play();
 },
 _createJumpAnimation: function(t, e, i) {
 var a = cc.delayTime(.05 * e), n = cc.fadeIn(0), o = cc.jumpTo(.2, 0, 0, 20, 1), r = cc.jumpTo(.1, 0, 0, 10, 1), s = cc.delayTime(.2 * (i - e)), c = cc.fadeOut(.1);
@@ -171710,4 +172110,4 @@ cc._RF.push(e, "c0e8ds9ygZCqaOuWa1o0K5U", "use_v2.1.x_cc.Action");
 cc.macro.ROTATE_ACTION_CCW = !0;
 cc._RF.pop();
 }, {} ]
-}, {}, [ "Command", "CommandAnimation", "CommandBg", "CommandBgOff", "CommandCharacter", "CommandCharacterOff", "CommandClickWait", "CommandElseIf", "CommandEndIf", "CommandEndWait", "CommandFadeInBlack", "CommandFadeInWhite", "CommandFadeOutBlack", "CommandFadeOutWhite", "CommandFlash", "CommandIf", "CommandImageConfig", "CommandMask", "CommandMessage", "CommandName", "CommandPlayBgm", "CommandPlayMovie", "CommandPlayMovieOff", "CommandPlaySe", "CommandPlayVoice", "CommandSelect", "CommandShake", "CommandSkip", "CommandSlideInBlack", "CommandSlideOutBlack", "CommandSpine", "CommandSpineOff", "CommandSprite", "CommandSpriteAtlas", "CommandSpriteOff", "CommandStopBgm", "CommandStopSe", "CommandStopVoice", "CommandVal", "CommandWait", "CommandWindowUI", "AdvCommandTypeList", "AdvCommandTypeResourceList", "AdvConstants", "AdvData", "AdvRichText", "AdvText", "AdvManager", "AdvRoot", "AdvSubRootBase", "TemplateAdvSubRoot", "AdvSingleton", "AdvSoundManager", "AdvCommonButton", "AdvCommonScrollView", "AdvGameRootBase", "AdvPopupBase", "AdvSoundSettingView", "AdvTimeUtils", "AdvWindowBase", "AdvGameConst", "AdvLocalDataConst", "AdvSceneConst", "AdvSingletonConst", "AdvStaticResourceConst", "AdvUtils", "MessageView", "AdvLogMessageThumbnail", "AdvSelectThumbnail", "AdvConfigPopup", "AdvLogPopup", "use_v2.1.x_cc.Action", "Game", "CommandRoomBg", "CommandTutorial", "AdvCustomConstants", "CustomCommandTypeList", "CustomCommandTypeResourceList", "ExtensionAdvRoot", "AdvSubRoot", "ExtensionAdvUtils", "D1AdvLogMessageThumbnail", "D1AdvSelectThumbnail", "D1AdvConfigPopup", "D1AdvLogPopup", "D1MessageView", "AnimationEventComponent", "AnimationUtils", "BlinkLabelView", "CircleRollView", "CommonCharacterDetailPopup", "CommonCountView", "CommonInnerScrollView", "CommonPageView", "CommonPopup", "CommonRichText", "CommonScrollLabel", "CommonScrollRichText", "CommonScrollTextBase", "CommonScrollView", "CommonSliderView", "CommonTextBase", "CommonUtils", "CommonWholeView", "CommonWindow", "DevelopmentUtils", "ErrorCode", "GameRootBase", "HotUpdate", "ListPageView", "LoopRollView", "NoticeViewBase", "OutGameRootBase", "PageButton", "PageButtonOldView", "PageButtonView", "PageViewBase", "PopupBase", "PopupUtils", "ReleasableStoriesPopup", "ResourceUtils", "RollView", "SelectTicketPopup", "SimpleMessagePopup", "SortButton", "SoundSettingView", "TabViewBase", "TimeUtils", "ToggleButton", "WindowBase", "ApiConstants", "CharacterConst", "DeckConst", "EnvironmentConst", "EquipmentConst", "GachaAnimationConst", "GameConst", "ItemConst", "LocalDataConst", "MemorialConst", "QuestConst", "QuestionnaireConst", "RaceConst", "RaidConst", "ResourceConst", "SceneConst", "SingletonConst", "StaticResourceConst", "StoryConst", "UserPrefConst", "CharacterFilterConst", "CharacterGroupFilterConst", "EquipmentFilterConst", "MemorialFilterConst", "PictureBookDetailFilterConst", "StoryFilterConst", "MasterDataApi", "MasterDataConstants", "MasterDataLoadKeys", "CharacterSortConst", "DeckSortConst", "EquipmentSortConst", "MemorialSortConst", "PictureBookDetailSortConst", "UserDataApi", "UserDataConstants", "UserDataLoadSettings", "UserDataMapConstants", "AtlasNestUtils", "AtlasNestView", "AutoSelectConfirmPopup", "BPProgressView", "BackButton", "CharacterResourceUtils", "CharacterStandView", "LinearMissionProgressView", "LinearMissionRewardSelectPopup", "ListViewBase", "MatrixView", "MileageMisiionProgressView", "MovieController", "NoticeBadgeCheckUtils", "SDCharacterViewBase", "SerifBalloon", "SimpleNoticeWithClearGaugeView", "SimpleNoticeWithClearStampView", "SimpleView", "TabButton", "TapEffectManager", "UIHeader", "UIHomeButton", "UIRankButton", "UISide", "UseCountSelectView", "VariableTabViewBase", "ViewUtils", "LoadProgressView", "LoadSimpleView", "MatrixConfig", "MatrixMultipleSelectCountUpDisplayAlreadySelectPageView", "MatrixMultipleSelectCountUpPageView", "MatrixMultipleSelectCountUpPageViewBase", "MatrixMultipleSelectDisplayAlreadySelectPageView", "MatrixMultipleSelectPageView", "MatrixMultipleSelectPageViewBase", "MatrixPageViewBase", "MatrixSingleSelectPageView", "ApRecoveryPopup", "BpRecoveryPopup", "CharacterBaseSortFilterPopup", "FilterPopup", "HowToPlayPopup", "ItemListPopup", "MemorialBaseSortFilterPopup", "MenuPopup", "ModelDetailPopup", "NewsPopup", "PaymentWaitPopup", "QuestCountRecoveryPopup", "QuestEquipmentDetailpopup", "RecommendedMaterialSelectPopup", "ResultRibbonPopup", "SerialCodeInputPopup", "SerialCodePopup", "SerialCodeShowPopup", "SimplePopup", "SortFilterPopup", "SortFilterTabView", "StoryEventSortFilterPopup", "ThumbnailTextPopup", "ItemSourceConst", "ItemSourceListPopup", "ItemSourceListView", "ItemSourceThumbnail", "ItemSourceUtils", "AllResourceDownloadConfirmPopup", "MenuSettingConfigView", "MenuSettingPopup", "MenuSettingQualityView", "MenuSettingTabView", "MenuSettingViewBase", "ItemNoticeWindow", "SimplePrefabArrowView", "SimplePrefabViewBase", "CharacterMatrixThumbnail", "DeckMatrixThumbnail", "EnemyMatrixThumbnail", "EquipmentMatrixThumbnail", "EventLogoThumbnail", "ItemMatrixThumbnail", "ItemWideThumbnail", "LoginBonusMatrixThumbnail", "MatrixThumbnail", "MatrixThumbnailBase", "MatrixThumbnailUtils", "MemorialMatrixThumbnail", "MemorialSquareMatrixThumbnail", "PresentMemorialMatrixThumbnail", "QuestSkipResultDropItemThumbnail", "ResultMatrixThumbnail", "SimpleTextThumbnail", "SimpleThumbnail", "SpecialRoomMatrixThumbnail", "TwoLineTextThumbnail", "UIHeaderCurrencyThumbnail", "WarehouseMaterialMatrixThumbnail", "UnlockEffectUtils", "AuthApis", "AuthService", "OAuth", "CommonNumber", "ResourceManager", "CommonButton", "MasterDatabase", "CommonNative", "DmmAndroidJsToJava", "Http", "HttpStatus", "NetworkReachability", "NetworkUtils", "RESTClient", "PaymentApis", "PaymentManager", "PaymentService", "BaseService", "ServiceManager", "Async", "Environment", "ErrorManager", "EventManager", "FixedTimeScheduler", "NoticeManager", "TextApis", "TextManager", "BattleData", "BattleConstants", "EnumTypes", "ShaderController", "shaderCode_GaussBlurs", "ActionController", "BaseGameManager", "EquipmentController", "SetTestBattleManager", "SkillController", "ArenaGameManager", "QuestGameManager", "RaidGameManager", "TowerGameManager", "TutorialGameManager", "ArenaPlayerUnit", "BattleAbility", "BattleAction", "BattleBossUnit", "BattleChara", "BattleDeckUnit", "BattleEquipment", "BattleMemorial", "BattleMonsterModel", "BattleMonsterUnit", "BattleNormalAttack", "BattlePlayerDoubleUnit", "BattlePlayerUnit", "BattleQuest", "BattleSkill", "BattleUnit", "Buff", "BuffMapper", "EnemyAbilityConditionModel", "GameLoop", "RaidBattleBossUnit", "TowerBattleBossUnit", "TowerBattleMonsterUnit", "TowerBattlePlayerDoubleUnit", "TowerBattlePlayerUnit", "AdjustHateWeightFromEnemy", "AllCounter", "AtkChange", "AtkChangeByBuffCount", "AtkChangeByElement", "AtkChangeForEquipment", "AtkChangeStockabel", "AutoPlusSkillRate", "Confuse", "CriticalChanceUp", "DamageChangeByElement", "DarknessOnAll", "DarknessOnNormalAttk", "DeadlyPoison", "DeathSentence", "DefChange", "DefChangeByBuffCount", "DefChangeForEquipment", "DefChangeStockable", "Erosion", "HpChange", "HpChangeForEquipment", "HpChangeStockable", "ImmuneBadCondition", "LowHpAtkChange", "LowHpDefChange", "NormalAttackCounter", "NormalAttackEvasion", "NormalAttackHpDrain", "Paralysis", "PlusCastBadConditionChance", "PlusSkillRate", "PlusUnisonAttackChance", "PlusUnisonAttackPower", "Poison", "PreventBadCondition", "RandomAttack", "RecoveryLimitUp", "RecoveryPowerUp", "Regeneration", "SealPlusSkillRate", "SkillDamageUp", "Sleep", "Stun", "BattlePlayerUnitByJson", "ArenaRankUpPopup", "ArenaResultSubRoot", "BattlePausePopup", "BattleResultSubRoot", "PvPStartAnimSubRoot", "RaidResultSubRoot", "ResultRankUpPopup", "TowerResultSubRoot", "GameEffectQueue", "BattleDebugLogManager", "SetTestBattleBtnOBJ", "AbilityController", "BattleBossFunction", "BattleFunction", "BattleResourceFunction", "BattleResult", "CommonFunction", "TriggerConditionCheckController", "TriggerConditionFunction", "BattleDataLoader", "BattleEffectThumbnail", "BattleEventController", "BattleInfoDeckUnit", "BattleLoadRoot", "BattleSkillAbilityThumbnail", "BattleThumbnail", "BuffEffectView", "CameraController", "EffectEnd", "SpineEventInterpreter", "TrialDamageShow", "skillShow", "unisonShow", "PvPStartAnimGameRoot", "PvPStartAnimPlayerInfoView", "buffNumberShow", "damageShow", "healShow", "ArenaPoolManager", "PoolManager", "ArenaResultRankGaugeView", "BossEventPointResultView", "QuestResultExpGaugeView", "RaidResultDamageView", "RaidResultExpGaugeView", "ResultCharacterExpView", "ResultDropItemWindow", "ResultEventPointWindow", "ResultPlayerRankView", "ResultSubMissionDetailPopup", "ResultSubMissionStarView", "SubMissionThumbnailView", "ArenaGameRoot", "GameRoot", "QuestGameRoot", "AbilityCutinMessageView", "AbilityCutinView", "ArenaUIManager", "ArmorBreakAnimation", "ArmoredAnimation", "BattleUIManager", "BeatCountIcon", "RageBorderIcon", "RaidBattleUIManager", "SkillCutinMessageView", "SkillCutinView", "UnisonCutinView", "BattlePauseHelpView", "BattlePauseInfoEnemyView", "BattlePauseInfoPlayerView", "BattlePauseInfoViewBase", "BattlePauseSettingView", "BattlePauseTabView", "BattlePauseViewBase", "BuffHelpThumbnail", "BaseUnitCtrl", "BossUnitCtrl", "MonsterAvatarCtrl", "MonsterUnitCtrl", "PlayerUnitCtrl", "PvPEnemyUnitCtrl", "BattleSessionModel", "BoostModel", "CharacterLinkUnitModel", "CharacterModel", "ComebackModel", "DeckModel", "EquipmentModel", "FurnitureModel", "ItemModel", "LinearMissionModel", "LotteryModel", "MemorialDeckModel", "MemorialModel", "MissionModel", "OrderPackModel", "PictureBookBaseModel", "PictureBookDetailModel", "PrefModel", "PvPModel", "QuestModel", "RaceCharacterModel", "RaceSessionModel", "RaidModel", "RoomFurnitureModel", "RoomModel", "SolidEquipmentModel", "SoundModel", "StoryModel", "TowerSessionModel", "UserCharacterAbilityEffectModel", "UserCharacterAbilityGroupModel", "UserCharacterAbilityMainModel", "UserCharacterSkillEffectModel", "UserCharacterSkillMainModel", "UserModel", "WarehouseCharacterModel", "WarehouseEquipmentModel", "WarehouseMaterialModel", "PvPCharacterModel", "PvPDeckModel", "PvPEquipmentModel", "PvPPictureBookDetailModel", "PvPSolidEquipmentModel", "ExCharacterAbilityEffectModel", "ExCharacterAbilityGroupModel", "ExCharacterAbilityMainModel", "ExCharacterAwakeConditionModel", "ExCharacterAwakeEffectModel", "ExCharacterAwakeGroupModel", "ExCharacterAwakeMainModel", "ExCharacterAwakeMaterialModel", "ExCharacterGroupModel", "ExCharacterMainModel", "ExCharacterSkillMainModel", "ExEquipmentMainModel", "ExEventFriendshipCharacterModel", "ExEventFriendshipModel", "ExEventMainModel", "ExEventMemorialModel", "ExExchangeItemDetailModel", "ExExchangeMainModel", "ExExchangePointDetailModel", "ExItemMainModel", "ExLinearMissionDetailModel", "ExLinearMissionMainModel", "ExLinearMissionRewardModel", "ExMemorialAbilityGroupModel", "ExMemorialAbilityMainModel", "ExMemorialMainModel", "ExMissionMainModel", "ExShopDetailModel", "ExSoundMainModel", "ExUniqueMissionModel", "ExMyPageNewsModel", "ExMyPagePopupModel", "ExCharacterEvolutionEffectModel", "ExCharacterEvolutionMainModel", "ExCharacterEvolutionMaterialModel", "ExQuestAreaModel", "ExQuestScenarioModel", "ExQuestStageConditionModel", "ExQuestStageModel", "ExQuestStageSeasonModel", "ExQuestWorldModel", "ExRaceAbilityEffectGroupModel", "ExRaceAbilityEffectModel", "ExRaceAbilityGroupModel", "ExRaceAbilityMainModel", "ExRaceAreaModel", "ExRaceCharacterMainModel", "ExRaceCommentaryTextModel", "ExRaceMainModel", "ExRaceObstacleModel", "ExRaceRewardModel", "ExRaceStageModel", "ExRaceTextModel", "ExFurnitureMainModel", "ExStoryCabinModel", "ExStoryCategoryModel", "ExStoryDetailModelBase", "ExStoryEventModel", "ExStoryGachaModel", "ExStoryGroupModel", "ExStoryMemorialEventOtherModel", "ExStoryMemorialModel", "ExStoryOtherModel", "ExStoryPictureBookModel", "ExStoryQuestModel", "ExStoryRoomModel", "ExStoryTutorialModel", "ExStoryVoiceModel", "BoostGroupModel", "BossEventPointModel", "BossGaugeColorModel", "BossRageAnimationModel", "BossStageModel", "CabinMissionDetailModel", "CabinMissionMainModel", "CabinMissionModel", "CabinMissionRewardModel", "CampaignModel", "CharacterAbilityConditionModel", "CharacterAbilityEffectModel", "CharacterAbilityGroupModel", "CharacterAbilityMainModel", "CharacterAbilityUpModel", "CharacterAlterModel", "CharacterAwakeConditionModel", "CharacterAwakeEffectModel", "CharacterAwakeGroupModel", "CharacterAwakeMainModel", "CharacterAwakeMaterialModel", "CharacterContentsModel", "CharacterEvolutionEffectModel", "CharacterEvolutionMainModel", "CharacterEvolutionMaterialModel", "CharacterExceedLimitModel", "CharacterFavoriteModel", "CharacterGroupModel", "CharacterGroupSeasonModel", "CharacterLevelModel", "CharacterLinkModel", "CharacterMainModel", "CharacterMaterialModel", "CharacterNormalAttackModel", "CharacterSellBonusModel", "CharacterSkillEffectModel", "CharacterSkillMainModel", "CharacterSkillUpModel", "CharacterSkillUpRateModel", "CharacterStandPositionModel", "CharacterTextModel", "ComebackGachaModel", "ComebackGroupModel", "ComebackLoginBonusModel", "ComebackMainModel", "ComebackNewsModel", "ComebackPopupModel", "ComebackShopModel", "DmmModel", "EquipmentAbilityConditionModel", "EquipmentEffectModel", "EquipmentExceedLimitItemModel", "EquipmentExceedLimitModel", "EquipmentLevelModel", "EquipmentMainModel", "EquipmentMaterialModel", "EquipmentTimeModel", "ErrorModel", "EventBoostCharacterModel", "EventBoostEffectModel", "EventCharacterModel", "EventDamageRewardModel", "EventFriendshipCharacterModel", "EventFriendshipModel", "EventFriendshipRewardModel", "EventHelpModel", "EventItemModel", "EventMainModel", "EventMemorialModel", "EventPointRewardModel", "EventRewardRarityModel", "EventSeasonModel", "EventStoryLinkModel", "EventSubHelpModel", "ExceedLimitAlternateItemModel", "ExchangeCharacterConditionModel", "ExchangeCouplingVoteGroupModel", "ExchangeCouplingVoteLineupModel", "ExchangeGroupModel", "ExchangeItemDetailModel", "ExchangeMainModel", "ExchangePointDetailModel", "FreeStoryModel", "FurnitureCategoryModel", "FurnitureCollectModel", "FurnitureCostModel", "FurnitureMainModel", "FurnitureStoryModel", "FurnitureStorySampleModel", "FurnitureTypeModel", "GachaCautionModel", "GachaCharacterConditionModel", "GachaContentsModel", "GachaDiscountModel", "GachaFixGroupModel", "GachaLineupModel", "GachaMainModel", "GachaOddsModel", "GachaPresentGroupModel", "GachaStepModel", "InitCharacterModel", "InitEquipmentModel", "InitItemModel", "ItemApRecoveryGemModel", "ItemCategoryModel", "ItemMainModel", "ItemQuestLockModel", "ItemRecipeModel", "ItemSelectModel", "ItemSellBonusModel", "ItemSetModel", "ItemStoryReleaseModel", "ItemVoteModel", "LinearMissionDetailModel", "LinearMissionMainModel", "LinearMissionRewardModel", "LoadingCharacterModel", "LoadingIllustModel", "LoadingMainModel", "LoadingTipsModel", "LoginBonusModel", "LoginPackMainModel", "LoginPackRewardModel", "LoginRewardModel", "MemorialAbilityConditionModel", "MemorialAbilityEffectModel", "MemorialAbilityGroupModel", "MemorialAbilityMainModel", "MemorialCollaboModel", "MemorialConvertModel", "MemorialExceedLimitModel", "MemorialExchangeDetailModel", "MemorialLevelModel", "MemorialMainModel", "MemorialShopDetailModel", "MemorialStatusModel", "MemorialTextModel", "MinigameCharacterMainModel", "MinigameCharacterTextModel", "MinigameMainModel", "MissionDetailModel", "MissionMainModel", "MissionRewardModel", "MyPageBannerModel", "MyPageEventModel", "MyPageMainModel", "MyPageNewsModel", "MyPagePopupModel", "PanelMissionHelpModel", "PresentMessageModel", "PvPClassModel", "PvPClassRewardModel", "PvPMainModel", "QuestAchieveModel", "QuestAreaModel", "QuestDropModel", "QuestEventPointModel", "QuestIconChangeModel", "QuestIconModel", "QuestRestrictionGroupModel", "QuestRestrictionMainModel", "QuestScenarioModel", "QuestStageConditionModel", "QuestStageModel", "QuestStageSeasonModel", "QuestWorldBgmModel", "QuestWorldModel", "RaceAbilityEffectGroupModel", "RaceAbilityEffectModel", "RaceAbilityGroupModel", "RaceAbilityMainModel", "RaceAreaModel", "RaceCharacterFreeModel", "RaceCharacterMainModel", "RaceCommentaryTextModel", "RaceEffectTargetModel", "RaceEffectTimingModel", "RaceEffectTypeModel", "RaceEffectValueTypeModel", "RaceFortifyModel", "RaceMainModel", "RaceObstacleModel", "RaceRewardModel", "RaceStageModel", "RaceStatusModel", "RaceTextModel", "RaceTopTextModel", "RaidBattleModel", "RaidBattleTypeModel", "RaidRewardGroupModel", "RaidRewardModel", "RoomCharacterFrameModel", "RoomMainModel", "ShopDetailConditionModel", "ShopDetailModel", "ShopEventItemConditionModel", "ShopListGroupModel", "ShopMainModel", "ShopOrderPackModel", "ShopPopupModel", "ShopSideGroupModel", "SoundMainModel", "SpecialRoomActionModel", "SpecialRoomBaseSpineModel", "SpecialRoomConditionalModel", "SpecialRoomMainModel", "SpecialRoomTapPointModel", "SpecialRoomTextModel", "StoryCabinModel", "StoryCategoryModel", "StoryEventModel", "StoryGachaModel", "StoryGroupModel", "StoryMemorialEventOtherModel", "StoryMemorialModel", "StoryOtherModel", "StoryPictureBookModel", "StoryQuestModel", "StoryRoomModel", "StoryTutorialModel", "StoryVoiceModel", "TowerMainModel", "TowerRewardGroupModel", "TowerRewardModel", "TutorialEventModel", "TutorialMainStepModel", "TutorialSkipModel", "TutorialSubStepModel", "UniqueMissionModel", "UserBuffHelpModel", "UserHelpModel", "UserHowToPlayModel", "UserMainModel", "UserProgressModel", "UserBasicInfoModel", "UserBoostModel", "UserCabinMissionModel", "UserCharacterLinkUnitModel", "UserCharacterModel", "UserComebackModel", "UserCouplingVoteSelectModel", "UserDeckModel", "UserEquipmentModel", "UserEventFriendshipItemModel", "UserEventItemModel", "UserExchangeHistoryModel", "UserFurnitureModel", "UserGachaModel", "UserGemModel", "UserItemModel", "UserLinearMissionModel", "UserLoginPackModel", "UserLotteryModel", "UserMemorialDeckModel", "UserMemorialModel", "UserMinigameModel", "UserMissionModel", "UserNoticeModel", "UserOrderPackModel", "UserPictureBookBaseModel", "UserPictureBookDetailModel", "UserPrefModel", "UserPurchaseHistoryModel", "UserPvPModel", "UserQuestModel", "UserRaceCharacterModel", "UserRaceSessionModel", "UserRaidModel", "UserRoomLayoutModel", "UserRoomModel", "UserShopHistoryModel", "UserSolidEquipmentModel", "UserSoundModel", "UserStoryModel", "UserTowerSessionModel", "UserWarehouseCharacterModel", "UserWarehouseEquipmentModel", "UserWarehouseMaterialModel", "CabinUtils", "CampaignUtils", "CharacterAbilityUtils", "CharacterAwakeUtils", "CharacterEquipmentUtils", "CharacterParameterUtils", "CharacterSkillUtils", "CharacterUtils", "DeckAutoUtils", "DeckUtils", "EquipmentAbilityUtils", "EquipmentUtils", "EventPointUtils", "EventUtils", "ExchangeUtils", "FilterUtils", "FurnitureUtils", "GachaUtils", "HistoryUtils", "ItemAutoSellUtils", "ItemConsumeUtils", "ItemUtils", "LinearMissionUtils", "LoadingUtils", "LotteryUtils", "MemorialUtils", "MissionUtils", "NewsUtils", "NoticeUtils", "PictureBookUtils", "PresentUtils", "PvPUtils", "QuestConditionUtils", "QuestUtils", "RaidUtils", "RoomUtils", "ShopUtils", "StoryUtils", "TowerUtils", "UserProgressUtils", "UserUtils", "VipMissionUtils", "WarehouseBringUtils", "WarehouseConvertUtils", "WarehouseUtils", "BootRoot", "DummyLogin", "LocalStartRoot", "LoginRoot", "StartRoot", "AttributeQuestViewSetting", "AttributeQuestRoot", "AttributeQuestTopSubRoot", "AttributeQuestRootUtils", "AreaAttributeQuestThumbnailView", "ResourceDownloadRoot", "RestoreBattleRoot", "ChallengeQuestViewSetting", "ChallengeQuestRoot", "ChallengeQuestSubRoot", "ChallengeQuestUtils", "ChallengeRootUtils", "ChallengeQuestListView", "ChallengeQuestNormalExTabView", "ChallengeQuestStageThumbnail", "DeckViewSetting", "DeckRoot", "DeckRootBase", "DeckCharacterSelectSubRoot", "DeckMemorialSelectSubRoot", "DeckSelectSubRoot", "DeckRootUtils", "AutoDeckEditPopup", "DeckBattleParameterView", "DeckCharacterDetailPopup", "DeckCharacterDetailStatusView", "DeckCharacterSelectSideView", "DeckMemorialSelectSideView", "DeckSwapReleaseCharacterPopup", "DeckSwapSelectCharacterPopup", "DeckTypeSwitchView", "EquipmentAllRemoveConfirmPopup", "PasteDeckPopup", "DeckTabSimpleView", "DeckTabView", "DeckTabViewBase", "DeckWithGaugeTabSimpleView", "DeckUnitListSimpleView", "DeckUnitListView", "DeckUnitListViewBase", "DeckUnitListWithGaugeSimpleView", "CharacterEquipmentListView", "DeckUnitEquipmentListView", "DeckUnitMemorialView", "DeckUnitSimpleThumbnail", "DeckUnitSupportThumbnail", "DeckUnitThumbnail", "DeckUnitThumbnailBase", "DeckUnitWithGaugeSimpleThumbnail", "EquipmentViewSetting", "EquipmentRoot", "EquipmentAlertPopup", "EquipmentBulkFullFortifyCompletePopup", "EquipmentBulkFullFortifyConfirmPopup", "EquipmentBulkFullFortifyMaterialSelectPopup", "EquipmentDetailPopup", "EquipmentExceedLimitCompletePopup", "EquipmentExceedLimitConfirmPopup", "EquipmentExceedLimitItemPopup", "EquipmentFortifyCompletePopup", "EquipmentFortifyConfirmPopup", "EquipmentSelectSubRoot", "EquipmentSellCompletePopup", "EquipmentSellConfirmPopup", "SolidConfirmPopup", "EquipmentRootUtils", "EquipmentCharacterTabView", "EquipmentDescriptionTabView", "EquipmentExceedLimitItemThumbnail", "EquipmentFortifyExceedLimitSettingView", "EquipmentSelectTabView", "EquipmentDetailTabView", "EquipmentDetailDescriptionView", "EquipmentDetailExceedLimitListView", "EquipmentDetailExceedLimitThumbnail", "EquipmentDetailStatusView", "EquipmentDetailViewBase", "EquipmentExceedLimitAbilityThumbnail", "EquipmentExceedLimitConfirmMaterialView", "EquipmentExceedLimitDifferenceView", "EquipmentListViewBase", "EquipmentProtectSelectListView", "EquipmentUseCountThumbnail", "EquipmentListWithSideViewBase", "EquipmentSelectSideViewBase", "EquipmentBringSelectSideView", "EquipmentExceedLimitMaterialSelectSideView", "EquipmentFortifyMaterialSelectSideView", "EquipmentMultipleSelectSideViewBase", "EquipmentSellSelectSideView", "EquipmentExceedLimitItemSelectedView", "EquipmentExceedLimitProgressView", "EquipmentFortifyProgressView", "EquipmentProgressSimpleView", "EquipmentExceedLimitTargetSelectSideView", "EquipmentFortifyTargetSelectSideView", "EquipmentSingleSelectSideViewBase", "EquipmentAbilityListView", "EquipmentSelectSideCharacterStatusView", "EquipmentSelectSideEquipmentAbilityThumbnail", "EquipmentSelectSideEquipmentStatusView", "EquipmentBringSelectListView", "EquipmentExceedLimitMaterialSelectListView", "EquipmentFortifyMaterialSelectListView", "EquipmentMultipleSelectListWithSideViewBase", "EquipmentSellSelectListView", "EquipmentExceedLimitTargetSelectListView", "EquipmentFortifyTargetSelectListView", "EquipmentSingleSelectListWithSideViewBase", "EventQuestConst", "EventQuestViewSetting", "EventRegularQuestViewSetting", "EventSpecialAdventWarQuestViewSetting", "EventQuestRoot", "EventQuestRootBase", "EventRegularQuestRoot", "EventSpecialAdventWarQuestRoot", "EventQuestStageSelectSubRoot", "EventQuestTopSubRoot", "EventQuestTopSubRootBase", "EventRegularQuestEquipmentBattleStartConfirmSubRoot", "EventRegularQuestTopSubRoot", "EventSpecialAdventWarQuestStageSelectSubRoot", "EventSpecialAdventWarQuestTopSubRoot", "EventFriendshipRewardListThumbnail", "EventQuestFrameThumbnailBase", "EventQuestItemFrameThumbnail", "EventQuestPointFrameThumbnail", "EventQuestPointRewardListThumbnail", "BossRageInfoThumbnail", "EventRegularQuestAdventWarStageThumbnail", "EventRegularQuestEquipmentThumbnail", "ScoreAttackEventDamageThumbnail", "TrialMissionThumbnail", "EventQuestRootUtils", "EventRegularQuestRootUtils", "EventSpecialAdventWarQuestRootUtils", "EventFriendshipGaugeView", "EventFriendshipRewardListPopup", "EventFriendshipView", "EventQuestAdventWarTabView", "EventQuestDifficultyUnlockPopup", "EventQuestHowToPlayPopup", "EventQuestNormalExTabView", "EventQuestPointRewardListPopup", "EventQuestStackRewardListPopup", "EventSpecialAdventWarQuestFrameInfoView", "TrialMissionPopup", "BossDetailPopup", "BossEventTopView", "TrialBossDetailPopup", "TrialSkillAbilityThumbnail", "EventRegularQuestAdventWarStageListView", "EventRegularQuestEquipmentAutoDetailPopup", "EventRegularQuestEquipmentItemUnlockPopup", "EventRegularQuestEquipmentListView", "ExchangeConst", "ExchangeViewSetting", "ExchangeRoot", "ExchangeCouplingVoteSelectConfirmPopup", "ExchangeCouplingVoteSelectPopup", "ExchangeCouplingVoteSelectTargetListView", "ExchangeCouplingVoteSelectedListView", "ExchangeCurrencyShortagePopup", "ExchangeItemConfirmPopup", "ExchangeItemEventItemConfirmPopup", "ExchangeItemEventItemPopup", "ExchangeItemListConfirmPopup", "ExchangeItemListDetailPopup", "ExchangeItemListPopup", "ExchangeItemMultipleConfirmPopup", "ExchangeItemShortagePopup", "ExchangeItemSingleConfirmPopup", "ExchangeItemSinglePopup", "ExchangeSubRoot", "CurrencyThumbnail", "ExchangeDetailThumbnailBase", "ExchangeEventDetailThumbnail", "ExchangeGroupTabButton", "ExchangeItemBaseThumbnail", "ExchangeItemDateThumbnail", "ExchangeItemDetailThumbnail", "ExchangeItemThumbnail", "ExchangeItemThumbnailByCouplingVote", "ExchangeItemWideThumbnail", "ExchangeItemWideThumbnailByCouplingVote", "ExchangeTabButton", "PointCurrencyThumbnail", "ExchangeRootUtils", "ExchangeGroupTabView", "ExchangeListSwitchView", "ExchangeItemConsumeByDateListView", "ExchangeListView", "ExchangeListViewBase", "ExchangeListViewByCouplingVote", "ExchangeNeedCurrencyItemHeaderView", "ExchangeNeedCurrencyPointHeaderView", "ExchangeSpendCurrencyItemFooterView", "ExchangeSpendCurrencyPointFooterView", "ExchangeTabView", "FirstLoginViewSetting", "TutorialConst", "FirstLoginAfterRoot", "FirstLoginRoot", "FirstLoginSubRoot", "TutorialHowToPlayPopup", "TutorialSkipPopup", "FirstLoginRootUtils", "TutorialUtils", "GachaCharacterDetailPopup", "GachaMemorialDetailPopup", "GachaPresentListDetailPopup", "GachaPresentListTabView", "GachaPresentSetItemListDetailPopup", "GachaTicketPopup", "GachaTicketThumbnail", "GachaConst", "GachaViewSetting", "GachaRoot", "GachaPlayConfirmPopup", "GachaPrecautionsPopup", "GachaProvisionRatePopup", "GachaStepUpProvisionRatePopup", "GachaStoryConfirmPopup", "GachaTopSubRoot", "GachaTicketPlayConfirmPopup", "GachaProvisionRateUtils", "GachaRootUtils", "GachaCharacterDetailPopupStatusView", "GachaCharacterDetailStatusAbilityListView", "GachaCharacterDetailStatusAppendListViewBase", "GachaCharacterDetailStatusSkillListView", "GachaCharacterDetailStatusTabView", "GachaCharacterSummaryView", "GachaCurrencyItemThumbnail", "GachaCurrencyThumbnail", "GachaMemorialDetailBtnView", "GachaMemorialPieceThumbnail", "GachaNormalLogoView", "GachaNormalRollView", "GachaPlayBtnView", "GachaPlayBtnViewBase", "GachaPrecautionsTabView", "GachaProbablityRollView", "GachaProvisionRateMenuThumbnail", "GachaProvisionRateScrollView", "GachaProvisionRateScrollViewCharacterRateThumbnail", "GachaProvisionRateScrollViewMemorialRateThumbnail", "GachaProvisionRateScrollViewRarityThumbnail", "GachaProvisionRateThumbnail", "GachaRollViewBase", "GachaSideBannerThumbnail", "GachaStepUpPlayBtnView", "GachaStepUpProvisionRateMenuThumbnail", "GachaStepUpRollView", "GachaViewBase", "GachaSelectPickConfirmPopup", "GachaSelectPickPopup", "GachaSelectPickRollView", "GachaSelectPickSelectedListView", "GachaSelectPickTargetListView", "GachaNormalStillView", "GachaStepUpStillView", "GachaStillViewBase", "GachaTicketRollView", "GachaAnimationViewSetting", "GachaAnimationRoot", "GachaAnimationCharacterDetailPopup", "GachaAnimationSubRoot", "GachaRewardReceivePopup", "GachaAnimationRootUtils", "GachaAnimationRollView", "GachaAnimationView", "GachaCardLayoutHorizontalView", "GachaCardThumbnail", "GachaCharacterCardThumbnail", "GachaMemorialCardThumbnail", "GachaPresentItemDetailThumbnail", "GachaResultBtnViewBase", "GachaResultCardView", "GachaResultNormalBtnView", "GachaResultSelectPickBtnView", "GachaResultStepUpBtnView", "GachaResultTicketBtnView", "GachaLoadingRoot", "GalleryConst", "GalleryViewSetting", "GalleryRoot", "GalleryTopSubRoot", "GalleryRootUtils", "GalleryUtils", "GalleryBGView", "GalleryCharacterGroupListView", "GalleryCharacterGroupThumbnail", "GalleryContentsSelectTabView", "GalleryEpisodeSelectListView", "GalleryEpisodeThumbnail", "StoryConfirmPopup", "LoginBonusConst", "LoginBonusViewSetting", "LoginBonusRoot", "LoginBonusSubRoot", "LoginBonusUtils", "LoginBonusNormalExtendView", "LoginBonusNormalRibbon", "LoginBonusNormalView", "LoginBonusNormalViewBase", "LoginBonusReceivedPopup", "LoginBonusSdCharacterView", "LoginBonusSerifView", "LoginBonusSpecialTotalThumbnail", "LoginBonusSpecialView", "LoginBonusVariableNormalSDView", "LoginBonusVariableNormalStandView", "LoginBonusVariableViewBase", "LoginBonusViewBase", "MaintenanceViewSetting", "MaintenanceRoot", "MaintenanceSubRoot", "MaintenanceRootUtils", "CabinViewSetting", "MemorialViewSetting", "CabinRoot", "MemorialRoot", "CabinDiarySubRoot", "MemorialDetailSubRoot", "MemorialTopSubRoot", "CabinDiaryConditionThumbnail", "CabinMemorialThumbnail", "CabinMissionItemThumbnail", "CabinMissionStoryThumbnail", "CabinMissionThumbnail", "CabinMissionThumbnailBase", "CurrencyCountThumbnail", "LevelUpCurrencyCountThumbnail", "MemorialWideThumbnail", "CabinRootUtils", "MemorialRootUtils", "CabinDiaryConditionThumbnailListView", "CabinDiaryMissionView", "LevelUpCounterView", "MemorialCharacterDetailView", "MemorialCharacterExceedLimitConfirmPopup", "MemorialMatrixSelectListView", "MemorialStatusDetailView", "BackgroundController", "BackgroundView", "MinigameConstants", "MinigamePlayData", "MinigameObjectView", "MiniCharacterController", "MiniCharacterData", "MiniCharacterView", "MiniExtraCharacterController", "MiniExtraCharacterView", "TrapController", "TrapView", "TrapFireballController", "TrapFireballView", "TrapGakeController", "TrapIkeController", "TrapIwaController", "TrapIwaView", "MinigameManager", "TrapManager", "MinigameRoot", "MinigameCharacterSelectSubRoot", "MinigameCutinSubRoot", "MinigameResultSubRoot", "MinigameRootUtils", "MissionConst", "MissionViewSetting", "MissionRoot", "MissionResultAllPopup", "MissionResultPopup", "MissionSelectRewardPopup", "MissionTabView", "EmptyContentPanelView", "EmptyContentPanelViewFactory", "MissionRootUtils", "MissionBackButton", "MissionEventHeaderThumbnailView", "MissionSelectRewardThumbnail", "MissionThumbnailView", "MissionDetailEventTopView", "MissionDetailMileageTopView", "MissionDetailNormalTopView", "MissionDetailTabButton", "MissionDetailTopViewBase", "MissionDetailEventTabView", "MissionDetailListView", "MissionDetailMileageGaugeView", "MissionDetailMileageTabView", "MissionDetailTabViewBase", "MissionScrollView", "HomeConst", "HomeViewSetting", "HomeRoot", "ExchangeResetNoticePopup", "LoginPackReceivePopup", "LotteryTicketConfirmPopup", "MinigameSelectPopup", "MyPageDeckCharacterGroupListView", "MyPageDeckCharacterSelectPopup", "MyPageDeckMemorialSelectPopup", "MyPageDeckPopup", "MyPageDeckSpecialRoomListView", "MyPageDeckSpecialRoomSelectPopup", "MyPageDeckSpecialRoomView", "MyPageNewsPopup", "MyPagePopup", "SoundMuseumPopup", "SoundMuseumVolumePopup", "SoundPurchaseConfirmPopup", "PanelMissionPopup", "PanelMissionRewardConfirmPopup", "VipMissionPopup", "HomeRootUtils", "BannerBtnView", "BannerRollView", "BannerView", "EventMemorialOtherStoryView", "MyPageCharacterView", "MyPageDeckMemorialScrollView", "MyPageEventQuestBannerView", "MyPageEventQuestThumbnail", "MyPageMainView", "SoundMuseumButton", "SoundMuseumThumbnail", "SoundPlayerView", "MyPageDeckCharacterView", "MyPageDeckMemorialView", "MyPageNewsMainContentView", "MyPageNewsSideBannerBandView", "MyPageNewsSideBannerThumbnail", "PanelMissionListView", "PanelMissionTabView", "PanelMissionAchievementThumbnail", "PanelMissionTabButton", "PanelMissionThumbnail", "PanelMissionThumbnailBase", "VipMissionProgressInfoThumbnail", "VipMissionProgressView", "VipMissionPurchaseBtnThumbnail", "VipMissionShopItemThumbnail", "NormalQuestViewSetting", "NoramlQuestRoot", "NormalQuestRootUtils", "PresentBoxViewSetting", "PresentConst", "PresentBoxRoot", "MemorialConvertCompletePopup", "PresentBoxSubRoot", "PresentConfirmSimplePopup", "PresentFilterPopup", "PresentItemListDetailPopup", "PresentRandomReceiveCompletePopup", "PresentBoxRootUtils", "MemorialConvertLine", "PresentConfirmSimpleListPopup", "PresentItemDetailThumbnail", "PresentReceiveDetailThumbnail", "PresentScrollView", "PresentThumbnailView", "ProfileViewSetting", "ProfileRoot", "ProfileSubRoot", "UserRenamePopup", "ProfileRootUtils", "ProfileCharacterView", "ProfileView", "PromoteCharacterDetailViewSetting", "PromoteCharacterSelectViewSetting", "PromoteCharacterDetailRoot", "PromoteCharacterRootBase", "PromoteCharacterSelectRoot", "PromoteCharacterAwakeInfoPopup", "PromoteCharacterDetailPopup", "PromoteCharacterDetailSubRoot", "PromoteCharacterEquipmentSelectPopup", "PromoteCharacterEquipmentSelectSubRoot", "PromoteCharacterExceedLimitCompletePopup", "PromoteCharacterExceedLimitMaterialSelectSubRoot", "PromoteCharacterFortifyCompletePopup", "PromoteCharacterFortifyMaterialSelectSubRoot", "PromoteCharacterLoadMapInfoPopup", "PromoteCharacterMaterialItemDetailPopup", "PromoteCharacterMaterialSelectSubRoot", "PromoteCharacterSelectSubRoot", "PromoteCharacterSellCompletePopup", "PromoteCharacterSellConfirmPopup", "PromoteCharacterSkillFortifyCompletePopup", "PromoteCharacterSkillFortifyMaterialSelectSubRoot", "PromoteEquipmentSwapPopup", "SkillAbilitySimplePopup", "PromoteCharacterAbilityFortifyConfirmPopup", "PromoteCharacterAwakeConfirmPopup", "PromoteCharacterConfirmPopupBase", "PromoteCharacterExceedLimitConfirmPopup", "PromoteCharacterFortifyConfirmPopup", "PromoteCharacterSkillBulkFortifyConfirmPopup", "PromoteCharacterSkillFortifyConfirmPopup", "PromoteCharacterDetailRootUtils", "PromoteCharacterSelectRootUtils", "AlertPopup", "PromoteCharacterAlertPopup", "PromoteCharacterDetailImageView", "PromoteCharacterDetailTopTabView", "PromoteCharacterMaterialSelectSideView", "PromoteCharacterSelectTabView", "EquipmentAbilitySimpleThumbnail", "PromoteCharacterAwakeDetailThumbnail", "PromoteCharacterAwakeSelectView", "PromoteCharacterAwakeSimpleThumbnail", "PromoteCharacterAwakeConditionViewBase", "PromoteCharacterAwakeMultipleConditionView", "PromoteCharacterAwakeSingleConditionView", "PromoteCharacterAwakePanelMultipleSelectView", "PromoteCharacterAwakePanelSingleSelectView", "PromoteCharacterAwakePanelViewBase", " PromoteCharacterDetailStatusEvolutionView", "PromoteCharacterDiffTargetView", "PromoteCharacterDifferenceView", "PromoteCharacterEvolutionCompletePopup", "PromoteCharacterEvolutionConfirmPopup", "PromoteCharacterLoadMapInfoTabView", "PromoteCharacterLoadMapInfoViewBase", "PromoteCharacterLoadMapInfoAbilityView", "PromoteCharacterLoadMapInfoAwakeView", "PromoteCharacterLoadMapInfoExceedLimitView", "PromoteCharacterLoadMapInfoSkillView", "PromoteCharacterLoadMapInfoAbilityListView", "PromoteCharacterLoadMapInfoAbilityTabView", "PromoteCharacterLoadMapInfoExceedLimitParamView", "PromoteCharacterLoadMapInfoExceedLimitTabView", "PromoteCharacterLoadMapInfoSkillListView", "PromoteCharacterAbilityFortifyThumbnail", "BattleParameterView", "CharacterExceedLimitIconThumbnail", "CharacterExceedLimitProgressView", "CharacterLevelProgressView", "CharacterLevelView", "PromoteCharacterDetailStatusParamViewBase", "PromoteCharacterDetailStatusUpMaterialListView", "PromoteCharacterDetailStatusUpMaterialThumbnail", "PromoteCharacterDetailStatusViewBase", "TotalBattleParameterView", "PromoteCharacterDetailReleaseAppendListView", "PromoteCharacterExceedLimitMaterialThumbnail", "PromoteCharacterDetailFortifyAppendThumbnail", "PromoteCharacterDetailPopupStatusView", "PromoteCharacterDetailStatusAppendListViewBase", "PromoteCharacterDetailStatusAppendThumbnailBase", "PromoteCharacterDetailStatusSkillAbilityScrollThumbnail ", "PromoteCharacterDetailStatusSkillAbilityThumbnail", "PromoteCharacterDetailStatusTabView", "PromoteCharacterDetailStatusAbilityListView", "PromoteCharacterDetailStatusAbilityView", "PromoteCharacterDetailPopupStatusEquipmentListView", "PromoteCharacterDetailStatusEquipmentLargeThumbnail", "PromoteCharacterDetailStatusEquipmentListView", "PromoteCharacterDetailStatusEquipmentThumbnail", "PromoteCharacterDetailStatusView", " PromoteCharacterDetailStatusExceedLimitView", "CharacterExceedLimitCharacterMaterialView", "CharacterExceedLimitItemMaterialView", "CharacterExceedLimitMaterialTabView", "CharacterExceedLimitMaterialViewBase", "PromoteCharacterDetailStatusFortifyLevelView", "PromoteCharacterDetailStatusFortifyMaterialListView", "PromoteCharacterDetailStatusFortifyMaterialTabView", "PromoteCharacterDetailStatusFortifyView", "PromoteCharacterDetailStatusSkillListView", "PromoteCharacterDetailStatusSkillMaterialListView", "PromoteCharacterDetailStatusSkillView", "PromoteCharacterBringSelectListView", "PromoteCharacterEquipmentSelectListView", "PromoteCharacterExceedLimitMaterialSelectListView", "PromoteCharacterFortifyMaterialSelectListView", "PromoteCharacterProtectSelectListView", "PromoteCharacterSelectListViewBase", "PromoteCharacterSellSelectListView", "PromoteCharacterSkillFortifyMaterialSelectListView", "PromoteCharacterTargetSelectListView", "PromoteCharacterBringSelectSideView", "PromoteCharacterEquipmentSelectSideView", "PromoteCharacterExceedLimitMaterialSelectSideView", "PromoteCharacterFortifyMaterialSelectSideView", "PromoteCharacterSellSelectSideView", "PromoteCharacterSkillFortifyMaterialSelectSideView", "PromoteCharacterTargetSelectSideView", "MaterialCharacterInfoView", "PromoteCharacterExceedLimitMaterialSelectSideListView", "PromoteCharacterSimpleAppendListView", "PromoteCharacterSimpleAppendThumbnail", "PromoteCharacterSimpleDetailAppendThumbnail", "SimpleAppendThumbnailBase", "PromoteCharacterSelectPopupTabView", "PvPViewSetting", "PvPRoot", "PvPBattleStartConfirmSubRoot", "PvPDeckSelectSubRoot", "PvPTopSubRoot", "PvPRootUtils", "PvPBattlePlayerDetailView", "PvPPlayerStatusView", "PvPTopTabView", "PvPBattlePlayerListView", "PvPClassListView", "PvPListViewBase", "PvPClassThumbnail", "PvPBattlePlayerThumbnail", "PvPPlayerThumbnail", "PvPPlayerThumbnailBase", "PvPRankingPlayerThumbnail", "QuestViewSetting", "QuestRoot", "QuestRootBase", "BattleStartConfirmSubRoot", "BattleStartConfirmSubRootBase", "QuestAreaStageSelectSubRoot", "QuestDropInfoPopup", "QuestEnemyInfoPopup", "QuestEventSelectSubRoot", "QuestTopSubRoot", "QuestWorldSelectSubRoot", "QuestRootUtils", "AreaThumbnailView", "AutoDetailPopup", "AutoDisplayWindow", "AutoEndPopup", "AutoStopDropItemListView", "AutoStopPopup", "BulkSkipDetailPopup", "QuestBoostEventListView", "QuestBoostUnitPopup", "QuestEventBannerThumbnail", "QuestEventListView", "QuestForceSolidEquipmentCountOverPopup", "QuestListSwitchView", "QuestNormalExTabView", "QuestNormalExTabViewBase", "QuestSkipCharacterAnimationView", "QuestSkipListThumbnail", "QuestSkipResultPopup", "QuestSkipResultRankUpPopup", "QuestStageThumbnail", "QuestSubMissionPopup", "QuestWorldScenarioTabView", "RankUpPopupBase", "SkipDetailPopup", "SpineMinifySettingCautionPopup", "TrialStackDamageResultPopup", "WorldPageScrollView", "WorldThumbnailView", "QuestListViewBase", "QuestAreaAttributeListView", "QuestAreaListViewBase", "QuestAreaNormalListView", "QuestAreaWeekListView", "QuestStageAttributeListView", "QuestStageEventListView", "QuestStageListViewBase", "QuestStageNormalListView", "QuestStageWeekListView", "QuestionnaireViewSetting", "QuestionnaireRoot", "QuestionnaireInputConfirmPopup", "QuestionnaireSubRoot", "QuestionnaireRootUtils", "QuestionnaireAnswerButtonThumbnail", "QuestionnaireInputThumbnail", "QuestionnaireListView", "QuestionnaireRadioButton", "QuestionnaireTabButton", "QuestionnaireTabView", "QuestionnaireTitleThumbnail", "RaceTopViewSetting", "RaceAllTrapControllerBase", "RaceSingleTrapControllerBase", "RaceTrapCliffController", "RaceTrapControllerBase", "RaceTrapFireballController", "RaceTrapLakeController", "RaceTrapRockController", "RaceEventCommentaryEndController", "RaceEventCommentarySpurtController", "RaceEventCommentaryStartController", "RaceEventController", "RaceEventExCharactersAppearController", "RaceEventExCharactersOutController", "RaceEventExCharactersRunController", "RaceEventSpecialCharacterAccelerationController", "RaceEventSpecialCharacterAppearController", "RaceEventSpecialCharacterFallController", "RaceCharacterData", "RaceData", "RaceDataUtils", "RaceStageData", "RaceEventManager", "RaceGameManager", "RaceGameManagerBase", "RaceTrapManager", "TrapManagerBase", "RaceGameRoot", "RaceTopRoot", "RaceCharacterPurchaseConfirmPopup", "RaceCharacterStatusInfoPopup", "RacePromoteCharacterFortifyCompletePopup", "RacePromoteCharacterFortifyConfirmPopup", "RacePromoteCharacterPopup", "RaceRewardListPopup", "RaceSdCharacterPurchasePopup", "RaceStageSelectPopup", "RaceStartConfirmPopup", "RaceTopSubRoot", "RaceCharacterSelectThumbnail", "RaceObstacleThumbnail", "RacePromoteMaterialThumbnail", "RacePurchaseSdCharacterSelectThumbnail", "RaceRewardListThumbnail", "RaceStageThumbnail", "RaceAbilityFunctions", "RaceTopRootUtils", "RaceUtils", "RaceCharacterAbilityView", "RaceCharacterSelectView", "RaceCharacterStatusDetailView", "RaceCharacterStatusView", "RaceCharacterStatusViewBase", "RaceGameCommentaryView", "RaceGameHeaderView", "RaceGameResultView", "RacePromoteCharacterStatusView", "RacePromoteMaterialListView", "RacePromoteMaterialSelectTabView", "RaceStageListView", "RaceStatusView", "RaceTopBGView", "RaidViewSetting", "RaidRoot", "RaidBattleSelectSubRoot", "RaidBattleStartConfirmSubRoot", "RaidQuestSelectSubRoot", "RaidResultPopup", "RaidSendRescueConfirmPopup", "RaidTopSubRoot", "RaidBattleDetailConfirmPopup", "RaidBattleDetailPopupBase", "RaidResultWinPopup", "RaidRootUtils", "RaidBattleAppearView", "RaidBattleSelectTabView", "RaidQuestListView", "RaidQuestStageThumbnail", "RaidQuestStoryThumbnail", "RaidQuestThumbnailBase", "RaidRankingPlayerThumbnail", "EntryRaidBattleListView", "FinishedRaidBattleListView", "PublicRaidBattleListView", "RaidBattleListViewBase", "RaidBattleThumbnail", "RaidGachaResultViewSetting", "RaidGachaViewSetting", "RaidGachaResultRoot", "RaidGachaRoot", "RaidGachaRootBase", "RaidGachaDescriptionPopup", "RaidGachaLineupPopup", "RaidGachaPlayCountConfirmPopup", "RaidGachaResetConfirmPopup", "RaidGachaResultSubRoot", "RaidGachaTopSubRoot", "RaidGachaResultRootUtils", "RaidGachaRootUtils", "BoxPlayWaitView", "RaidGachaLineupRewardHeaderThumbnail", "RaidGachaLineupRewardThumbnail", "RaidGachaLineupTabButton", "RaidGachaLineupTabView", "RaidGachaLineupView", "RaidGachaResultListView", "RoomCharacterUIConst", "RoomCharacterViewSetting", "RoomConst", "RoomViewSetting", "RoomCharacterRoot", "RoomRoot", "RoomRootBase", "PlayAnimationPopup", "RoomCardDetailSubRoot", "RoomCardDetailVoicePlayPopup", "RoomCardEpisodeSubRoot", "RoomCharacterSkinSelectSubRoot", "RoomCharacterSubRoot", "RoomCollectFurnitureListPopup", "RoomFurnitureBuyConfirmPopup", "RoomFurnitureEpisodeSubRoot", "RoomFurnitureReleaseConfirmPopup", "RoomFurnitureSelectConfirmPopup", "RoomFurnitureSelectPopup", "RoomFurnitureSelectSubRoot", "RoomHowToGetFurniturePopup", "RoomPictureBookDetailContentsConfirmPopup", "RoomReleaseFurnitureEpisodePopup", "RoomTopSubRoot", "RoomSlideSubRootBase", "RoomCharacterRootUtils", "RoomRootUtils", "RoomCharacterCardThumbnail", "RoomCharacterContentSimpleThumbnail", "RoomCharacterContentThumbnail", "RoomCharacterGroupThumbnail", "RoomEpisodeContentsThumbnail", "RoomEpisodeThumbnail", "RoomHowToGetFurnitureThumbnail", "RoomCardDetailContentThumbnail", "RoomCardDetailContentsListView", "RoomCardDetailFriendshipPresentThumbnail", "RoomCardDetailFriendshipPresentsListView", "RoomCardDetailFriendshipView", "RoomCardDetailImageView", "RoomCardDetailTopTabView", "RoomCardDetailVoicePlayListView", "RoomCardDetailVoicePlayTabView", "RoomCardDetailVoicePlayThumbnail", "RoomCardDetailWholeView", "RoomAlterCardEpisodeListView", "RoomCardEpisodeListView", "RoomCardEpisodeListViewBase", "RoomCharacterFurnitureObjectView", "RoomCharacterUICollectThumbnail", "RoomCharacterUICollectView", "RoomCharacterUIStandView", "RoomCharacterUIView", "RoomWholeCharacterView", "RoomWholeFurnitureView", "RoomFurnitureEpisodeListView", "RoomFurnitureDetailCharacterListView", "RoomFurnitureDetailSelectWindow", "RoomFurnitureDetailShopWindow", "RoomFurnitureDetailWindowBase", "RoomFurnitureListView", "RoomFurnitureReleaseCharacterListView", "RoomFurnitureTabView", "RoomFurnitureThumbnail", "FriendshipItemThumbnail", "RoomTopCharacterGroupListView", "RoomTopSelectTabView", "RoomCardDetailVoicePlayWindowView", "ShopViewSetting", "ShopRoot", "ShopBoxExpansionConfirmPopup", "ShopBoxExpansionPopup", "ShopBoxExpansionPurchaseConfirmPopup", "ShopDmmPurchaseConfirmPopup", "ShopItemListDetailPopup", "ShopItemListDetailPopupBase", "ShopLoginPackPrecautionsPopup", "ShopOrderPackConfirmPopup", "ShopOrderPackItemListDetailPopup", "ShopOrderPackSelectPopup", "ShopPurchaseCompletePopup", "ShopPurchaseConfirmPopup", "ShopSelectSubRoot", "ShopSpecifiedCommercePopup", "SpotShopAppealPopup", "ShopRootUtils", "ShopDmmItemDetailIconThumbnail", "ShopDmmItemDetailListTab", "ShopDmmItemDetailListView", "ShopItemLargeThumbnail", "ShopItemThumbnail", "ShopItemWideThumbnail", "ShopPurchaseItemThumbnail", "ShopSelectTabView", "ShopSideBannerThumbnail", "ShopCampaignItemListView", "ShopExpansionItemListView", "ShopGemItemListView", "ShopItemListViewBase", "ShopNormalItemListView", "ShopSetItemListView", "ShopSpotArrivalListView", "ShopStepItemListItemGroup", "ShopStepItemListView", "ShopTrialItemListView", "SoundConst", "CommandSpecialRoomEvent", "CommandSpecialRoomEventOff", "CommandSpecialRoomMessage", "SpecialRoomCommandTypeList", "SpecialRoomRoot", "SpecialRoomSubRoot", "SpecialRoomEventUtils", "SpecialRoomUtils", "SpecialRoomTapEvent", "SpecialRoomUIStandView", "SpecialRoomUIView", "SpecialRoomWholeCharacterView", "SpecialRoomWholeFrontView", "SpecialRoomWholeView", "SpecialRoomEventSceneView", "SpecialRoomListPopup", "StoryViewSetting", "StoryRoot", "StoryPlayConfirmPopup", "StoryReleaseConditionPopup", "StoryReleaseEventConditionPopup", "StorySubRoot", "StoryRootUtils", "StoryEventThumbnail", "StoryListSwitchView", "StoryTextImageThumbnail", "StoryTextThumbnail", "StoryThumbnailBase", "StoryAreaListView", "StoryCategoryListView", "StoryEventGroupListView", "StoryGroupListViewBase", "StoryListViewBase", "StoryMemorialEventOtherGroupListView", "StoryOtherGroupListView", "StoryWorldListView", "StoryPlayEventListView", "StoryPlayGachaListView", "StoryPlayListViewBase", "StoryPlayStageListView", "StoryPlayTutorialListView", "TitleAnimation", "TitleRoot", "QualitySettingPopup", "TowerConst", "TowerViewSetting", "TowerRoot", "TowerBattleStartConfirmSubRoot", "TowerDeckSelectSubRoot", "TowerRewardInfoPopup", "TowerRewardReceivePopup", "TowerStageSelectSubRoot", "TowerStartingConfirmPopup", "TowerTopSubRoot", "TowerRootUtils", "TowerAreaSelectView", "TowerAreaThumbnail", "TowerAutoDisplayOutgameWindow", "TowerAutoDisplayWindow", "TowerBGView", "TowerChestWholeView", "TowerDeckThumbnailView", "TowerFloorListView", "TowerItemWideThumbnail", "TowerStageCharacterView", "TowerStageCursorView", "TowerStageFocusView", "TowerStageListView", "TowerStageSimpleView", "TowerStageThumbnail", "TowerStepThumbnail", "TowerStepThumbnailBase", "VoteResultViewSetting", "VoteResultRoot", "VoteResultRootUtils", "VoteUtils", "VoteResultMovieSubRoot", "WarehouseConst", "WarehouseViewSetting", "WarehouseRoot", "FurnitureStoryPopup", "SellAlertPopup", "WarehouseItemSellConfirmPopup", "WarehouseItemSellPopup", "WarehouseMemorialExchangeConfirmPopup", "WarehouseMemorialSelectDetailPopup", "WarehouseQuestSearchPopup", "WarehouseSelectSubRoot", "WarehouseSelectTicketCompletePopup", "WarehouseSelectTicketConfirmPopup", "WarehouseSelectTicketPopup", "WarehouseStorageSellCompletePopup", "WarehouseStorageSellConfirmPopup", "WarehouseUniqueSelectTicketPopup", "WarehouseRootUtils", "WarehouseItemDropStageListView", "WarehouseItemDropStageThumbnail", "WarehouseSelectTabView", "WarehouseCharacterStorageListView", "WarehouseConsumeItemListView", "WarehouseEquipmentListView", "WarehouseEquipmentStorageListView", "WarehouseGiftItemListView", "WarehouseItemListViewBase", "WarehouseListViewBase", "WarehouseMaterialStorageListView", "WarehouseOtherItemListView", "WarehouseSelectCharacterStorageSideView", "WarehouseSelectEquipmentSideView", "WarehouseSelectEquipmentStorageSideView", "WarehouseSelectItemSideView", "WarehouseSelectMaterialStorageSideView", "WarehouseSelectSideViewBase", "WeekViewSetting", "WeekRoot", "WeekTopSubRoot", "WeekRootUtils", "AreaWeekThumbnailView", "QuestFreeUnlockPopup", "QuestItemUnlockPopup", "ApplicationServiceManager", "BoostApis", "BoostService", "CabinApis", "CabinService", "CampaignApis", "CampaignService", "CharacterApis", "CharacterLinkApis", "CharacterService", "ComebackAPIs", "ComebackService", "DebugAPIs", "DebugService", "DeckApis", "DeckService", "EquipmentApis", "EquipmentService", "SolidEquipmentApis", "SolidEquipmentService", "EventApis", "EventService", "GachaApis", "GachaService", "ItemApis", "ItemService", "LinearMissionApis", "LinearMissionService", "LoginBonusApis", "LoginBonusService", "LoginPackApis", "LoginPackService", "LotteryApis", "LotteryService", "MemorialApis", "MemorialService", "MinigameApis", "MinigameService", "MissionApis", "MissionService", "MyPageApis", "MyPageService", "NoticeApis", "NoticeService", "PictureBookService", "PicturebookApis", "PresentApis", "PresentService", "PvPApis", "PvPService", "PracticeService", "QuestApis", "QuestService", "QuestionnaireApis", "QuestionnaireService", "RaceApis", "RaceService", "RaidApis", "RaidService", "RoomApis", "RoomService", "SerialCodeApis", "SerialCodeService", "ShopApis", "ShopService", "SoundApis", "StoryApis", "StoryService", "TowerApis", "TowerService", "TutorialApis", "TutorialService", "UserApis", "UserService", "VersionApis", "VersionService", "WarehouseApis", "WarehouseService", "LoadProgressCharacterView", "LoadProgressIllustrationView", "LoadProgressTipsView", "LoadingCharacterView", "LoadingIllustrationView", "LoadingTipsView", "Singleton", "SoundManager", "AsyncFileLoader", "DownManifestManager", "FileLoader", "FileLoaderConsts", "FileLoaderManager", "GenerateMd5", "MemoryManager", "ResLeakChecker", "ResLoader", "WrapAsyncFileLoad", "DebugRoot", "ResourceCheckRoot", "spineImportTest" ]);
+}, {}, [ "Command", "CommandAnimation", "CommandBg", "CommandBgOff", "CommandCharacter", "CommandCharacterOff", "CommandClickWait", "CommandElseIf", "CommandEndIf", "CommandEndWait", "CommandFadeInBlack", "CommandFadeInWhite", "CommandFadeOutBlack", "CommandFadeOutWhite", "CommandFlash", "CommandIf", "CommandImageConfig", "CommandMask", "CommandMessage", "CommandName", "CommandPlayBgm", "CommandPlayMovie", "CommandPlayMovieOff", "CommandPlaySe", "CommandPlayVoice", "CommandSelect", "CommandShake", "CommandSkip", "CommandSlideInBlack", "CommandSlideOutBlack", "CommandSpine", "CommandSpineOff", "CommandSprite", "CommandSpriteAtlas", "CommandSpriteOff", "CommandStopBgm", "CommandStopSe", "CommandStopVoice", "CommandVal", "CommandWait", "CommandWindowUI", "AdvCommandTypeList", "AdvCommandTypeResourceList", "AdvConstants", "AdvData", "AdvRichText", "AdvText", "AdvManager", "AdvRoot", "AdvSubRootBase", "TemplateAdvSubRoot", "AdvSingleton", "AdvSoundManager", "AdvCommonButton", "AdvCommonScrollView", "AdvGameRootBase", "AdvPopupBase", "AdvSoundSettingView", "AdvTimeUtils", "AdvWindowBase", "AdvGameConst", "AdvLocalDataConst", "AdvSceneConst", "AdvSingletonConst", "AdvStaticResourceConst", "AdvUtils", "MessageView", "AdvLogMessageThumbnail", "AdvSelectThumbnail", "AdvConfigPopup", "AdvLogPopup", "use_v2.1.x_cc.Action", "Game", "CommandRoomBg", "CommandTutorial", "AdvCustomConstants", "CustomCommandTypeList", "CustomCommandTypeResourceList", "ExtensionAdvRoot", "AdvSubRoot", "ExtensionAdvUtils", "D1AdvLogMessageThumbnail", "D1AdvSelectThumbnail", "D1AdvConfigPopup", "D1AdvLogPopup", "D1MessageView", "AnimationEventComponent", "AnimationUtils", "BlinkLabelView", "CircleRollView", "CommonCharacterDetailPopup", "CommonCountView", "CommonInnerScrollView", "CommonPageView", "CommonPopup", "CommonRichText", "CommonScrollLabel", "CommonScrollRichText", "CommonScrollTextBase", "CommonScrollView", "CommonSliderView", "CommonTextBase", "CommonUtils", "CommonWholeView", "CommonWindow", "DevelopmentUtils", "ErrorCode", "GameRootBase", "HotUpdate", "ListPageView", "LoopRollView", "NoticeViewBase", "OutGameRootBase", "PageButton", "PageButtonOldView", "PageButtonView", "PageViewBase", "PopupBase", "PopupUtils", "ReleasableStoriesPopup", "ResourceUtils", "RollView", "SelectTicketPopup", "SimpleMessagePopup", "SortButton", "SoundSettingView", "TabViewBase", "TimeUtils", "ToggleButton", "WindowBase", "ApiConstants", "CharacterConst", "DeckConst", "EnvironmentConst", "EquipmentConst", "GachaAnimationConst", "GameConst", "ItemConst", "LocalDataConst", "MemorialConst", "QuestConst", "QuestionnaireConst", "RaceConst", "RaidConst", "ResourceConst", "SceneConst", "SingletonConst", "StaticResourceConst", "StoryConst", "UserPrefConst", "CharacterFilterConst", "CharacterGroupFilterConst", "EquipmentFilterConst", "MemorialFilterConst", "PictureBookDetailFilterConst", "StoryFilterConst", "MasterDataApi", "MasterDataConstants", "MasterDataLoadKeys", "CharacterSortConst", "DeckSortConst", "EquipmentSortConst", "MemorialSortConst", "PictureBookDetailSortConst", "UserDataApi", "UserDataConstants", "UserDataLoadSettings", "UserDataMapConstants", "AtlasNestUtils", "AtlasNestView", "AutoSelectConfirmPopup", "BPProgressView", "BackButton", "CharacterResourceUtils", "CharacterStandView", "LinearMissionProgressView", "LinearMissionRewardSelectPopup", "ListViewBase", "MatrixView", "MileageMisiionProgressView", "MovieController", "NoticeBadgeCheckUtils", "SDCharacterViewBase", "SerifBalloon", "SimpleNoticeWithClearGaugeView", "SimpleNoticeWithClearStampView", "SimpleView", "TabButton", "TapEffectManager", "UIHeader", "UIHomeButton", "UIRankButton", "UISide", "UseCountSelectView", "VariableTabViewBase", "ViewUtils", "LoadProgressView", "LoadSimpleView", "MatrixConfig", "MatrixMultipleSelectCountUpDisplayAlreadySelectPageView", "MatrixMultipleSelectCountUpPageView", "MatrixMultipleSelectCountUpPageViewBase", "MatrixMultipleSelectDisplayAlreadySelectPageView", "MatrixMultipleSelectPageView", "MatrixMultipleSelectPageViewBase", "MatrixPageViewBase", "MatrixSingleSelectPageView", "ApRecoveryPopup", "BpRecoveryPopup", "CharacterBaseSortFilterPopup", "FilterPopup", "HowToPlayPopup", "ItemListPopup", "MemorialBaseSortFilterPopup", "MenuPopup", "ModelDetailPopup", "NewsPopup", "PaymentWaitPopup", "QuestCountRecoveryPopup", "QuestEquipmentDetailpopup", "RecommendedMaterialSelectPopup", "ResultRibbonPopup", "SerialCodeInputPopup", "SerialCodePopup", "SerialCodeShowPopup", "SimplePopup", "SortFilterPopup", "SortFilterTabView", "StoryEventSortFilterPopup", "ThumbnailTextPopup", "ItemSourceConst", "ItemSourceListPopup", "ItemSourceListView", "ItemSourceThumbnail", "ItemSourceUtils", "AllResourceDownloadConfirmPopup", "MenuSettingConfigView", "MenuSettingPopup", "MenuSettingQualityView", "MenuSettingTabView", "MenuSettingViewBase", "ItemNoticeWindow", "SimplePrefabArrowView", "SimplePrefabViewBase", "CharacterMatrixThumbnail", "DeckMatrixThumbnail", "EnemyMatrixThumbnail", "EquipmentMatrixThumbnail", "EventLogoThumbnail", "ItemMatrixThumbnail", "ItemWideThumbnail", "LoginBonusMatrixThumbnail", "MatrixThumbnail", "MatrixThumbnailBase", "MatrixThumbnailUtils", "MemorialMatrixThumbnail", "MemorialSquareMatrixThumbnail", "PresentMemorialMatrixThumbnail", "QuestSkipResultDropItemThumbnail", "ResultMatrixThumbnail", "SimpleTextThumbnail", "SimpleThumbnail", "SpecialRoomMatrixThumbnail", "TwoLineTextThumbnail", "UIHeaderCurrencyThumbnail", "WarehouseMaterialMatrixThumbnail", "UnlockEffectUtils", "AuthApis", "AuthService", "OAuth", "CommonNumber", "ResourceManager", "CommonButton", "MasterDatabase", "CommonNative", "DmmAndroidJsToJava", "Http", "HttpStatus", "NetworkReachability", "NetworkUtils", "RESTClient", "PaymentApis", "PaymentManager", "PaymentService", "BaseService", "ServiceManager", "Async", "Environment", "ErrorManager", "EventManager", "FixedTimeScheduler", "NoticeManager", "TextApis", "TextManager", "BattleData", "BattleConstants", "EnumTypes", "ShaderController", "shaderCode_GaussBlurs", "ActionController", "BaseGameManager", "EquipmentController", "SetTestBattleManager", "SkillController", "ArenaGameManager", "QuestGameManager", "RaidGameManager", "TowerGameManager", "TutorialGameManager", "ArenaPlayerUnit", "BattleAbility", "BattleAction", "BattleBossUnit", "BattleChara", "BattleDeckUnit", "BattleEquipment", "BattleMemorial", "BattleMonsterModel", "BattleMonsterUnit", "BattleNormalAttack", "BattlePlayerDoubleUnit", "BattlePlayerUnit", "BattleQuest", "BattleSkill", "BattleUnit", "Buff", "BuffMapper", "CheckTargetTriggerAbilityUtil", "EnemyAbilityConditionModel", "GameLoop", "RaidBattleBossUnit", "TowerBattleBossUnit", "TowerBattleMonsterUnit", "TowerBattlePlayerDoubleUnit", "TowerBattlePlayerUnit", "AdjustHateWeightFromEnemy", "AllCounter", "AtkChange", "AtkChangeByBuffCount", "AtkChangeByElement", "AtkChangeForEquipment", "AtkChangeStockabel", "AutoPlusSkillRate", "Confuse", "CriticalChanceUp", "DamageChangeByElement", "DarknessOnAll", "DarknessOnNormalAttk", "DeadlyPoison", "DeathSentence", "DefChange", "DefChangeByBuffCount", "DefChangeForEquipment", "DefChangeStockable", "Erosion", "HpChange", "HpChangeForEquipment", "HpChangeStockable", "ImmuneBadCondition", "LowHpAtkChange", "LowHpDefChange", "NormalAttackCounter", "NormalAttackEvasion", "NormalAttackHpDrain", "Paralysis", "PlusCastBadConditionChance", "PlusSkillRate", "PlusUnisonAttackChance", "PlusUnisonAttackPower", "Poison", "PreventBadCondition", "RandomAttack", "RecoveryLimitUp", "RecoveryPowerUp", "Regeneration", "SealPlusSkillRate", "SkillDamageUp", "Sleep", "Stun", "BattlePlayerUnitByJson", "ArenaRankUpPopup", "ArenaResultSubRoot", "BattlePausePopup", "BattleResultSubRoot", "PvPStartAnimSubRoot", "RaidResultSubRoot", "ResultRankUpPopup", "TowerResultSubRoot", "GameEffectQueue", "BattleDebugLogManager", "SetTestBattleBtnOBJ", "AbilityController", "BattleBossFunction", "BattleFunction", "BattleResourceFunction", "BattleResult", "CommonFunction", "TriggerConditionCheckController", "TriggerConditionFunction", "BattleDataLoader", "BattleEffectThumbnail", "BattleEventController", "BattleInfoDeckUnit", "BattleLoadRoot", "BattleSkillAbilityThumbnail", "BattleThumbnail", "BuffEffectView", "CameraController", "EffectEnd", "SpineEventInterpreter", "TrialDamageShow", "skillShow", "unisonShow", "PvPStartAnimGameRoot", "PvPStartAnimPlayerInfoView", "buffNumberShow", "damageShow", "healShow", "ArenaPoolManager", "PoolManager", "ArenaResultRankGaugeView", "BossEventPointResultView", "QuestResultExpGaugeView", "RaidResultDamageView", "RaidResultExpGaugeView", "ResultCharacterExpView", "ResultDropItemWindow", "ResultEventPointWindow", "ResultPlayerRankView", "ResultSubMissionDetailPopup", "ResultSubMissionStarView", "SubMissionThumbnailView", "ArenaGameRoot", "GameRoot", "QuestGameRoot", "AbilityCutinMessageView", "AbilityCutinView", "ArenaUIManager", "ArmorBreakAnimation", "ArmoredAnimation", "BattleUIManager", "BeatCountIcon", "RageBorderIcon", "RaidBattleUIManager", "SkillCutinMessageView", "SkillCutinView", "UnisonCutinView", "BattlePauseHelpView", "BattlePauseInfoEnemyView", "BattlePauseInfoPlayerView", "BattlePauseInfoViewBase", "BattlePauseSettingView", "BattlePauseTabView", "BattlePauseViewBase", "BuffHelpThumbnail", "BaseUnitCtrl", "BossUnitCtrl", "MonsterAvatarCtrl", "MonsterUnitCtrl", "PlayerUnitCtrl", "PvPEnemyUnitCtrl", "BattleSessionModel", "BoostModel", "CharacterLinkUnitModel", "CharacterModel", "ComebackModel", "DeckModel", "EquipmentModel", "FurnitureModel", "ItemModel", "LinearMissionModel", "LotteryModel", "MemorialDeckModel", "MemorialModel", "MissionModel", "OrderPackModel", "PictureBookBaseModel", "PictureBookDetailModel", "PrefModel", "PvPModel", "QuestModel", "RaceCharacterModel", "RaceSessionModel", "RaidModel", "RoomFurnitureModel", "RoomModel", "SolidEquipmentModel", "SoundModel", "StoryModel", "TowerSessionModel", "UserCharacterAbilityEffectModel", "UserCharacterAbilityGroupModel", "UserCharacterAbilityMainModel", "UserCharacterSkillEffectModel", "UserCharacterSkillMainModel", "UserModel", "WarehouseCharacterModel", "WarehouseEquipmentModel", "WarehouseMaterialModel", "PvPCharacterModel", "PvPDeckModel", "PvPEquipmentModel", "PvPPictureBookDetailModel", "PvPSolidEquipmentModel", "ExCharacterAbilityEffectModel", "ExCharacterAbilityGroupModel", "ExCharacterAbilityMainModel", "ExCharacterAwakeConditionModel", "ExCharacterAwakeEffectModel", "ExCharacterAwakeGroupModel", "ExCharacterAwakeMainModel", "ExCharacterAwakeMaterialModel", "ExCharacterGroupModel", "ExCharacterMainModel", "ExCharacterSkillMainModel", "ExEquipmentMainModel", "ExEventFriendshipCharacterModel", "ExEventFriendshipModel", "ExEventMainModel", "ExEventMemorialModel", "ExExchangeItemDetailModel", "ExExchangeMainModel", "ExExchangePointDetailModel", "ExItemMainModel", "ExLinearMissionDetailModel", "ExLinearMissionMainModel", "ExLinearMissionRewardModel", "ExMemorialAbilityGroupModel", "ExMemorialAbilityMainModel", "ExMemorialMainModel", "ExMissionMainModel", "ExShopDetailModel", "ExSoundMainModel", "ExUniqueMissionModel", "ExMyPageNewsModel", "ExMyPagePopupModel", "ExCharacterEvolutionEffectModel", "ExCharacterEvolutionMainModel", "ExCharacterEvolutionMaterialModel", "ExQuestAreaModel", "ExQuestScenarioModel", "ExQuestStageConditionModel", "ExQuestStageModel", "ExQuestStageSeasonModel", "ExQuestWorldModel", "ExRaceAbilityEffectGroupModel", "ExRaceAbilityEffectModel", "ExRaceAbilityGroupModel", "ExRaceAbilityMainModel", "ExRaceAreaModel", "ExRaceCharacterMainModel", "ExRaceCommentaryTextModel", "ExRaceMainModel", "ExRaceObstacleModel", "ExRaceRewardModel", "ExRaceStageModel", "ExRaceTextModel", "ExFurnitureMainModel", "ExStoryCabinModel", "ExStoryCategoryModel", "ExStoryDetailModelBase", "ExStoryEventModel", "ExStoryGachaModel", "ExStoryGroupModel", "ExStoryMemorialEventOtherModel", "ExStoryMemorialModel", "ExStoryOtherModel", "ExStoryPictureBookModel", "ExStoryQuestModel", "ExStoryRoomModel", "ExStoryTutorialModel", "ExStoryVoiceModel", "BoostGroupModel", "BossEventPointModel", "BossGaugeColorModel", "BossRageAnimationModel", "BossStageModel", "CabinMissionDetailModel", "CabinMissionMainModel", "CabinMissionModel", "CabinMissionRewardModel", "CampaignModel", "CharacterAbilityConditionModel", "CharacterAbilityEffectModel", "CharacterAbilityGroupModel", "CharacterAbilityMainModel", "CharacterAbilityUpModel", "CharacterAlterModel", "CharacterAwakeConditionModel", "CharacterAwakeEffectModel", "CharacterAwakeGroupModel", "CharacterAwakeMainModel", "CharacterAwakeMaterialModel", "CharacterContentsModel", "CharacterEvolutionEffectModel", "CharacterEvolutionMainModel", "CharacterEvolutionMaterialModel", "CharacterExceedLimitModel", "CharacterFavoriteModel", "CharacterGroupModel", "CharacterGroupSeasonModel", "CharacterLevelModel", "CharacterLinkModel", "CharacterMainModel", "CharacterMaterialModel", "CharacterNormalAttackModel", "CharacterSellBonusModel", "CharacterSkillEffectModel", "CharacterSkillMainModel", "CharacterSkillUpModel", "CharacterSkillUpRateModel", "CharacterStandPositionModel", "CharacterTextModel", "ComebackGachaModel", "ComebackGroupModel", "ComebackLoginBonusModel", "ComebackMainModel", "ComebackNewsModel", "ComebackPopupModel", "ComebackShopModel", "DmmModel", "EquipmentAbilityConditionModel", "EquipmentEffectModel", "EquipmentExceedLimitItemModel", "EquipmentExceedLimitModel", "EquipmentLevelModel", "EquipmentMainModel", "EquipmentMaterialModel", "EquipmentTimeModel", "ErrorModel", "EventBoostCharacterModel", "EventBoostEffectModel", "EventCharacterModel", "EventDamageRewardModel", "EventFriendshipCharacterModel", "EventFriendshipModel", "EventFriendshipRewardModel", "EventHelpModel", "EventItemModel", "EventMainModel", "EventMemorialModel", "EventPointRewardModel", "EventRewardRarityModel", "EventSeasonModel", "EventStoryLinkModel", "EventSubHelpModel", "ExceedLimitAlternateItemModel", "ExchangeCharacterConditionModel", "ExchangeCouplingVoteGroupModel", "ExchangeCouplingVoteLineupModel", "ExchangeGroupModel", "ExchangeItemDetailModel", "ExchangeMainModel", "ExchangePointDetailModel", "FreeStoryModel", "FurnitureCategoryModel", "FurnitureCollectModel", "FurnitureCostModel", "FurnitureMainModel", "FurnitureStoryModel", "FurnitureStorySampleModel", "FurnitureTypeModel", "GachaCautionModel", "GachaCharacterConditionModel", "GachaContentsModel", "GachaDiscountModel", "GachaFixGroupModel", "GachaLineupModel", "GachaMainModel", "GachaOddsModel", "GachaPresentGroupModel", "GachaStepModel", "InitCharacterModel", "InitEquipmentModel", "InitItemModel", "ItemApRecoveryGemModel", "ItemCategoryModel", "ItemMainModel", "ItemQuestLockModel", "ItemRecipeModel", "ItemSelectModel", "ItemSellBonusModel", "ItemSetModel", "ItemStoryReleaseModel", "ItemVoteModel", "LinearMissionDetailModel", "LinearMissionMainModel", "LinearMissionRewardModel", "LoadingCharacterModel", "LoadingIllustModel", "LoadingMainModel", "LoadingTipsModel", "LoginBonusModel", "LoginPackMainModel", "LoginPackRewardModel", "LoginRewardModel", "MemorialAbilityConditionModel", "MemorialAbilityEffectModel", "MemorialAbilityGroupModel", "MemorialAbilityMainModel", "MemorialCollaboModel", "MemorialConvertModel", "MemorialExceedLimitModel", "MemorialExchangeDetailModel", "MemorialLevelModel", "MemorialMainModel", "MemorialShopDetailModel", "MemorialStatusModel", "MemorialTextModel", "MinigameCharacterMainModel", "MinigameCharacterTextModel", "MinigameMainModel", "MissionDetailModel", "MissionMainModel", "MissionRewardModel", "MyPageBannerModel", "MyPageEventModel", "MyPageMainModel", "MyPageNewsModel", "MyPagePopupModel", "PanelMissionHelpModel", "PresentMessageModel", "PvPClassModel", "PvPClassRewardModel", "PvPMainModel", "QuestAchieveModel", "QuestAreaModel", "QuestDropModel", "QuestEventPointModel", "QuestIconChangeModel", "QuestIconModel", "QuestRestrictionGroupModel", "QuestRestrictionMainModel", "QuestScenarioModel", "QuestStageConditionModel", "QuestStageModel", "QuestStageSeasonModel", "QuestWorldBgmModel", "QuestWorldModel", "RaceAbilityEffectGroupModel", "RaceAbilityEffectModel", "RaceAbilityGroupModel", "RaceAbilityMainModel", "RaceAreaModel", "RaceCharacterFreeModel", "RaceCharacterMainModel", "RaceCommentaryTextModel", "RaceEffectTargetModel", "RaceEffectTimingModel", "RaceEffectTypeModel", "RaceEffectValueTypeModel", "RaceFortifyModel", "RaceMainModel", "RaceObstacleModel", "RaceRewardModel", "RaceStageModel", "RaceStatusModel", "RaceTextModel", "RaceTopTextModel", "RaidBattleModel", "RaidBattleTypeModel", "RaidRewardGroupModel", "RaidRewardModel", "RoomCharacterFrameModel", "RoomMainModel", "ShopDetailConditionModel", "ShopDetailModel", "ShopEventItemConditionModel", "ShopListGroupModel", "ShopMainModel", "ShopOrderPackModel", "ShopPopupModel", "ShopSideGroupModel", "SoundMainModel", "SpecialRoomActionModel", "SpecialRoomBaseSpineModel", "SpecialRoomConditionalModel", "SpecialRoomMainModel", "SpecialRoomTapPointModel", "SpecialRoomTextModel", "StoryCabinModel", "StoryCategoryModel", "StoryEventModel", "StoryGachaModel", "StoryGroupModel", "StoryMemorialEventOtherModel", "StoryMemorialModel", "StoryOtherModel", "StoryPictureBookModel", "StoryQuestModel", "StoryRoomModel", "StoryTutorialModel", "StoryVoiceModel", "TowerMainModel", "TowerRewardGroupModel", "TowerRewardModel", "TutorialEventModel", "TutorialMainStepModel", "TutorialSkipModel", "TutorialSubStepModel", "UniqueMissionModel", "UserBuffHelpModel", "UserHelpModel", "UserHowToPlayModel", "UserMainModel", "UserProgressModel", "UserBasicInfoModel", "UserBoostModel", "UserCabinMissionModel", "UserCharacterLinkUnitModel", "UserCharacterModel", "UserComebackModel", "UserCouplingVoteSelectModel", "UserDeckModel", "UserEquipmentModel", "UserEventFriendshipItemModel", "UserEventItemModel", "UserExchangeHistoryModel", "UserFurnitureModel", "UserGachaModel", "UserGemModel", "UserItemModel", "UserLinearMissionModel", "UserLoginPackModel", "UserLotteryModel", "UserMemorialDeckModel", "UserMemorialModel", "UserMinigameModel", "UserMissionModel", "UserNoticeModel", "UserOrderPackModel", "UserPictureBookBaseModel", "UserPictureBookDetailModel", "UserPrefModel", "UserPurchaseHistoryModel", "UserPvPModel", "UserQuestModel", "UserRaceCharacterModel", "UserRaceSessionModel", "UserRaidModel", "UserRoomLayoutModel", "UserRoomModel", "UserShopHistoryModel", "UserSolidEquipmentModel", "UserSoundModel", "UserStoryModel", "UserTowerSessionModel", "UserWarehouseCharacterModel", "UserWarehouseEquipmentModel", "UserWarehouseMaterialModel", "CabinUtils", "CampaignUtils", "CharacterAbilityUtils", "CharacterAwakeUtils", "CharacterEquipmentUtils", "CharacterParameterUtils", "CharacterSkillUtils", "CharacterUtils", "DeckAutoUtils", "DeckUtils", "EquipmentAbilityUtils", "EquipmentUtils", "EventPointUtils", "EventUtils", "ExchangeUtils", "FilterUtils", "FurnitureUtils", "GachaUtils", "HistoryUtils", "ItemAutoSellUtils", "ItemConsumeUtils", "ItemUtils", "LinearMissionUtils", "LoadingUtils", "LotteryUtils", "MemorialUtils", "MissionUtils", "NewsUtils", "NoticeUtils", "PictureBookUtils", "PresentUtils", "PvPUtils", "QuestConditionUtils", "QuestUtils", "RaidUtils", "RoomUtils", "ShopUtils", "StoryUtils", "TowerUtils", "UserProgressUtils", "UserUtils", "VipMissionUtils", "WarehouseBringUtils", "WarehouseConvertUtils", "WarehouseUtils", "BootRoot", "DummyLogin", "LocalStartRoot", "LoginRoot", "StartRoot", "AttributeQuestViewSetting", "AttributeQuestRoot", "AttributeQuestTopSubRoot", "AttributeQuestRootUtils", "AreaAttributeQuestThumbnailView", "ResourceDownloadRoot", "RestoreBattleRoot", "ChallengeQuestViewSetting", "ChallengeQuestRoot", "ChallengeQuestSubRoot", "ChallengeQuestUtils", "ChallengeRootUtils", "ChallengeQuestListView", "ChallengeQuestNormalExTabView", "ChallengeQuestStageThumbnail", "DeckViewSetting", "DeckRoot", "DeckRootBase", "DeckCharacterSelectSubRoot", "DeckMemorialSelectSubRoot", "DeckSelectSubRoot", "DeckRootUtils", "AutoDeckEditPopup", "DeckBattleParameterView", "DeckCharacterDetailPopup", "DeckCharacterDetailStatusView", "DeckCharacterSelectSideView", "DeckMemorialSelectSideView", "DeckSwapReleaseCharacterPopup", "DeckSwapSelectCharacterPopup", "DeckTypeSwitchView", "EquipmentAllRemoveConfirmPopup", "PasteDeckPopup", "DeckTabSimpleView", "DeckTabView", "DeckTabViewBase", "DeckWithGaugeTabSimpleView", "DeckUnitListSimpleView", "DeckUnitListView", "DeckUnitListViewBase", "DeckUnitListWithGaugeSimpleView", "CharacterEquipmentListView", "DeckUnitEquipmentListView", "DeckUnitMemorialView", "DeckUnitSimpleThumbnail", "DeckUnitSupportThumbnail", "DeckUnitThumbnail", "DeckUnitThumbnailBase", "DeckUnitWithGaugeSimpleThumbnail", "EquipmentViewSetting", "EquipmentRoot", "EquipmentAlertPopup", "EquipmentBulkFullFortifyCompletePopup", "EquipmentBulkFullFortifyConfirmPopup", "EquipmentBulkFullFortifyMaterialSelectPopup", "EquipmentDetailPopup", "EquipmentExceedLimitCompletePopup", "EquipmentExceedLimitConfirmPopup", "EquipmentExceedLimitItemPopup", "EquipmentFortifyCompletePopup", "EquipmentFortifyConfirmPopup", "EquipmentSelectSubRoot", "EquipmentSellCompletePopup", "EquipmentSellConfirmPopup", "SolidConfirmPopup", "EquipmentRootUtils", "EquipmentCharacterTabView", "EquipmentDescriptionTabView", "EquipmentExceedLimitItemThumbnail", "EquipmentFortifyExceedLimitSettingView", "EquipmentSelectTabView", "EquipmentDetailTabView", "EquipmentDetailDescriptionView", "EquipmentDetailExceedLimitListView", "EquipmentDetailExceedLimitThumbnail", "EquipmentDetailStatusView", "EquipmentDetailViewBase", "EquipmentExceedLimitAbilityThumbnail", "EquipmentExceedLimitConfirmMaterialView", "EquipmentExceedLimitDifferenceView", "EquipmentListViewBase", "EquipmentProtectSelectListView", "EquipmentUseCountThumbnail", "EquipmentListWithSideViewBase", "EquipmentSelectSideViewBase", "EquipmentBringSelectSideView", "EquipmentExceedLimitMaterialSelectSideView", "EquipmentFortifyMaterialSelectSideView", "EquipmentMultipleSelectSideViewBase", "EquipmentSellSelectSideView", "EquipmentExceedLimitItemSelectedView", "EquipmentExceedLimitProgressView", "EquipmentFortifyProgressView", "EquipmentProgressSimpleView", "EquipmentExceedLimitTargetSelectSideView", "EquipmentFortifyTargetSelectSideView", "EquipmentSingleSelectSideViewBase", "EquipmentAbilityListView", "EquipmentSelectSideCharacterStatusView", "EquipmentSelectSideEquipmentAbilityThumbnail", "EquipmentSelectSideEquipmentStatusView", "EquipmentBringSelectListView", "EquipmentExceedLimitMaterialSelectListView", "EquipmentFortifyMaterialSelectListView", "EquipmentMultipleSelectListWithSideViewBase", "EquipmentSellSelectListView", "EquipmentExceedLimitTargetSelectListView", "EquipmentFortifyTargetSelectListView", "EquipmentSingleSelectListWithSideViewBase", "EventQuestConst", "EventQuestViewSetting", "EventRegularQuestViewSetting", "EventSpecialAdventWarQuestViewSetting", "EventQuestRoot", "EventQuestRootBase", "EventRegularQuestRoot", "EventSpecialAdventWarQuestRoot", "EventQuestStageSelectSubRoot", "EventQuestTopSubRoot", "EventQuestTopSubRootBase", "EventRegularQuestEquipmentBattleStartConfirmSubRoot", "EventRegularQuestTopSubRoot", "EventSpecialAdventWarQuestStageSelectSubRoot", "EventSpecialAdventWarQuestTopSubRoot", "EventFriendshipRewardListThumbnail", "EventQuestFrameThumbnailBase", "EventQuestItemFrameThumbnail", "EventQuestPointFrameThumbnail", "EventQuestPointRewardListThumbnail", "BossRageInfoThumbnail", "EventRegularQuestAdventWarStageThumbnail", "EventRegularQuestEquipmentThumbnail", "ScoreAttackEventDamageThumbnail", "TrialMissionThumbnail", "EventQuestRootUtils", "EventRegularQuestRootUtils", "EventSpecialAdventWarQuestRootUtils", "EventFriendshipGaugeView", "EventFriendshipRewardListPopup", "EventFriendshipView", "EventQuestAdventWarTabView", "EventQuestDifficultyUnlockPopup", "EventQuestHowToPlayPopup", "EventQuestNormalExTabView", "EventQuestPointRewardListPopup", "EventQuestStackRewardListPopup", "EventSpecialAdventWarQuestFrameInfoView", "TrialMissionPopup", "BossDetailPopup", "BossEventTopView", "TrialBossDetailPopup", "TrialSkillAbilityThumbnail", "EventRegularQuestAdventWarStageListView", "EventRegularQuestEquipmentAutoDetailPopup", "EventRegularQuestEquipmentItemUnlockPopup", "EventRegularQuestEquipmentListView", "ExchangeConst", "ExchangeViewSetting", "ExchangeRoot", "ExchangeCouplingVoteSelectConfirmPopup", "ExchangeCouplingVoteSelectPopup", "ExchangeCouplingVoteSelectTargetListView", "ExchangeCouplingVoteSelectedListView", "ExchangeCurrencyShortagePopup", "ExchangeItemConfirmPopup", "ExchangeItemEventItemConfirmPopup", "ExchangeItemEventItemPopup", "ExchangeItemListConfirmPopup", "ExchangeItemListDetailPopup", "ExchangeItemListPopup", "ExchangeItemMultipleConfirmPopup", "ExchangeItemShortagePopup", "ExchangeItemSingleConfirmPopup", "ExchangeItemSinglePopup", "ExchangeSubRoot", "CurrencyThumbnail", "ExchangeDetailThumbnailBase", "ExchangeEventDetailThumbnail", "ExchangeGroupTabButton", "ExchangeItemBaseThumbnail", "ExchangeItemDateThumbnail", "ExchangeItemDetailThumbnail", "ExchangeItemThumbnail", "ExchangeItemThumbnailByCouplingVote", "ExchangeItemWideThumbnail", "ExchangeItemWideThumbnailByCouplingVote", "ExchangeTabButton", "PointCurrencyThumbnail", "ExchangeRootUtils", "ExchangeGroupTabView", "ExchangeListSwitchView", "ExchangeItemConsumeByDateListView", "ExchangeListView", "ExchangeListViewBase", "ExchangeListViewByCouplingVote", "ExchangeNeedCurrencyItemHeaderView", "ExchangeNeedCurrencyPointHeaderView", "ExchangeSpendCurrencyItemFooterView", "ExchangeSpendCurrencyPointFooterView", "ExchangeTabView", "FirstLoginViewSetting", "TutorialConst", "FirstLoginAfterRoot", "FirstLoginRoot", "FirstLoginSubRoot", "TutorialHowToPlayPopup", "TutorialSkipPopup", "FirstLoginRootUtils", "TutorialUtils", "GachaCharacterDetailPopup", "GachaMemorialDetailPopup", "GachaPresentListDetailPopup", "GachaPresentListTabView", "GachaPresentSetItemListDetailPopup", "GachaTicketPopup", "GachaTicketThumbnail", "GachaConst", "GachaViewSetting", "GachaRoot", "GachaPlayConfirmPopup", "GachaPrecautionsPopup", "GachaProvisionRatePopup", "GachaStepUpProvisionRatePopup", "GachaStoryConfirmPopup", "GachaTopSubRoot", "GachaTicketPlayConfirmPopup", "GachaProvisionRateUtils", "GachaRootUtils", "GachaCharacterDetailPopupStatusView", "GachaCharacterDetailStatusAbilityListView", "GachaCharacterDetailStatusAppendListViewBase", "GachaCharacterDetailStatusSkillListView", "GachaCharacterDetailStatusTabView", "GachaCharacterSummaryView", "GachaCurrencyItemThumbnail", "GachaCurrencyThumbnail", "GachaMemorialDetailBtnView", "GachaMemorialPieceThumbnail", "GachaNormalLogoView", "GachaNormalRollView", "GachaPlayBtnView", "GachaPlayBtnViewBase", "GachaPrecautionsTabView", "GachaProbablityRollView", "GachaProvisionRateMenuThumbnail", "GachaProvisionRateScrollView", "GachaProvisionRateScrollViewCharacterRateThumbnail", "GachaProvisionRateScrollViewMemorialRateThumbnail", "GachaProvisionRateScrollViewRarityThumbnail", "GachaProvisionRateThumbnail", "GachaRollViewBase", "GachaSideBannerThumbnail", "GachaStepUpPlayBtnView", "GachaStepUpProvisionRateMenuThumbnail", "GachaStepUpRollView", "GachaViewBase", "GachaSelectPickConfirmPopup", "GachaSelectPickPopup", "GachaSelectPickRollView", "GachaSelectPickSelectedListView", "GachaSelectPickTargetListView", "GachaNormalStillView", "GachaStepUpStillView", "GachaStillViewBase", "GachaTicketRollView", "GachaAnimationViewSetting", "GachaAnimationRoot", "GachaAnimationCharacterDetailPopup", "GachaAnimationSubRoot", "GachaRewardReceivePopup", "GachaAnimationRootUtils", "GachaAnimationRollView", "GachaAnimationView", "GachaCardLayoutHorizontalView", "GachaCardThumbnail", "GachaCharacterCardThumbnail", "GachaMemorialCardThumbnail", "GachaPresentItemDetailThumbnail", "GachaResultBtnViewBase", "GachaResultCardView", "GachaResultNormalBtnView", "GachaResultSelectPickBtnView", "GachaResultStepUpBtnView", "GachaResultTicketBtnView", "GachaLoadingRoot", "GalleryConst", "GalleryViewSetting", "GalleryRoot", "GalleryTopSubRoot", "GalleryRootUtils", "GalleryUtils", "GalleryBGView", "GalleryCharacterGroupListView", "GalleryCharacterGroupThumbnail", "GalleryContentsSelectTabView", "GalleryEpisodeSelectListView", "GalleryEpisodeThumbnail", "StoryConfirmPopup", "LoginBonusConst", "LoginBonusViewSetting", "LoginBonusRoot", "LoginBonusSubRoot", "LoginBonusUtils", "LoginBonusMovieView", "LoginBonusNormalExtendView", "LoginBonusNormalRibbon", "LoginBonusNormalView", "LoginBonusNormalViewBase", "LoginBonusReceivedPopup", "LoginBonusSdCharacterView", "LoginBonusSerifView", "LoginBonusSpecialTotalThumbnail", "LoginBonusSpecialView", "LoginBonusVariableNormalSDView", "LoginBonusVariableNormalStandView", "LoginBonusVariableViewBase", "LoginBonusViewBase", "MaintenanceViewSetting", "MaintenanceRoot", "MaintenanceSubRoot", "MaintenanceRootUtils", "CabinViewSetting", "MemorialViewSetting", "CabinRoot", "MemorialRoot", "CabinDiarySubRoot", "MemorialDetailSubRoot", "MemorialTopSubRoot", "CabinDiaryConditionThumbnail", "CabinMemorialThumbnail", "CabinMissionItemThumbnail", "CabinMissionStoryThumbnail", "CabinMissionThumbnail", "CabinMissionThumbnailBase", "CurrencyCountThumbnail", "LevelUpCurrencyCountThumbnail", "MemorialWideThumbnail", "CabinRootUtils", "MemorialRootUtils", "CabinDiaryConditionThumbnailListView", "CabinDiaryMissionView", "LevelUpCounterView", "MemorialCharacterDetailView", "MemorialCharacterExceedLimitConfirmPopup", "MemorialMatrixSelectListView", "MemorialStatusDetailView", "BackgroundController", "BackgroundView", "MinigameConstants", "MinigamePlayData", "MinigameObjectView", "MiniCharacterController", "MiniCharacterData", "MiniCharacterView", "MiniExtraCharacterController", "MiniExtraCharacterView", "TrapController", "TrapView", "TrapFireballController", "TrapFireballView", "TrapGakeController", "TrapIkeController", "TrapIwaController", "TrapIwaView", "MinigameManager", "TrapManager", "MinigameRoot", "MinigameCharacterSelectSubRoot", "MinigameCutinSubRoot", "MinigameResultSubRoot", "MinigameRootUtils", "MissionConst", "MissionViewSetting", "MissionRoot", "MissionResultAllPopup", "MissionResultPopup", "MissionSelectRewardPopup", "MissionTabView", "EmptyContentPanelView", "EmptyContentPanelViewFactory", "MissionRootUtils", "MissionBackButton", "MissionEventHeaderThumbnailView", "MissionSelectRewardThumbnail", "MissionThumbnailView", "MissionDetailEventTopView", "MissionDetailMileageTopView", "MissionDetailNormalTopView", "MissionDetailTabButton", "MissionDetailTopViewBase", "MissionDetailEventTabView", "MissionDetailListView", "MissionDetailMileageGaugeView", "MissionDetailMileageTabView", "MissionDetailTabViewBase", "MissionScrollView", "HomeConst", "HomeViewSetting", "HomeRoot", "ExchangeResetNoticePopup", "LoginPackReceivePopup", "LotteryTicketConfirmPopup", "MinigameSelectPopup", "MyPageDeckCharacterGroupListView", "MyPageDeckCharacterSelectPopup", "MyPageDeckMemorialSelectPopup", "MyPageDeckPopup", "MyPageDeckSpecialRoomListView", "MyPageDeckSpecialRoomSelectPopup", "MyPageDeckSpecialRoomView", "MyPageNewsPopup", "MyPagePopup", "SoundMuseumPopup", "SoundMuseumVolumePopup", "SoundPurchaseConfirmPopup", "PanelMissionPopup", "PanelMissionRewardConfirmPopup", "VipMissionPopup", "HomeRootUtils", "BannerBtnView", "BannerRollView", "BannerView", "EventMemorialOtherStoryView", "MyPageCharacterView", "MyPageDeckMemorialScrollView", "MyPageEventQuestBannerView", "MyPageEventQuestThumbnail", "MyPageMainView", "SoundMuseumButton", "SoundMuseumThumbnail", "SoundPlayerView", "MyPageDeckCharacterView", "MyPageDeckMemorialView", "MyPageNewsMainContentView", "MyPageNewsSideBannerBandView", "MyPageNewsSideBannerThumbnail", "PanelMissionListView", "PanelMissionTabView", "PanelMissionAchievementThumbnail", "PanelMissionTabButton", "PanelMissionThumbnail", "PanelMissionThumbnailBase", "VipMissionProgressInfoThumbnail", "VipMissionProgressView", "VipMissionPurchaseBtnThumbnail", "VipMissionShopItemThumbnail", "NormalQuestViewSetting", "NoramlQuestRoot", "NormalQuestRootUtils", "PresentBoxViewSetting", "PresentConst", "PresentBoxRoot", "MemorialConvertCompletePopup", "PresentBoxSubRoot", "PresentConfirmSimplePopup", "PresentFilterPopup", "PresentItemListDetailPopup", "PresentRandomReceiveCompletePopup", "PresentBoxRootUtils", "MemorialConvertLine", "PresentConfirmSimpleListPopup", "PresentItemDetailThumbnail", "PresentReceiveDetailThumbnail", "PresentScrollView", "PresentThumbnailView", "ProfileViewSetting", "ProfileRoot", "ProfileSubRoot", "UserRenamePopup", "ProfileRootUtils", "ProfileCharacterView", "ProfileView", "PromoteCharacterDetailViewSetting", "PromoteCharacterSelectViewSetting", "PromoteCharacterDetailRoot", "PromoteCharacterRootBase", "PromoteCharacterSelectRoot", "PromoteCharacterAwakeInfoPopup", "PromoteCharacterDetailPopup", "PromoteCharacterDetailSubRoot", "PromoteCharacterEquipmentSelectPopup", "PromoteCharacterEquipmentSelectSubRoot", "PromoteCharacterExceedLimitCompletePopup", "PromoteCharacterExceedLimitMaterialSelectSubRoot", "PromoteCharacterFortifyCompletePopup", "PromoteCharacterFortifyMaterialSelectSubRoot", "PromoteCharacterLoadMapInfoPopup", "PromoteCharacterMaterialItemDetailPopup", "PromoteCharacterMaterialSelectSubRoot", "PromoteCharacterSelectSubRoot", "PromoteCharacterSellCompletePopup", "PromoteCharacterSellConfirmPopup", "PromoteCharacterSkillFortifyCompletePopup", "PromoteCharacterSkillFortifyMaterialSelectSubRoot", "PromoteEquipmentSwapPopup", "SkillAbilitySimplePopup", "PromoteCharacterAbilityFortifyConfirmPopup", "PromoteCharacterAwakeConfirmPopup", "PromoteCharacterConfirmPopupBase", "PromoteCharacterExceedLimitConfirmPopup", "PromoteCharacterFortifyConfirmPopup", "PromoteCharacterSkillBulkFortifyConfirmPopup", "PromoteCharacterSkillFortifyConfirmPopup", "PromoteCharacterDetailRootUtils", "PromoteCharacterSelectRootUtils", "AlertPopup", "PromoteCharacterAlertPopup", "PromoteCharacterDetailImageView", "PromoteCharacterDetailTopTabView", "PromoteCharacterMaterialSelectSideView", "PromoteCharacterSelectTabView", "EquipmentAbilitySimpleThumbnail", "PromoteCharacterAwakeDetailThumbnail", "PromoteCharacterAwakeSelectView", "PromoteCharacterAwakeSimpleThumbnail", "PromoteCharacterAwakeConditionViewBase", "PromoteCharacterAwakeMultipleConditionView", "PromoteCharacterAwakeSingleConditionView", "PromoteCharacterAwakePanelMultipleSelectView", "PromoteCharacterAwakePanelSingleSelectView", "PromoteCharacterAwakePanelViewBase", " PromoteCharacterDetailStatusEvolutionView", "PromoteCharacterDiffTargetView", "PromoteCharacterDifferenceView", "PromoteCharacterEvolutionCompletePopup", "PromoteCharacterEvolutionConfirmPopup", "PromoteCharacterLoadMapInfoTabView", "PromoteCharacterLoadMapInfoViewBase", "PromoteCharacterLoadMapInfoAbilityView", "PromoteCharacterLoadMapInfoAwakeView", "PromoteCharacterLoadMapInfoExceedLimitView", "PromoteCharacterLoadMapInfoSkillView", "PromoteCharacterLoadMapInfoAbilityListView", "PromoteCharacterLoadMapInfoAbilityTabView", "PromoteCharacterLoadMapInfoExceedLimitParamView", "PromoteCharacterLoadMapInfoExceedLimitTabView", "PromoteCharacterLoadMapInfoSkillListView", "PromoteCharacterAbilityFortifyThumbnail", "BattleParameterView", "CharacterExceedLimitIconThumbnail", "CharacterExceedLimitProgressView", "CharacterLevelProgressView", "CharacterLevelView", "PromoteCharacterDetailStatusParamViewBase", "PromoteCharacterDetailStatusUpMaterialListView", "PromoteCharacterDetailStatusUpMaterialThumbnail", "PromoteCharacterDetailStatusViewBase", "TotalBattleParameterView", "PromoteCharacterDetailReleaseAppendListView", "PromoteCharacterExceedLimitMaterialThumbnail", "PromoteCharacterDetailFortifyAppendThumbnail", "PromoteCharacterDetailPopupStatusView", "PromoteCharacterDetailStatusAppendListViewBase", "PromoteCharacterDetailStatusAppendThumbnailBase", "PromoteCharacterDetailStatusSkillAbilityScrollThumbnail ", "PromoteCharacterDetailStatusSkillAbilityThumbnail", "PromoteCharacterDetailStatusTabView", "PromoteCharacterDetailStatusAbilityListView", "PromoteCharacterDetailStatusAbilityView", "PromoteCharacterDetailPopupStatusEquipmentListView", "PromoteCharacterDetailStatusEquipmentLargeThumbnail", "PromoteCharacterDetailStatusEquipmentListView", "PromoteCharacterDetailStatusEquipmentThumbnail", "PromoteCharacterDetailStatusView", " PromoteCharacterDetailStatusExceedLimitView", "CharacterExceedLimitCharacterMaterialView", "CharacterExceedLimitItemMaterialView", "CharacterExceedLimitMaterialTabView", "CharacterExceedLimitMaterialViewBase", "PromoteCharacterDetailStatusFortifyLevelView", "PromoteCharacterDetailStatusFortifyMaterialListView", "PromoteCharacterDetailStatusFortifyMaterialTabView", "PromoteCharacterDetailStatusFortifyView", "PromoteCharacterDetailStatusSkillListView", "PromoteCharacterDetailStatusSkillMaterialListView", "PromoteCharacterDetailStatusSkillView", "PromoteCharacterBringSelectListView", "PromoteCharacterEquipmentSelectListView", "PromoteCharacterExceedLimitMaterialSelectListView", "PromoteCharacterFortifyMaterialSelectListView", "PromoteCharacterProtectSelectListView", "PromoteCharacterSelectListViewBase", "PromoteCharacterSellSelectListView", "PromoteCharacterSkillFortifyMaterialSelectListView", "PromoteCharacterTargetSelectListView", "PromoteCharacterBringSelectSideView", "PromoteCharacterEquipmentSelectSideView", "PromoteCharacterExceedLimitMaterialSelectSideView", "PromoteCharacterFortifyMaterialSelectSideView", "PromoteCharacterSellSelectSideView", "PromoteCharacterSkillFortifyMaterialSelectSideView", "PromoteCharacterTargetSelectSideView", "MaterialCharacterInfoView", "PromoteCharacterExceedLimitMaterialSelectSideListView", "PromoteCharacterSimpleAppendListView", "PromoteCharacterSimpleAppendThumbnail", "PromoteCharacterSimpleDetailAppendThumbnail", "SimpleAppendThumbnailBase", "PromoteCharacterSelectPopupTabView", "PvPViewSetting", "PvPRoot", "PvPBattleStartConfirmSubRoot", "PvPDeckSelectSubRoot", "PvPTopSubRoot", "PvPRootUtils", "PvPBattlePlayerDetailView", "PvPPlayerStatusView", "PvPTopTabView", "PvPBattlePlayerListView", "PvPClassListView", "PvPListViewBase", "PvPClassThumbnail", "PvPBattlePlayerThumbnail", "PvPPlayerThumbnail", "PvPPlayerThumbnailBase", "PvPRankingPlayerThumbnail", "QuestViewSetting", "QuestRoot", "QuestRootBase", "BattleStartConfirmSubRoot", "BattleStartConfirmSubRootBase", "QuestAreaStageSelectSubRoot", "QuestDropInfoPopup", "QuestEnemyInfoPopup", "QuestEventSelectSubRoot", "QuestTopSubRoot", "QuestWorldSelectSubRoot", "QuestRootUtils", "AreaThumbnailView", "AutoDetailPopup", "AutoDisplayWindow", "AutoEndPopup", "AutoStopDropItemListView", "AutoStopPopup", "BulkSkipDetailPopup", "QuestBoostEventListView", "QuestBoostUnitPopup", "QuestEventBannerThumbnail", "QuestEventListView", "QuestForceSolidEquipmentCountOverPopup", "QuestListSwitchView", "QuestNormalExTabView", "QuestNormalExTabViewBase", "QuestSkipCharacterAnimationView", "QuestSkipListThumbnail", "QuestSkipResultPopup", "QuestSkipResultRankUpPopup", "QuestStageThumbnail", "QuestSubMissionPopup", "QuestWorldScenarioTabView", "RankUpPopupBase", "SkipDetailPopup", "SpineMinifySettingCautionPopup", "TrialStackDamageResultPopup", "WorldPageScrollView", "WorldThumbnailView", "QuestListViewBase", "QuestAreaAttributeListView", "QuestAreaListViewBase", "QuestAreaNormalListView", "QuestAreaWeekListView", "QuestStageAttributeListView", "QuestStageEventListView", "QuestStageListViewBase", "QuestStageNormalListView", "QuestStageWeekListView", "QuestionnaireViewSetting", "QuestionnaireRoot", "QuestionnaireInputConfirmPopup", "QuestionnaireSubRoot", "QuestionnaireRootUtils", "QuestionnaireAnswerButtonThumbnail", "QuestionnaireInputThumbnail", "QuestionnaireListView", "QuestionnaireRadioButton", "QuestionnaireTabButton", "QuestionnaireTabView", "QuestionnaireTitleThumbnail", "RaceTopViewSetting", "RaceAllTrapControllerBase", "RaceSingleTrapControllerBase", "RaceTrapCliffController", "RaceTrapControllerBase", "RaceTrapFireballController", "RaceTrapLakeController", "RaceTrapRockController", "RaceEventCommentaryEndController", "RaceEventCommentarySpurtController", "RaceEventCommentaryStartController", "RaceEventController", "RaceEventExCharactersAppearController", "RaceEventExCharactersOutController", "RaceEventExCharactersRunController", "RaceEventSpecialCharacterAccelerationController", "RaceEventSpecialCharacterAppearController", "RaceEventSpecialCharacterFallController", "RaceCharacterData", "RaceData", "RaceDataUtils", "RaceStageData", "RaceEventManager", "RaceGameManager", "RaceGameManagerBase", "RaceTrapManager", "TrapManagerBase", "RaceGameRoot", "RaceTopRoot", "RaceCharacterPurchaseConfirmPopup", "RaceCharacterStatusInfoPopup", "RacePromoteCharacterFortifyCompletePopup", "RacePromoteCharacterFortifyConfirmPopup", "RacePromoteCharacterPopup", "RaceRewardListPopup", "RaceSdCharacterPurchasePopup", "RaceStageSelectPopup", "RaceStartConfirmPopup", "RaceTopSubRoot", "RaceCharacterSelectThumbnail", "RaceObstacleThumbnail", "RacePromoteMaterialThumbnail", "RacePurchaseSdCharacterSelectThumbnail", "RaceRewardListThumbnail", "RaceStageThumbnail", "RaceAbilityFunctions", "RaceTopRootUtils", "RaceUtils", "RaceCharacterAbilityView", "RaceCharacterSelectView", "RaceCharacterStatusDetailView", "RaceCharacterStatusView", "RaceCharacterStatusViewBase", "RaceGameCommentaryView", "RaceGameHeaderView", "RaceGameResultView", "RacePromoteCharacterStatusView", "RacePromoteMaterialListView", "RacePromoteMaterialSelectTabView", "RaceStageListView", "RaceStatusView", "RaceTopBGView", "RaidViewSetting", "RaidRoot", "RaidBattleSelectSubRoot", "RaidBattleStartConfirmSubRoot", "RaidQuestSelectSubRoot", "RaidResultPopup", "RaidSendRescueConfirmPopup", "RaidTopSubRoot", "RaidBattleDetailConfirmPopup", "RaidBattleDetailPopupBase", "RaidResultWinPopup", "RaidRootUtils", "RaidBattleAppearView", "RaidBattleSelectTabView", "RaidQuestListView", "RaidQuestStageThumbnail", "RaidQuestStoryThumbnail", "RaidQuestThumbnailBase", "RaidRankingPlayerThumbnail", "EntryRaidBattleListView", "FinishedRaidBattleListView", "PublicRaidBattleListView", "RaidBattleListViewBase", "RaidBattleThumbnail", "RaidGachaResultViewSetting", "RaidGachaViewSetting", "RaidGachaResultRoot", "RaidGachaRoot", "RaidGachaRootBase", "RaidGachaDescriptionPopup", "RaidGachaLineupPopup", "RaidGachaPlayCountConfirmPopup", "RaidGachaResetConfirmPopup", "RaidGachaResultSubRoot", "RaidGachaTopSubRoot", "RaidGachaResultRootUtils", "RaidGachaRootUtils", "BoxPlayWaitView", "RaidGachaLineupRewardHeaderThumbnail", "RaidGachaLineupRewardThumbnail", "RaidGachaLineupTabButton", "RaidGachaLineupTabView", "RaidGachaLineupView", "RaidGachaResultListView", "RoomCharacterUIConst", "RoomCharacterViewSetting", "RoomConst", "RoomViewSetting", "RoomCharacterRoot", "RoomRoot", "RoomRootBase", "PlayAnimationPopup", "RoomCardDetailSubRoot", "RoomCardDetailVoicePlayPopup", "RoomCardEpisodeSubRoot", "RoomCharacterSkinSelectSubRoot", "RoomCharacterSubRoot", "RoomCollectFurnitureListPopup", "RoomFurnitureBuyConfirmPopup", "RoomFurnitureEpisodeSubRoot", "RoomFurnitureReleaseConfirmPopup", "RoomFurnitureSelectConfirmPopup", "RoomFurnitureSelectPopup", "RoomFurnitureSelectSubRoot", "RoomHowToGetFurniturePopup", "RoomPictureBookDetailContentsConfirmPopup", "RoomReleaseFurnitureEpisodePopup", "RoomTopSubRoot", "RoomSlideSubRootBase", "RoomCharacterRootUtils", "RoomRootUtils", "RoomCharacterCardThumbnail", "RoomCharacterContentSimpleThumbnail", "RoomCharacterContentThumbnail", "RoomCharacterGroupThumbnail", "RoomEpisodeContentsThumbnail", "RoomEpisodeThumbnail", "RoomHowToGetFurnitureThumbnail", "RoomCardDetailContentThumbnail", "RoomCardDetailContentsListView", "RoomCardDetailFriendshipPresentThumbnail", "RoomCardDetailFriendshipPresentsListView", "RoomCardDetailFriendshipView", "RoomCardDetailImageView", "RoomCardDetailTopTabView", "RoomCardDetailVoicePlayListView", "RoomCardDetailVoicePlayTabView", "RoomCardDetailVoicePlayThumbnail", "RoomCardDetailWholeView", "RoomAlterCardEpisodeListView", "RoomCardEpisodeListView", "RoomCardEpisodeListViewBase", "RoomCharacterFurnitureObjectView", "RoomCharacterUICollectThumbnail", "RoomCharacterUICollectView", "RoomCharacterUIStandView", "RoomCharacterUIView", "RoomWholeCharacterView", "RoomWholeFurnitureView", "RoomFurnitureEpisodeListView", "RoomFurnitureDetailCharacterListView", "RoomFurnitureDetailSelectWindow", "RoomFurnitureDetailShopWindow", "RoomFurnitureDetailWindowBase", "RoomFurnitureListView", "RoomFurnitureReleaseCharacterListView", "RoomFurnitureTabView", "RoomFurnitureThumbnail", "FriendshipItemThumbnail", "RoomTopCharacterGroupListView", "RoomTopSelectTabView", "RoomCardDetailVoicePlayWindowView", "ShopViewSetting", "ShopRoot", "ShopBoxExpansionConfirmPopup", "ShopBoxExpansionPopup", "ShopBoxExpansionPurchaseConfirmPopup", "ShopDmmPurchaseConfirmPopup", "ShopItemListDetailPopup", "ShopItemListDetailPopupBase", "ShopLoginPackPrecautionsPopup", "ShopOrderPackConfirmPopup", "ShopOrderPackItemListDetailPopup", "ShopOrderPackSelectPopup", "ShopPurchaseCompletePopup", "ShopPurchaseConfirmPopup", "ShopSelectSubRoot", "ShopSpecifiedCommercePopup", "SpotShopAppealPopup", "ShopRootUtils", "ShopDmmItemDetailIconThumbnail", "ShopDmmItemDetailListTab", "ShopDmmItemDetailListView", "ShopItemLargeThumbnail", "ShopItemThumbnail", "ShopItemWideThumbnail", "ShopPurchaseItemThumbnail", "ShopSelectTabView", "ShopSideBannerThumbnail", "ShopCampaignItemListView", "ShopExpansionItemListView", "ShopGemItemListView", "ShopItemListViewBase", "ShopNormalItemListView", "ShopSetItemListView", "ShopSpotArrivalListView", "ShopStepItemListItemGroup", "ShopStepItemListView", "ShopTrialItemListView", "SoundConst", "CommandSpecialRoomEvent", "CommandSpecialRoomEventOff", "CommandSpecialRoomMessage", "SpecialRoomCommandTypeList", "SpecialRoomRoot", "SpecialRoomSubRoot", "SpecialRoomEventUtils", "SpecialRoomUtils", "SpecialRoomTapEvent", "SpecialRoomUIStandView", "SpecialRoomUIView", "SpecialRoomWholeCharacterView", "SpecialRoomWholeFrontView", "SpecialRoomWholeView", "SpecialRoomEventSceneView", "SpecialRoomListPopup", "StoryViewSetting", "StoryRoot", "StoryPlayConfirmPopup", "StoryReleaseConditionPopup", "StoryReleaseEventConditionPopup", "StorySubRoot", "StoryRootUtils", "StoryEventThumbnail", "StoryListSwitchView", "StoryTextImageThumbnail", "StoryTextThumbnail", "StoryThumbnailBase", "StoryAreaListView", "StoryCategoryListView", "StoryEventGroupListView", "StoryGroupListViewBase", "StoryListViewBase", "StoryMemorialEventOtherGroupListView", "StoryOtherGroupListView", "StoryWorldListView", "StoryPlayEventListView", "StoryPlayGachaListView", "StoryPlayListViewBase", "StoryPlayStageListView", "StoryPlayTutorialListView", "TitleAnimation", "TitleRoot", "QualitySettingPopup", "TowerConst", "TowerViewSetting", "TowerRoot", "TowerBattleStartConfirmSubRoot", "TowerDeckSelectSubRoot", "TowerRewardInfoPopup", "TowerRewardReceivePopup", "TowerStageSelectSubRoot", "TowerStartingConfirmPopup", "TowerTopSubRoot", "TowerRootUtils", "TowerAreaSelectView", "TowerAreaThumbnail", "TowerAutoDisplayOutgameWindow", "TowerAutoDisplayWindow", "TowerBGView", "TowerChestWholeView", "TowerDeckThumbnailView", "TowerFloorListView", "TowerItemWideThumbnail", "TowerStageCharacterView", "TowerStageCursorView", "TowerStageFocusView", "TowerStageListView", "TowerStageSimpleView", "TowerStageThumbnail", "TowerStepThumbnail", "TowerStepThumbnailBase", "VoteResultViewSetting", "VoteResultRoot", "VoteResultRootUtils", "VoteUtils", "VoteResultMovieSubRoot", "WarehouseConst", "WarehouseViewSetting", "WarehouseRoot", "FurnitureStoryPopup", "SellAlertPopup", "WarehouseItemSellConfirmPopup", "WarehouseItemSellPopup", "WarehouseMemorialExchangeConfirmPopup", "WarehouseMemorialSelectDetailPopup", "WarehouseQuestSearchPopup", "WarehouseSelectSubRoot", "WarehouseSelectTicketCompletePopup", "WarehouseSelectTicketConfirmPopup", "WarehouseSelectTicketPopup", "WarehouseStorageSellCompletePopup", "WarehouseStorageSellConfirmPopup", "WarehouseUniqueSelectTicketPopup", "WarehouseRootUtils", "WarehouseItemDropStageListView", "WarehouseItemDropStageThumbnail", "WarehouseSelectTabView", "WarehouseCharacterStorageListView", "WarehouseConsumeItemListView", "WarehouseEquipmentListView", "WarehouseEquipmentStorageListView", "WarehouseGiftItemListView", "WarehouseItemListViewBase", "WarehouseListViewBase", "WarehouseMaterialStorageListView", "WarehouseOtherItemListView", "WarehouseSelectCharacterStorageSideView", "WarehouseSelectEquipmentSideView", "WarehouseSelectEquipmentStorageSideView", "WarehouseSelectItemSideView", "WarehouseSelectMaterialStorageSideView", "WarehouseSelectSideViewBase", "WeekViewSetting", "WeekRoot", "WeekTopSubRoot", "WeekRootUtils", "AreaWeekThumbnailView", "QuestFreeUnlockPopup", "QuestItemUnlockPopup", "ApplicationServiceManager", "BoostApis", "BoostService", "CabinApis", "CabinService", "CampaignApis", "CampaignService", "CharacterApis", "CharacterLinkApis", "CharacterService", "ComebackAPIs", "ComebackService", "DebugAPIs", "DebugService", "DeckApis", "DeckService", "EquipmentApis", "EquipmentService", "SolidEquipmentApis", "SolidEquipmentService", "EventApis", "EventService", "GachaApis", "GachaService", "ItemApis", "ItemService", "LinearMissionApis", "LinearMissionService", "LoginBonusApis", "LoginBonusService", "LoginPackApis", "LoginPackService", "LotteryApis", "LotteryService", "MemorialApis", "MemorialService", "MinigameApis", "MinigameService", "MissionApis", "MissionService", "MyPageApis", "MyPageService", "NoticeApis", "NoticeService", "PictureBookService", "PicturebookApis", "PresentApis", "PresentService", "PvPApis", "PvPService", "PracticeService", "QuestApis", "QuestService", "QuestionnaireApis", "QuestionnaireService", "RaceApis", "RaceService", "RaidApis", "RaidService", "RoomApis", "RoomService", "SerialCodeApis", "SerialCodeService", "ShopApis", "ShopService", "SoundApis", "StoryApis", "StoryService", "TowerApis", "TowerService", "TutorialApis", "TutorialService", "UserApis", "UserService", "VersionApis", "VersionService", "WarehouseApis", "WarehouseService", "LoadProgressCharacterView", "LoadProgressIllustrationView", "LoadProgressTipsView", "LoadingCharacterView", "LoadingIllustrationView", "LoadingTipsView", "Singleton", "SoundManager", "AsyncFileLoader", "DownManifestManager", "FileLoader", "FileLoaderConsts", "FileLoaderManager", "GenerateMd5", "MemoryManager", "ResLeakChecker", "ResLoader", "WrapAsyncFileLoad", "DebugRoot", "ResourceCheckRoot", "spineImportTest" ]);
