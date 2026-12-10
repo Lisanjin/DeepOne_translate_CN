@@ -1,5 +1,5 @@
-// patch_data: 2026-12-08 16-01-10
-// md5:767eff9041092ffa4623c980607e65f9
+// patch_data: 2026-12-10 16-02-29
+// md5:3af93d8715d163587a0122ae36097713
 // [Lisanjin/DeepOne_translate_CN](https://github.com/Lisanjin/DeepOne_translate_CN)
 window.__require = function t(e, i, a) {
 function n(r, s) {
@@ -20964,9 +20964,23 @@ if (this.isAttackBySkillSubAction(X.getActionType())) {
 if (o.GM.actionController.checkInvoke(X)) {
 C = this.updateCheckTriggerOnAttackCondition(t.target, C);
 T = this.updateCheckTriggerOnAttackGoodCondition(t.target, T);
-var J = this.doSkillAttackBySubAction(e, X, f, !E, t.attacker);
-C = this.updateCheckTriggerOnAttackCondition(J.target, C);
-T = this.updateCheckTriggerOnAttackGoodCondition(J.target, T);
+var J = this.doSkillAttackBySubAction(e, X, f, !E, t.attacker), z = !0, Z = !1, $ = void 0;
+try {
+for (var tt, et = J[Symbol.iterator](); !(z = (tt = et.next()).done); z = !0) {
+var it = tt.value;
+C = this.updateCheckTriggerOnAttackCondition(it.target, C);
+T = this.updateCheckTriggerOnAttackGoodCondition(it.target, T);
+}
+} catch (t) {
+Z = !0;
+$ = t;
+} finally {
+try {
+!z && et.return && et.return();
+} finally {
+if (Z) throw $;
+}
+}
 E = !0;
 }
 } else o.GM.skillController.checkEachAction(t, X, Q);
@@ -21041,25 +21055,26 @@ r.isEnemy || e.getActionType() !== u.ActionType.ATTACK || e.getTargetType() !== 
 var _ = this.myNormalAttack, m = {}, g = _.getHitEffectName();
 m.resourceName = h.getRefName(this.getId(), g);
 m.animationName = _.getHitEffectAniName();
-for (var f = 0; f < p; f++) {
-var E = o.GM.actionController.getActionDataBySubAction(this, l, d, e), C = new s();
-for (var T in E.target) {
-(S = E.target[T]).checkTriggerInvoke(u.TriggerType.BE_ATTACK_BEFORE_TIMING);
+for (var f = [], E = 0; E < p; E++) {
+var C = o.GM.actionController.getActionDataBySubAction(this, l, d, e), T = new s();
+for (var S in C.target) {
+(A = C.target[S]).checkTriggerInvoke(u.TriggerType.BE_ATTACK_BEFORE_TIMING);
 }
-C = new s();
-for (var T in E.target) {
-var S = E.target[T];
-C.addAction(new c(m, S.unitController.playSpineOnNode.bind(S.unitController)));
-C.addAction(S.beAttacked(E));
+T = new s();
+for (var S in C.target) {
+var A = C.target[S];
+T.addAction(new c(m, A.unitController.playSpineOnNode.bind(A.unitController)));
+T.addAction(A.beAttacked(C));
 }
-t.addQuery(C);
-this.checkErosionAllTarget(E.target);
-this.processAfterSkillAttack(t, E, n);
-i.push.apply(i, a(E.target));
-o.curActionData.damageArr.length || (o.curActionData.damageArr = E.damageArr);
-this.tryIncrementTrialMissionCount(E);
-return E;
+t.addQuery(T);
+this.checkErosionAllTarget(C.target);
+this.processAfterSkillAttack(t, C, n);
+i.push.apply(i, a(C.target));
+o.curActionData.damageArr.length || (o.curActionData.damageArr = C.damageArr);
+this.tryIncrementTrialMissionCount(C);
+f.push(C);
 }
+return f;
 },
 doAbilityAttack: function(t) {
 var e = o.GM.effectQueue, i = new s(), a = new Map(), n = !1;
