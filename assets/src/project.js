@@ -1,5 +1,5 @@
-// patch_data: 2026-12-10 16-02-29
-// md5:3af93d8715d163587a0122ae36097713
+// patch_data: 2026-12-15 16-03-18
+// md5:fee052350204f74e0d9305cfaecf2b2b
 // [Lisanjin/DeepOne_translate_CN](https://github.com/Lisanjin/DeepOne_translate_CN)
 window.__require = function t(e, i, a) {
 function n(r, s) {
@@ -1417,6 +1417,10 @@ case o.ActionType.CANCEL_DEBUFF:
 this.executeSubActionCancelBuff(t, e, i, n, r, s, _, m, g, f, E);
 break;
 
+case o.ActionType.STEAL_BUFF:
+this.executeSubActionStealBuff(t, e, i, n, r, s, _, m, g, f, E);
+break;
+
 case o.ActionType.RESURRECTION:
 this.executeSubActionResurrection(t, e, i, n, r, s, _, m, g, f, E);
 break;
@@ -1594,36 +1598,28 @@ o.beHealed(l, g);
 t.addQuery(l);
 },
 executeSubActionCancelBuff: function(t, e, i, n, r, s, c, u, d, p, m) {
-var g = Array.from(n.buffList), f = [], E = null;
-m === o.ActionType.CANCEL_BUFF && (E = _.find(g, function(t) {
-return t.type === o.BuffType.CANCEL_BUFF_BARRIER;
-}));
-if (E) f.push(E); else for (var C in g) {
-var T = null;
-g.hasOwnProperty(C) && ((T = g[C]).endType !== o.BuffEndType.NO_END && T.endType !== o.BuffEndType.EQUIPMENT_STATIC_BUFF && T.endType !== o.BuffEndType.ABSOLUTE_STATIC_BUFF && (m === o.ActionType.CANCEL_BUFF && T.isGoodBuff() ? f.push(T) : m === o.ActionType.CANCEL_DEBUFF && !1 === T.isGoodBuff() && f.push(T)));
-}
-var S = e.getEffectConditionType();
-0 === S && (S = o.EffectConditionType.BUFF_TARGET_TYPE_ALL);
-if (S === o.EffectConditionType.BUFF_TARGET_TYPE_ALL) for (var A in f) this.executeCancelBuff(f[A], t, n, m); else if (S === o.EffectConditionType.BUFF_TARGET_TYPE_ONE_BY_FROM_RECENT) {
-var R = e.getEffectConditionValue(), M = f.reverse();
-m === o.ActionType.CANCEL_DEBUFF && (M = _.sortBy(M, function(t) {
+var g = this.targetCanselBuffList(n, m), f = e.getEffectConditionType();
+0 === f && (f = o.EffectConditionType.BUFF_TARGET_TYPE_ALL);
+if (f === o.EffectConditionType.BUFF_TARGET_TYPE_ALL) for (var E in g) this.executeCancelBuff(g[E], t, n, m); else if (f === o.EffectConditionType.BUFF_TARGET_TYPE_ONE_BY_FROM_RECENT) {
+var C = e.getEffectConditionValue(), T = g.reverse();
+m === o.ActionType.CANCEL_DEBUFF && (T = _.sortBy(T, function(t) {
 return t.isBadConditionBuff() ? -1 : 1;
 }));
-if (void 0 !== R && R > 0) for (var b in M) {
-if (R <= 0) break;
-var I = null;
-M.hasOwnProperty(b) && (I = M[b]);
-this.executeCancelBuff(I, t, n, m);
-R--;
+if (void 0 !== C && C > 0) for (var S in T) {
+if (C <= 0) break;
+var A = null;
+T.hasOwnProperty(S) && (A = T[S]);
+this.executeCancelBuff(A, t, n, m);
+C--;
 }
-} else if (S === o.EffectConditionType.BUFF_TARGET_TYPE_PARTICULAR) {
-var P = String(e.getEffectConditionValue()).split(",");
-for (var A in P) {
-var y = parseInt(P[A]);
-if (void 0 !== y && y > 0) for (var v in f) {
-var N = null;
-f.hasOwnProperty(v) && (N = f[v]);
-N && N.type === y && this.executeCancelBuff(N, t, n, m);
+} else if (f === o.EffectConditionType.BUFF_TARGET_TYPE_PARTICULAR) {
+var R = String(e.getEffectConditionValue()).split(",");
+for (var E in R) {
+var M = parseInt(R[E]);
+if (void 0 !== M && M > 0) for (var b in g) {
+var I = null;
+g.hasOwnProperty(b) && (I = g[b]);
+I && I.type === M && this.executeCancelBuff(I, t, n, m);
 }
 }
 }
@@ -1635,10 +1631,48 @@ d.power = 0;
 u.addAction(new l(d, c.playActionHitEffect.bind(c)));
 t.addQuery(u);
 },
+targetCanselBuffList: function(t, e) {
+var i = Array.from(t.buffList), a = [], n = null;
+e !== o.ActionType.CANCEL_BUFF && e !== o.ActionType.STEAL_BUFF || (n = _.find(i, function(t) {
+return t.type === o.BuffType.CANCEL_BUFF_BARRIER;
+}));
+if (n) a.push(n); else for (var r in i) {
+var s = null;
+i.hasOwnProperty(r) && ((s = i[r]).endType !== o.BuffEndType.NO_END && s.endType !== o.BuffEndType.EQUIPMENT_STATIC_BUFF && s.endType !== o.BuffEndType.ABSOLUTE_STATIC_BUFF && (e !== o.ActionType.CANCEL_BUFF && e !== o.ActionType.STEAL_BUFF || !s.isGoodBuff() ? e === o.ActionType.CANCEL_DEBUFF && !1 === s.isGoodBuff() && a.push(s) : a.push(s)));
+}
+return a;
+},
 executeCancelBuff: function(t, e, i, a) {
 var n = t.endType === o.BuffEndType.CANCEL_BUFF_RESIST_STACKS_BUFF;
 i.checkWUnit() && !i.isEnemy ? n ? i.updateBothBuff(t) : i.removeBothBuff(t, e) : n ? i.updateBuff(t, t.endType) : i.removeBuff(t, e);
 this.countCancelBuff(i, a);
+},
+executeSubActionStealBuff: function(t, e, i, n, r, s, c, d, p, _, m) {
+var g = this.targetCanselBuffList(n, m), f = e.getEffectConditionType();
+0 === f && (f = o.EffectConditionType.BUFF_TARGET_TYPE_ALL);
+if (f === o.EffectConditionType.BUFF_TARGET_TYPE_ONE_BY_FROM_RECENT) {
+var E = e.getEffectConditionValue(), C = g.reverse();
+if (void 0 !== E && E > 0) for (var T in C) {
+if (E <= 0) break;
+var S = null;
+if (C.hasOwnProperty(T)) {
+if (!((S = C[T]).endType === o.BuffEndType.CANCEL_BUFF_RESIST_STACKS_BUFF) || 1 === S.endVal) {
+var A = u.createBuffFromBuffType(i, S.buffId, S.type, S.powerType, S.power, S.buffClass, S.endType, S.endVal);
+A.spriteFrameIcon = c.getSpriteFrameIcon(A);
+i.addBuff(A, t);
+}
+this.executeCancelBuff(S, t, n, o.ActionType.CANCEL_BUFF);
+E--;
+}
+}
+}
+(p = {}).targetNode = n.get_EffectShowNode();
+p.parentNode = _.effectCenter;
+p.actionType = o.ActionType.STEAL_BUFF;
+p.waitTime = h.CANCEL_BUFF_EFFECT_WAITTIME / a.cur_GameSpeed;
+p.power = 0;
+d.addAction(new l(p, c.playActionHitEffect.bind(c)));
+t.addQuery(d);
 },
 executeSubActionResurrection: function(t, e, i, a, r, s, c, l, u, h, d) {
 var p;
@@ -7896,7 +7930,7 @@ o.battleResult = t ? r.createPvpBattleResult(t) : r.create_temp_battleResult();
 o.UI_M.showResultWindow();
 });
 });
-o.gameResult === s.GameResult.PLAYER_WIN ? t.playWinVoice() : t.playLoseVoice();
+o.gameResult === s.GameResult.PLAYER_WIN && t.playWinVoice();
 },
 checkAfterAction: function() {
 var t = o.GM, e = null;
@@ -10977,11 +11011,6 @@ return !1 === t.isDead;
 e || (e = _.sample(t));
 m.playRandomBattleVoice(e.textMasterArray, A.TEXT_GROUP_TYPE.BATTLE.WIN);
 },
-playLoseVoice: function() {
-var t = s.latestDeadUnit;
-t || (t = _.sample(m.getUnitList(!1)));
-m.playRandomBattleVoice(t.textMasterArray, A.TEXT_GROUP_TYPE.BATTLE.LOSE);
-},
 updateTotalDamage: function(t) {
 var e = s.UI_M.totalDamageParentNode;
 if (e && e.childrenCount) {
@@ -12584,7 +12613,6 @@ o.gameResult = g.GameResult.NOT_END;
 o.battleResult = null;
 o.spMaxAnimStateArray = [];
 o.currentTurnAbilityCount = 0;
-o.latestDeadUnit = null;
 o.totalDamageDealt = 0;
 o.battleEndTurn = 0;
 o.totalHealCount = 0;
@@ -12959,7 +12987,6 @@ pvpBattlePlayerData: void 0,
 myDeckUnitList: null,
 ourUnitList: null,
 enemyUnitList: null,
-latestDeadUnit: null,
 latestDeadMonsterUnit: null,
 battleEffect_Prefabs: [],
 battleOBJ_Prefabs: [],
@@ -21285,12 +21312,10 @@ o.GM.effectQueue.addQuery(e);
 }
 },
 checkErosion: function() {
-for (var t = this, e = !(arguments.length > 0 && void 0 !== arguments[0]) || arguments[0], i = Array.from(this.buffList), a = [], n = 0; n < i.length; n++) {
+for (var t = this, e = !(arguments.length > 0 && void 0 !== arguments[0]) || arguments[0], i = Array.from(this.buffList), a = [], n = 0; n < i.length; n++) if (!this.isDead) {
 i[n].OnCheckErosion(a);
 }
-return 0 == a.length ? null : a.filter(function(t) {
-return !t.isDead;
-}).map(function(i) {
+return 0 == a.length ? null : a.map(function(i) {
 var a = i.OnExecuteErosion(t);
 if (e) {
 var n = new s();
@@ -40411,6 +40436,7 @@ BEAT_ICON_FLUCTUATE: 321,
 HP_DRAIN: 401,
 CANCEL_BUFF: 501,
 CANCEL_DEBUFF: 502,
+STEAL_BUFF: 511,
 RESURRECTION: 601,
 INCREASE_SKILL_RATE: 701,
 IMMORTAL_ACTION: 801
@@ -100284,7 +100310,6 @@ play_DamageToIdle: function(t, e) {
 t();
 },
 playDead: function(t, e) {
-a.latestDeadUnit = this;
 var i = function(t) {
 this.cardEffectAnm.off("finished", i, this);
 }.bind(this);
@@ -100308,10 +100333,11 @@ this.myBattleUnit.thumbnailAvatar.setAnimation(0, "death", !1);
 this.myBattleUnit.thumbnailAvatar.node.color = new cc.Color(255, 255, 255);
 var n = cc.tintTo(.1, 128, 128, 128);
 this.myBattleUnit.thumbnailAvatar.node.runAction(n.clone());
+var o = a.GM.checkLastUnit() ? s.TEXT_GROUP_TYPE.BATTLE.LOSE : s.TEXT_GROUP_TYPE.BATTLE.DEATH;
 if (this.myBattleUnit instanceof u) {
-var o = this.myBattleUnit.priority % this.myBattleUnit.LinkUnits.length + 1;
-this.myBattleUnit.LinkUnits[o - 1].isDead ? c.playRandomBattleVoice(this.myBattleUnit.textMasterArray, s.TEXT_GROUP_TYPE.BATTLE.DEATH) : c.playRandomBattleVoice(this.myBattleUnit.textMasterArray, s.TEXT_GROUP_TYPE.BATTLE.SWITCH_DEATH);
-} else c.playRandomBattleVoice(this.myBattleUnit.textMasterArray, s.TEXT_GROUP_TYPE.BATTLE.DEATH);
+var r = this.myBattleUnit.priority % this.myBattleUnit.LinkUnits.length + 1;
+this.myBattleUnit.LinkUnits[r - 1].isDead ? c.playRandomBattleVoice(this.myBattleUnit.textMasterArray, o) : c.playRandomBattleVoice(this.myBattleUnit.textMasterArray, s.TEXT_GROUP_TYPE.BATTLE.SWITCH_DEATH);
+} else c.playRandomBattleVoice(this.myBattleUnit.textMasterArray, o);
 },
 playRevive: function(t, e) {
 this.cardEffectAnm.play("Revive_Anim");
@@ -116688,7 +116714,6 @@ break;
 
 default:
 t.saveBattleSetting(i);
-t.playLoseVoice();
 }
 },
 sendBattleResult: function(t) {
