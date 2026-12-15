@@ -1,0 +1,183 @@
+name,
+stopbgm,,,,,,,,,,,
+fadeinblack,0,,,,,,,,,,
+bg,download/bg/bg_11120300.jpg,0,,,,,,,,
+endwait,,,,,,,,,,,
+fadeoutblack,1.5,,,,,,,,,,
+endwait,,,,,,,,,,,
+playbgm,/download/sound/bgm/bgm153.mp3,0,
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:normal,julia,0,-120,0.5,0.5,,,,
+endwait,,,,,,,,,,,
+playvoice,1,download/character/181516/adv/sound/fav181516_01_01.mp3
+name,<outline width=2 color=black>朱莉娅・威尔罗斯</outline>,
+msg,1,<outline width=2 color=black>「这棵圣诞树真的好大啊。\n而且还非常漂亮……总觉得，这景色很浪漫呢」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:normal,julia,0,-120,0.5,0,,,,
+playvoice,1,download/character/181516/adv/sound/fav181516_01_02.mp3
+msg,1,<outline width=2 color=black>「毕竟已经到圣诞节了，我会来到这样的领域，还被换上了\n这身打扮，难道也是受它影响吗」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:smile,julia,0,-120,0.5,0,,,,
+playvoice,1,download/character/181516/adv/sound/fav181516_01_03.mp3
+msg,1,<outline width=2 color=black>「顺便问一下，打扮成圣诞老人的我怎么样？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+select,选项1　「不冷吗？」,选项2　「非常可爱」
+if,select_===_1,,,,,,,,,
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:sad,julia,0,-120,0.5,0,,,,
+playvoice,1,download/character/181516/adv/sound/fav181516_01_04.mp3
+name,<outline width=2 color=black>朱莉娅・威尔罗斯</outline>,
+msg,1,<outline width=2 color=black>「真是的。你或许是在关心我，但在这种时候反问这个，\n我觉得你有点不解风情哦」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:unique,julia,0,-120,0.5,0,,,,
+playvoice,1,download/character/181516/adv/sound/fav181516_01_05.mp3
+msg,1,<outline width=2 color=black>「所谓时尚，大多都与忍耐相伴」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:normal,julia,0,-120,0.5,0,,,,
+playvoice,1,download/character/181516/adv/sound/fav181516_01_06.mp3
+msg,1,<outline width=2 color=black>「女孩子既有希望别人注意到的努力，也有不希望别人注意到的努力\n……这次是哪一种，就算我不特意说，你也明白吧？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:normal,julia,0,-120,0.5,0,,,,
+playvoice,1,download/character/181516/adv/sound/fav181516_01_07.mp3
+msg,1,<outline width=2 color=black>「老实说，当然很冷……不过比起这点寒冷，\n现在对我来说，听到你想对我说的话才更加重要」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:normal,julia,0,-120,0.5,0,,,,
+playvoice,1,download/character/181516/adv/sound/fav181516_01_08.mp3
+msg,1,<outline width=2 color=black>「所以……我得再主动表现一下自己才行呢」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+elseif,select_===_2,,,,,,,,,
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:smile,julia,0,-120,0.5,0,,,,
+playvoice,1,download/character/181516/adv/sound/fav181516_01_09.mp3
+name,<outline width=2 color=black>朱莉娅・威尔罗斯</outline>,
+msg,1,<outline width=2 color=black>「呵呵，谢谢你」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:normal,julia,0,-120,0.5,0,,,,
+playvoice,1,download/character/181516/adv/sound/fav181516_01_10.mp3
+msg,1,<outline width=2 color=black>「原本在圣诞节为别人送去喜悦，是圣诞老人的职责，\n没想到反而是你让我感受到了这么美好的心情呢」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:unique,julia,0,-120,0.5,0,,,,
+playvoice,1,download/character/181516/adv/sound/fav181516_01_11.mp3
+msg,1,<outline width=2 color=black>「这样的话，我可得好好回报你才行，否则就要\n成为不合格的圣诞老人了呢」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+endif,,,,,,,,,,
+anm,scale,julia,0.7_0.7,0.5,0
+anm,move,julia,0_-170,0.5,0
+endwait
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:normal,julia,0,-170,0.7,0,,,,
+playvoice,1,download/character/181516/adv/sound/fav181516_01_12.mp3
+name,<outline width=2 color=black>朱莉娅・威尔罗斯</outline>,
+msg,1,<outline width=2 color=black>「你应该也很冷吧，像这样贴在一起，就会暖和了吧」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:smile,julia,0,-170,0.7,0,,,,
+playvoice,1,download/character/181516/adv/sound/fav181516_01_13.mp3
+msg,1,<outline width=2 color=black>「来，再靠近我一点……胳膊也挽起来，紧紧抱住」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+name,
+msg,0,
+spriteoff,all,0.2
+endwait,,,,,,,,,,,
+mask,black1,0,0,1280,250,0.5,,,,
+sprite,download/adv/image/black.jpg,black,0,0,0,0,,,,
+imgconf,black,black1,0,0,,,0,1,1,0.5
+mask,julia1,0,0,1280,250,0.5,,,,
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:normal,julia2,0,0,0,0,,,,
+imgconf,julia2,julia1,0,-280,,,0,1.5,1.5,0.5
+endwait,,,,,,,,,,,
+
+
+wait,1
+endwait,,,,,,,,,,,
+spriteoff,all,0.2
+endwait,,,,,,,,,,,
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:normal,julia,0,-170,0.7,0.5,,,,
+endwait,,,,,,,,,,,
+name,<outline width=2 color=black>朱莉娅・威尔罗斯</outline>,
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:sad,julia,0,-170,0.7,0,,,,
+playvoice,1,download/character/181516/adv/sound/fav181516_01_14.mp3
+msg,1,<outline width=2 color=black>「……刚才，你是不是看我的胸了？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:sad,julia,0,-170,0.7,0,,,,
+playvoice,1,download/character/181516/adv/sound/fav181516_01_15.mp3
+msg,1,<outline width=2 color=black>「应该不会吧……你刚才该不会觉得不够满足吧？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:smile,julia,0,-170,0.7,0,,,,
+playvoice,1,download/character/181516/adv/sound/fav181516_01_16.mp3
+msg,1,<outline width=2 color=black>「…………呵呵」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:smile,julia,0,-170,0.7,0,,,,
+playvoice,1,download/character/181516/adv/sound/fav181516_01_17.mp3
+msg,1,<outline width=2 color=black>「胸部的大小根本不重要。\n重要的是心意有多深」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:smile,julia,0,-170,0.7,0,,,,
+playvoice,1,download/character/181516/adv/sound/fav181516_01_18.mp3
+msg,1,<outline width=2 color=black>「就算胸部不大，女性也还有数不胜数的其他魅力哦？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:smile,julia,0,-170,0.7,0,,,,
+playvoice,1,download/character/181516/adv/sound/fav181516_01_19.mp3
+msg,1,<outline width=2 color=black>「或者说，关于这一点，我自认为每天都有好好地向你展现\n……看来，你似乎还是远远没有满足呢」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:anger,julia,0,-170,0.7,0,,,,
+playvoice,1,download/character/181516/adv/sound/fav181516_01_20.mp3
+msg,1,<outline width=2 color=black>「――这个圣诞节，你可要给我记好了」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:unique,julia,0,-170,0.7,0,,,,
+playvoice,1,download/character/181516/adv/sound/fav181516_01_21.mp3
+msg,1,<outline width=2 color=black>「既然如此，我就不再顾虑周围的人了。\n我不会再顾忌任何人，要使出真本事把你迷得神魂颠倒」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/181516/adv/atlas/stand_a,body:smile,julia,0,-170,0.7,0,,,,
+playvoice,1,download/character/181516/adv/sound/fav181516_01_22.mp3
+msg,1,<outline width=2 color=black>「你可是伤害了一个女人的自尊。\n之后我可不接受任何抱怨，你就做好心理准备吧」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+fadeinblack,0.5,,,,,,,,,,
+endwait,,,,,,,,,,,
+name,,,,,,,,,,,
+msg,0,,,,,,,,,,,
+spriteoff,all,0.5,,,,,,,,,
+endwait,,,,,,,,,,,
+bgoff,1.0,,,,,,,,,,
+endwait,,,,,,,,,,,
