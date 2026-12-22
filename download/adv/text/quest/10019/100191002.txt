@@ -1,0 +1,739 @@
+name,
+stopbgm,,,,,,,,,,,
+fadeinblack,0,,,,,,,,,,
+bg,download/bg/bg_10170101.jpg,0,,,,,,,,
+endwait,,,,,,,,,,,
+fadeoutblack,1.5,,,,,,,,,,
+endwait,,,,,,,,,,,
+playbgm,/download/sound/bgm/bgm024.mp3,0,
+endwait,,,,,,,,,,,
+
+
+mask,black1,0,0,1280,250,0.5,,,,
+sprite,download/adv/image/black.jpg,black,0,0,0,0,,,,
+imgconf,black,black1,0,0,,,0,1,1,0.5
+mask,aika1,0,0,1280,250,0.5,,,,
+spriteatlas,download/character/104102/adv/atlas/stand_a,body:sad,aika2,0,0,0,0,,,,
+imgconf,aika2,aika1,0,-400,,,0,1.5,1.5,0.5
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_041_18_02_01.mp3
+name,<outline width=2 color=black>爱花·维纳迪奥</outline>,
+msg,1,<outline width=2 color=black>「咳……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteoff,all,0.2
+endwait,,,,,,,,,,,
+
+
+spine,download/adv/spine/blood,em1,default,animation,0,0,0,1,1.0,0
+playse,/download/sound/se/se_068.mp3
+endwait,,,,,,,,,,,
+wait,1.0
+endwait,,,,,,,,,,,
+spineoff,em1,0.3
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104202/adv/atlas/stand_a,body:sad,soka,-300,-110,0.5,0.5,,,,
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_042_18_02_01.mp3
+name,<outline width=2 color=black>想花·维纳迪奥</outline>,
+msg,1,<outline width=2 color=black>「爱花……！」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104102/adv/atlas/stand_a,body:sad,aika,0,-1000,0.5,0,,,,
+anm,move,aika,0_-120,1.0,0
+endwait,,,,,,,,,,,
+anm,tint,soka,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_041_18_02_02.mp3
+name,<outline width=2 color=black>爱花·维纳迪奥</outline>,
+msg,1,<outline width=2 color=black>「哈啊……嗯、呃……咳」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+shake,0.2,2,7,0,aika
+wait,0.3
+anm,move,aika,0_-170,0.8,0
+anm,move,soka,-200_-110,0.5,0
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104202/adv/atlas/stand_a,body:sad,soka,-200,-110,0.5,0,,,,
+anm,tint,aika,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_042_18_02_02.mp3
+name,<outline width=2 color=black>想花·维纳迪奥</outline>,
+msg,1,<outline width=2 color=black>「爱花，别勉强自己！　躺着别动……！」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104102/adv/atlas/stand_a,body:sad,aika,0,-170,0.5,0,,,,
+anm,tint,soka,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_041_18_02_03.mp3
+name,<outline width=2 color=black>爱花·维纳迪奥</outline>,
+msg,1,<outline width=2 color=black>「虽然情况不算好，不过没事。\n看样子姑且避开了真正致命的部位」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104102/adv/atlas/stand_a,body:sad,aika,0,-170,0.5,0,,,,
+playvoice,1,download/adv/voice/quest/main_041_18_02_04.mp3
+msg,1,<outline width=2 color=black>「话说回来，大概是布丽吉特故意打偏了吧……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104202/adv/atlas/stand_a,body:sad,soka,-200,-110,0.5,0,,,,
+anm,tint,aika,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_042_18_02_03.mp3
+name,<outline width=2 color=black>想花·维纳迪奥</outline>,
+msg,1,<outline width=2 color=black>「别再说话了」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104102/adv/atlas/stand_a,body:sad,aika,0,-170,0.5,0,,,,
+anm,tint,soka,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_041_18_02_05.mp3
+name,<outline width=2 color=black>爱花·维纳迪奥</outline>,
+msg,1,<outline width=2 color=black>「要不是强化魔术士，我可能已经死了」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104202/adv/atlas/stand_a,body:sad,soka,-200,-110,0.5,0,,,,
+anm,tint,aika,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_042_18_02_04.mp3
+name,<outline width=2 color=black>想花·维纳迪奥</outline>,
+msg,1,<outline width=2 color=black>「都说了，不许再说话」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteoff,all,0
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/100602/adv/atlas/stand_a,body:sad,frau,300,-120,0.5,0.5,,,,
+anm,tint,frau,150_150_150,0.0001,0
+spriteatlas,download/character/105103/adv/atlas/stand_a,body:anger,mari,-300,-110,0.5,0.5,,,,
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_051_18_02_01.mp3
+name,<outline width=2 color=black>栖条茉莉</outline>,
+msg,1,<outline width=2 color=black>「想花，让爱花慢慢躺下。\n我也来帮忙，必须马上为她治疗」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/100602/adv/atlas/stand_a,body:sad,frau,300,-120,0.5,0,,,,
+anm,tint,mari,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_006_18_02_01.mp3
+name,<outline width=2 color=black>芙拉</outline>,
+msg,1,<outline width=2 color=black>「诺恩，我们也……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteoff,mari,0
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/103505/adv/atlas/stand_a,body:anger,norn,-300,-120,0.5,0.5,,,,
+anm,tint,frau,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_014_18_02_01.mp3
+name,<outline width=2 color=black>诺恩</outline>,
+msg,1,<outline width=2 color=black>「嗯」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteoff,all,0
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105500/adv/atlas/stand_b,body:anger,rinne,-300,-120,0.5,0.5,,,,
+anm,tint,rinne,150_150_150,0.0001,0
+spriteatlas,download/character/104302/adv/atlas/stand_a,body:sad,zakuro,300,-120,0.5,0.5,,,,
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_043_18_02_01.mp3
+name,<outline width=2 color=black>斋条柘榴</outline>,
+msg,1,<outline width=2 color=black>「爱、花……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105500/adv/atlas/stand_b,body:anger,rinne,-300,-120,0.5,0,,,,
+anm,tint,zakuro,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_055_18_02_01.mp3
+name,<outline width=2 color=black>琳涅</outline>,
+msg,1,<outline width=2 color=black>「……你为什么一副呆若木鸡的表情啊。\n这就是你所选择的结果，斋条柘榴」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105500/adv/atlas/stand_b,body:anger,rinne,-300,-120,0.5,0,,,,
+playvoice,1,download/adv/voice/quest/main_055_18_02_02.mp3
+msg,1,<outline width=2 color=black>「如果你当时没有碍事，\n事情肯定能以更简单的方式解决」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104302/adv/atlas/stand_a,body:sad,zakuro,300,-120,0.5,0,,,,
+anm,tint,rinne,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_043_18_02_02.mp3
+name,<outline width=2 color=black>斋条柘榴</outline>,
+msg,1,<outline width=2 color=black>「……那、是……可是……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteoff,zakuro,0
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105400/adv/atlas/stand_a,body:sad,sora,300,-120,0.5,0.5,,,,
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_054_18_02_01.mp3
+name,<outline width=2 color=black>索拉</outline>,
+msg,1,<outline width=2 color=black>「――我不要」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105400/adv/atlas/stand_a,body:sad,sora,300,-120,0.5,0,,,,
+playvoice,1,download/adv/voice/quest/main_054_18_02_02.mp3
+msg,1,<outline width=2 color=black>「我不要……我不想让琳涅消失……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105400/adv/atlas/stand_a,body:sad,sora,300,-120,0.5,0,,,,
+playvoice,1,download/adv/voice/quest/main_054_18_02_03.mp3
+msg,1,<outline width=2 color=black>「如果琳涅就那样消失了……每当我这么想，\n就觉得好害怕、好悲伤……心口、好痛」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105500/adv/atlas/stand_b,body:sad,rinne,-300,-120,0.5,0,,,,
+anm,tint,sora,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_055_18_02_03.mp3
+name,<outline width=2 color=black>琳涅</outline>,
+msg,1,<outline width=2 color=black>「索拉……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105500/adv/atlas/stand_b,body:sad,rinne,-300,-120,0.5,0,,,,
+playvoice,1,download/adv/voice/quest/main_055_18_02_04.mp3
+msg,1,<outline width=2 color=black>「可是，再这样下去，你就会……你的存在将会消失」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105500/adv/atlas/stand_b,body:normal,rinne,-300,-120,0.5,0,,,,
+playvoice,1,download/adv/voice/quest/main_055_18_02_05.mp3
+msg,1,<outline width=2 color=black>「我是你的守护者。我正是为了你而存在于此」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105500/adv/atlas/stand_b,body:normal,rinne,-300,-120,0.5,0,,,,
+playvoice,1,download/adv/voice/quest/main_055_18_02_06.mp3
+msg,1,<outline width=2 color=black>「即使这有违<ruby>创造者|米瑟莉亚</ruby>的意愿，我也想成为这样的存在。\n哪怕献上这副身体的一切，我也想成为能够守护你的人」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105400/adv/atlas/stand_a,body:sad,sora,300,-120,0.5,0,,,,
+anm,tint,rinne,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_054_18_02_04.mp3
+name,<outline width=2 color=black>索拉</outline>,
+msg,1,<outline width=2 color=black>「那么……你就不愿意守护我的心吗？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105400/adv/atlas/stand_a,body:sad,sora,300,-120,0.5,0,,,,
+playvoice,1,download/adv/voice/quest/main_054_18_02_05.mp3
+msg,1,<outline width=2 color=black>「我希望琳涅陪在我身边的这颗心，你就不愿意守护吗？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105500/adv/atlas/stand_b,body:sad,rinne,-300,-120,0.5,0,,,,
+anm,tint,sora,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_055_18_02_07.mp3
+name,<outline width=2 color=black>琳涅</outline>,
+msg,1,<outline width=2 color=black>「――……那是」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105500/adv/atlas/stand_b,body:sad,rinne,-300,-120,0.5,0,,,,
+playvoice,1,download/adv/voice/quest/main_055_18_02_08.mp3
+msg,1,<outline width=2 color=black>「即使那颗心有所残缺，只要你还活着，就一定能在未来找到填补它的事物」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105500/adv/atlas/stand_b,body:anger,rinne,-300,-120,0.5,0,,,,
+playvoice,1,download/adv/voice/quest/main_055_18_02_09.mp3
+msg,1,<outline width=2 color=black>「如果你愿意怀着一颗思念我的心，\n那么即使要伤害并夺走那颗心，我也会守护你」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105400/adv/atlas/stand_a,body:sad,sora,300,-120,0.5,0,,,,
+anm,tint,rinne,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_054_18_02_06.mp3
+name,<outline width=2 color=black>索拉</outline>,
+msg,1,<outline width=2 color=black>「……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105500/adv/atlas/stand_b,body:sad,rinne,-300,-120,0.5,0,,,,
+anm,tint,sora,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_055_18_02_10.mp3
+name,<outline width=2 color=black>琳涅</outline>,
+msg,1,<outline width=2 color=black>「对不起，索拉」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105500/adv/atlas/stand_b,body:anger,rinne,-300,-120,0.5,0,,,,
+playvoice,1,download/adv/voice/quest/main_055_18_02_11.mp3
+msg,1,<outline width=2 color=black>「帕露菲。再把我接入术式，代替索拉一次」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteoff,sora,0
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104600/adv/atlas/stand_a,body:unique,perufe,300,-170,0.5,0.5,,,,
+anm,tint,rinne,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_046_18_02_01.mp3
+name,<outline width=2 color=black>帕露菲</outline>,
+msg,1,<outline width=2 color=black>「不可能」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104600/adv/atlas/stand_a,body:anger,perufe,300,-170,0.5,0,,,,
+playvoice,1,download/adv/voice/quest/main_046_18_02_02.mp3
+msg,1,<outline width=2 color=black>「<ruby>渴望爱人的梦|米瑟莉亚</ruby>还没愚蠢到会允许第二次。\n红百合已经无法适配这个<ruby>母体炼成术式|Birth of Yith</ruby>了」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104600/adv/atlas/stand_a,body:sad,perufe,300,-170,0.5,0,,,,
+playvoice,1,download/adv/voice/quest/main_046_18_02_03.mp3
+msg,1,<outline width=2 color=black>「形势显然已经恶化了。\n而且那家伙手里应该也没有足以从容应对这场危机的底牌」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104600/adv/atlas/stand_a,body:sad,perufe,300,-170,0.5,0,,,,
+playvoice,1,download/adv/voice/quest/main_046_18_02_04.mp3
+msg,1,<outline width=2 color=black>「最重要的是――」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+flash,0,0,0,4,0.3,1.0
+playse,/download/sound/se/se_067.mp3
+endwait,,,,,,,,,,,
+spriteoff,perufe,0
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105400/adv/atlas/stand_a,body:sad,sora,300,-120,0.5,0.5,,,,
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_054_18_02_07.mp3
+name,<outline width=2 color=black>索拉</outline>,
+msg,1,<outline width=2 color=black>「咦……？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+flash,0,0,0,4,0.3,1.0
+endwait,,,,,,,,,,,
+shake,0.2,4,15,15
+playse,/download/sound/se/se_011.mp3
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105400/adv/atlas/stand_a,body:sad,sora,300,-120,0.5,0,,,,
+playvoice,1,download/adv/voice/quest/main_054_18_02_08.mp3
+msg,1,<outline width=2 color=black>「……！？　呜、啊……这、是、什么……好难受……呜、啊、啊……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105500/adv/atlas/stand_b,body:sad,rinne,-300,-120,0.5,0,,,,
+anm,tint,sora,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_055_18_02_12.mp3
+name,<outline width=2 color=black>琳涅</outline>,
+msg,1,<outline width=2 color=black>「索拉！」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteoff,all,0
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/100602/adv/atlas/stand_a,body:sad,frau,300,-120,0.5,0.5,,,,
+anm,tint,frau,150_150_150,0.0001,0
+spriteatlas,download/character/103505/adv/atlas/stand_a,body:sad,norn,-300,-120,0.5,0.5,,,,
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_014_18_02_02.mp3
+name,<outline width=2 color=black>诺恩</outline>,
+msg,1,<outline width=2 color=black>「这是……这股魔力，难道说……！？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/100602/adv/atlas/stand_a,body:sad,frau,300,-120,0.5,0,,,,
+anm,tint,norn,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_006_18_02_02.mp3
+name,<outline width=2 color=black>芙拉</outline>,
+msg,1,<outline width=2 color=black>「不会吧……怎么会……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/100602/adv/atlas/stand_a,body:sad,frau,300,-120,0.5,0,,,,
+playvoice,1,download/adv/voice/quest/main_006_18_02_03.mp3
+msg,1,<outline width=2 color=black>「容器……已经完成了吗？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+name,
+msg,0,
+spriteoff,all,0.5
+bg,color_0_0_0,1,255
+endwait,,,,,,,,,,,
+
+
+playvoice,1,download/adv/voice/quest/main_044_18_02_01.mp3
+name,<outline width=2 color=black>紅百合</outline>,
+msg,1,<outline width=2 color=black>「对失去的恐惧，正是那家伙最后所欠缺的东西」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+playvoice,1,download/adv/voice/quest/main_044_18_02_02.mp3
+msg,1,<outline width=2 color=black>「知晓了这种恐惧后，容器便成熟了」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+playvoice,1,download/adv/voice/quest/main_044_18_02_03.mp3
+msg,1,<outline width=2 color=black>「啧，一个个还是老样子，被无聊的感情耍得团团转，\n尽做些蠢事……这下已经阻止不了了」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+playvoice,1,download/adv/voice/quest/main_044_18_02_04.mp3
+msg,1,<outline width=2 color=black>「所谓人类之爱，此前一直都只是碰巧契合得很好，\n没想到事到如今反而成了绊脚石……这该说是讽刺吗」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+name,
+msg,0,
+stopbgm,0.4,,,,,,,,,,
+endwait,,,,,,,,,,,
+bg,download/bg/bg_10170101.jpg,1,255
+endwait,,,,,,,,,,,
+playbgm,/download/sound/bgm/bgm119.mp3,0,
+endwait,,,,,,,,,,,
+
+
+flash,0,0,0,4,0.3,1.0
+playse,/download/sound/se/se_067.mp3
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105500/adv/atlas/stand_b,body:anger,rinne,-300,-120,0.5,0.5,,,,
+anm,tint,rinne,150_150_150,0.0001,0
+spriteatlas,download/character/105400/adv/atlas/stand_a,body:sad,sora,300,-120,0.5,0.5,,,,
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_054_18_02_09.mp3
+name,<outline width=2 color=black>索拉</outline>,
+msg,1,<outline width=2 color=black>「呜、呃……啊、啊……！？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105500/adv/atlas/stand_b,body:anger,rinne,-300,-120,0.5,0,,,,
+anm,tint,sora,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_055_18_02_13.mp3
+name,<outline width=2 color=black>琳涅</outline>,
+msg,1,<outline width=2 color=black>「帕露菲！　红百合！　谁都好，快救救索拉！\n再这样下去，索拉的存在就会……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteoff,sora,0
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104600/adv/atlas/stand_a,body:anger,perufe,300,-170,0.5,0.5,,,,
+anm,tint,rinne,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_046_18_02_05.mp3
+name,<outline width=2 color=black>帕露菲</outline>,
+msg,1,<outline width=2 color=black>「事已至此，已经无法阻止了……诞生的容器已经完成，\n<ruby>渴望爱人的梦|米瑟莉亚</ruby>将以其为牺牲，降生于世」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105500/adv/atlas/stand_b,body:sad,rinne,-300,-120,0.5,0,,,,
+anm,tint,perufe,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_055_18_02_14.mp3
+name,<outline width=2 color=black>琳涅</outline>,
+msg,1,<outline width=2 color=black>「开什么玩笑！　那里不就有曾经同为<ruby>母体炼成术式|Birth of Yith</ruby>的容器，\n却依然活下来的存在吗！　索拉也一定能像她们一样……！」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteoff,rinne,0
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/103505/adv/atlas/stand_a,body:sad,norn,-300,-120,0.5,0.5,,,,
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_014_18_02_03.mp3
+name,<outline width=2 color=black>诺恩</outline>,
+msg,1,<outline width=2 color=black>「这和我们那时不一样。索拉是一个完全封闭的独立存在，\n根本没有多少能够介入干涉的余地」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104600/adv/atlas/stand_a,body:unique,perufe,300,-170,0.5,0,,,,
+anm,tint,norn,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_046_18_02_06.mp3
+name,<outline width=2 color=black>帕露菲</outline>,
+msg,1,<outline width=2 color=black>「能称得上与她同等的存在，恐怕只有和她一同诞生的你。\n如今连这条路径都被封锁，已经无可挽回了」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteoff,perufe,0
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/100602/adv/atlas/stand_a,body:sad,frau,300,-120,0.5,0.5,,,,
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_006_18_02_04.mp3
+name,<outline width=2 color=black>芙拉</outline>,
+msg,1,<outline width=2 color=black>「我、我原本就是诞生的容器……只要让我分担索拉一半的职责……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/103505/adv/atlas/stand_a,body:anger,norn,-300,-120,0.5,0,,,,
+anm,tint,frau,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_014_18_02_04.mp3
+name,<outline width=2 color=black>诺恩</outline>,
+msg,1,<outline width=2 color=black>「不行。现在根本没时间为介入做准备，而且就算让芙拉\n承担一半，也只会让被梦的诞生炸得粉身碎骨的人变成两个而已」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/100602/adv/atlas/stand_a,body:sad,frau,300,-120,0.5,0,,,,
+anm,tint,norn,150_150_150,0.0001,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_006_18_02_05.mp3
+name,<outline width=2 color=black>芙拉</outline>,
+msg,1,<outline width=2 color=black>「可是，再这样下去……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+name,
+msg,0,
+spriteoff,all,0.5
+endwait,,,,,,,,,,,
+flash,0,0,0,4,0.3,1.0
+playse,/download/sound/se/se_067.mp3
+endwait,,,,,,,,,,,
+
+
+shake,0.2,4,15,15
+playse,/download/sound/se/se_011.mp3
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105400/adv/atlas/stand_a,body:sad,sora,0,-120,0.5,0.5,,,,
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_054_18_02_10.mp3
+name,<outline width=2 color=black>索拉</outline>,
+msg,1,<outline width=2 color=black>「啊、啊……这、这是，我……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105400/adv/atlas/stand_a,body:sad,sora,0,-120,0.5,0,,,,
+playvoice,1,download/adv/voice/quest/main_054_18_02_11.mp3
+msg,1,<outline width=2 color=black>「米瑟莉亚、就要来了……<ruby>渴望爱人的梦|米瑟莉亚</ruby>，将通过我……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105400/adv/atlas/stand_a,body:sad,sora,0,-120,0.5,0,,,,
+playvoice,1,download/adv/voice/quest/main_054_18_02_12.mp3
+msg,1,<outline width=2 color=black>「这明明就是、我的职责……可是……为什么」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteoff,sora,0
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105500/adv/atlas/stand_b,body:sad,rinne,0,-120,0.5,0.5,,,,
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_055_18_02_15.mp3
+name,<outline width=2 color=black>琳涅</outline>,
+msg,1,<outline width=2 color=black>「索拉……！」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteoff,rinne,0
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105400/adv/atlas/stand_a,body:sad,sora,0,-120,0.5,0.5,,,,
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_054_18_02_13.mp3
+name,<outline width=2 color=black>索拉</outline>,
+msg,1,<outline width=2 color=black>「琳涅……我本来、应该一直期盼着这一刻……这明明就是、\n我诞生的意义，之后本该会有一个美好的梦、铺展开来」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105400/adv/atlas/stand_a,body:sad,sora,0,-120,0.5,0,,,,
+playvoice,1,download/adv/voice/quest/main_054_18_02_14.mp3
+msg,1,<outline width=2 color=black>「――……可是我、好害怕啊」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+name,
+msg,0,
+spriteoff,all,0.5
+stopbgm,0.5,,,,,,,,,,
+endwait,,,,,,,,,,,
+bg,color_0_0_0,1,255
+endwait,,,,,,,,,,,
+wait,1
+endwait,,,,,,,,,,,
+
+
+playbgm,/download/sound/bgm/bgm026.mp3,0,
+endwait,,,,,,,,,,,
+
+
+mask,black1,0,0,1280,250,0.5,,,,
+sprite,download/adv/image/black.jpg,black,0,0,0,0,,,,
+imgconf,black,black1,0,0,,,0,1,1,0.5
+mask,kukuru1,0,0,1280,250,0.5,,,,
+spriteatlas,download/character/105204/adv/atlas/stand_a,body:normal,kukuru2,0,0,0,0,,,,
+imgconf,kukuru2,kukuru1,0,-450,,,0,1.5,1.5,0.5
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_052_18_02_01.mp3
+name,<outline width=2 color=black>？？？</outline>,
+msg,1,<outline width=2 color=black>「――真的很让人吃惊呢。\n没想到事情竟然会发展成这样」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+playvoice,1,download/adv/voice/quest/main_052_18_02_02.mp3
+msg,1,<outline width=2 color=black>「米瑟莉亚既碍事，我也对她毫无兴趣，所以我本来还觉得，要是她能和\n那个已经无处可去的女孩一起彻底消失，那样也不错」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105204/adv/atlas/stand_a,body:smile,kukuru2,0,0,0,0,,,,
+imgconf,kukuru2,kukuru1,0,-450,,,0,1.5,1.5,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_052_18_02_03.mp3
+msg,1,<outline width=2 color=black>「不过，事情不尽如人意也很有趣呢」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105204/adv/atlas/stand_a,body:normal,kukuru2,0,0,0,0,,,,
+imgconf,kukuru2,kukuru1,0,-450,,,0,1.5,1.5,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_052_18_02_04.mp3
+msg,1,<outline width=2 color=black>「跨越超越者铺设的道路，不去追求一个中规中矩的故事，\n而是拼命伸手抓住内心渴求的结局……这才正是人类啊」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+playvoice,1,download/adv/voice/quest/main_052_18_02_05.mp3
+msg,1,<outline width=2 color=black>「她和柘榴的故事，看起来也比我预想的更加有趣。\n这样一来，我还真有点舍不得放手了呢」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105204/adv/atlas/stand_a,body:smile,kukuru2,0,0,0,0,,,,
+imgconf,kukuru2,kukuru1,0,-450,,,0,1.5,1.5,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_052_18_02_06.mp3
+msg,1,<outline width=2 color=black>「呵呵……所谓任君挑选，就是这么回事吧。\n多么美妙的特等席啊。没想到我竟然能在最近的地方欣赏这个故事」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105204/adv/atlas/stand_a,body:unique,kukuru2,0,0,0,0,,,,
+imgconf,kukuru2,kukuru1,0,-450,,,0,1.5,1.5,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_052_18_02_07.mp3
+msg,1,<outline width=2 color=black>「只有我能看到，真是对不起哦？　这种兴奋，你们隔着屏幕肯定感受不到吧」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105204/adv/atlas/stand_a,body:normal,kukuru2,0,0,0,0,,,,
+imgconf,kukuru2,kukuru1,0,-450,,,0,1.5,1.5,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_052_18_02_08.mp3
+msg,1,<outline width=2 color=black>「啊啊。每个人都爱着某个人，守护着某个人，伤害着某个人，彼此直面，却又彼此错过」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105204/adv/atlas/stand_a,body:unique,kukuru2,0,0,0,0,,,,
+imgconf,kukuru2,kukuru1,0,-450,,,0,1.5,1.5,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_052_18_02_09.mp3
+msg,1,<outline width=2 color=black>「丑恶的梦与不解风情的调停者……舞台装置明明如此乏味，\n可登台演员的魅力，竟如此令我着迷」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+playvoice,1,download/adv/voice/quest/main_052_18_02_10.mp3
+msg,1,<outline width=2 color=black>「既然如此……不如相信演员，干脆把舞台毁掉吧？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+playvoice,1,download/adv/voice/quest/main_052_18_02_11.mp3
+msg,1,<outline width=2 color=black>「与其待在一个不尽如人意的舞台上，有时倒不如干脆拆掉一切，\n摆脱各种束缚，不是吗？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+playvoice,1,download/adv/voice/quest/main_052_18_02_12.mp3
+msg,1,<outline width=2 color=black>「要求身在舞台上的你们亲手将其摧毁，未免也太强人所难了。\n就由身在舞台之外――坐在观众席上的我，替你们踹断支撑舞台根基的立柱吧」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105204/adv/atlas/stand_a,body:surprise,kukuru2,0,0,0,0,,,,
+imgconf,kukuru2,kukuru1,0,-450,,,0,1.5,1.5,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_052_18_02_13.mp3
+msg,1,<outline width=2 color=black>「啊――……不过，要是太随心所欲，会不会挨骂呢。\n说什么连一点代价都不用付，未免也太便宜你们了」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+playvoice,1,download/adv/voice/quest/main_052_18_02_14.mp3
+msg,1,<outline width=2 color=black>「嗯――」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105204/adv/atlas/stand_a,body:normal,kukuru2,0,0,0,0,,,,
+imgconf,kukuru2,kukuru1,0,-450,,,0,1.5,1.5,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_052_18_02_15.mp3
+msg,1,<outline width=2 color=black>「――算了，我可不像某个家伙一样，是个非要演员付出代价的\n小气女人」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105204/adv/atlas/stand_a,body:unique,kukuru2,0,0,0,0,,,,
+imgconf,kukuru2,kukuru1,0,-450,,,0,1.5,1.5,0
+endwait,,,,,,,,,,,
+playvoice,1,download/adv/voice/quest/main_052_18_02_16.mp3
+msg,1,<outline width=2 color=black>「按常理来说，如果必须付出什么，\n那也该由享受着故事的<ruby>观众|我</ruby>来支付吧？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+playvoice,1,download/adv/voice/quest/main_052_18_02_17.mp3
+msg,1,<outline width=2 color=black>「反正我只是个永远看着故事打发时间的闲人。\n事到如今，也没什么舍不得拿出来的东西了」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+
+fadeinblack,0.5,,,,,,,,,,
+endwait,,,,,,,,,,,
+name,,,,,,,,,,,
+msg,0,,,,,,,,,,,
+spriteoff,all,0.5,,,,,,,,,
+endwait,,,,,,,,,,,
+bgoff,1.0,,,,,,,,,,
+endwait,,,,,,,,,,,

@@ -1,0 +1,180 @@
+name,
+stopbgm,,,,,,,,,,,
+fadeinblack,0,,,,,,,,,,
+bg,download/bg/bg_10190200.jpg,0,,,,,,,,
+endwait,,,,,,,,,,,
+fadeoutblack,1.5,,,,,,,,,,
+endwait,,,,,,,,,,,
+playbgm,/download/sound/bgm/bgm005.mp3,0,
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105210/adv/atlas/stand_a,body:smile,kukuru,0,-230,1,0.5,,,,
+endwait,,,,,,,,,,,
+playvoice,1,download/character/105210/adv/sound/fav105210_02_01.mp3
+name,<outline width=2 color=black>ククル・<ruby>夜刀|やと</ruby>・トレセーナ</outline>,
+msg,1,<outline width=2 color=black>「噗～呼♪　噗～呼♪」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105210/adv/atlas/stand_a,body:surprise,kukuru,0,-230,1,0,,,,
+playvoice,1,download/character/105210/adv/sound/fav105210_02_02.mp3
+msg,1,<outline width=2 color=black>「呃，哇！　糟糕，已经跳到下一段了……！\n抱歉，再怎么说噗呼噗呼也已经结束啦」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+stopbgm,0.4,,,,,,,,,,
+endwait,,,,,,,,,,,
+wait,0.2
+endwait,,,,,,,,,,,
+
+
+spriteoff,all,0.2
+endwait,,,,,,,,,,,
+
+
+playbgm,/download/sound/bgm/bgm141.mp3,0,
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105210/adv/atlas/stand_a,body:normal,kukuru,0,-210,0.7,0.5,,,,
+endwait,,,,,,,,,,,
+playvoice,1,download/character/105210/adv/sound/fav105210_02_03.mp3
+msg,1,<outline width=2 color=black>「剩下的就等以后再说……――嗯？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105210/adv/atlas/stand_a,body:unique,kukuru,0,-210,0.7,0,,,,
+playvoice,1,download/character/105210/adv/sound/fav105210_02_04.mp3
+msg,1,<outline width=2 color=black>「你这反应……好像觉得这样有点不够过瘾。你该不会是先去\n看完卧室剧情才来这里的吧？　永远把色色放在第一位，还真是一点没变呢」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+select,选项1　「你在说什么……？」,选项2　「…………」
+if,select_===_1,,,,,,,,,
+spriteatlas,download/character/105210/adv/atlas/stand_a,body:surprise,kukuru,0,-210,0.7,0,,,,
+playvoice,1,download/character/105210/adv/sound/fav105210_02_05.mp3
+msg,1,<outline width=2 color=black>「咦？　难道是我误会了？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105210/adv/atlas/stand_a,body:normal,kukuru,0,-210,0.7,0,,,,
+playvoice,1,download/character/105210/adv/sound/fav105210_02_06.mp3
+msg,1,<outline width=2 color=black>「算了，不管你是在装傻，还是真的不懂，我都不追问了。\n我还没不解风情到会去戳男孩子身上那个小男孩的部分」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105210/adv/atlas/stand_a,body:smile,kukuru,0,-210,0.7,0,,,,
+playvoice,1,download/character/105210/adv/sound/fav105210_02_07.mp3
+msg,1,<outline width=2 color=black>「啊，我说的戳只是比喻。\n真要动手戳也是会戳的。还会噗呼噗呼、舔来舔去」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105210/adv/atlas/stand_a,body:sad,kukuru,0,-210,0.7,0,,,,
+playvoice,1,download/character/105210/adv/sound/fav105210_02_08.mp3
+msg,1,<outline width=2 color=black>「……还是别再说这个了。感觉我要变成满嘴荤段子的角色了」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+elseif,select_===_2,,,,,,,,,
+spriteatlas,download/character/105210/adv/atlas/stand_a,body:normal,kukuru,0,-210,0.7,0,,,,
+playvoice,1,download/character/105210/adv/sound/fav105210_02_09.mp3
+msg,1,<outline width=2 color=black>「你到底只是没听懂，还是确实想到了什么呢。\n居然用沉默让人怎么理解都行，是不是有点狡猾呀？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105210/adv/atlas/stand_a,body:smile,kukuru,0,-210,0.7,0,,,,
+playvoice,1,download/character/105210/adv/sound/fav105210_02_10.mp3
+msg,1,<outline width=2 color=black>「不过也没办法，我就不追问你了」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105210/adv/atlas/stand_a,body:normal,kukuru,0,-210,0.7,0,,,,
+playvoice,1,download/character/105210/adv/sound/fav105210_02_11.mp3
+msg,1,<outline width=2 color=black>「但我先说好……不管以什么形式，\n只要你愿意沉迷于我，我都会很开心哦？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105210/adv/atlas/stand_a,body:normal,kukuru,0,-210,0.7,0,,,,
+playvoice,1,download/character/105210/adv/sound/fav105210_02_12.mp3
+msg,1,<outline width=2 color=black>「哪怕只是做个方便的女人也没关系。\n不如说，我会努力成为对你而言最方便的女人」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+endif,,,,,,,,,,
+spriteatlas,download/character/105210/adv/atlas/stand_a,body:normal,kukuru,0,-210,0.7,0,,,,
+playvoice,1,download/character/105210/adv/sound/fav105210_02_13.mp3
+name,<outline width=2 color=black>ククル・<ruby>夜刀|やと</ruby>・トレセーナ</outline>,
+msg,1,<outline width=2 color=black>「所以，你是不是还想再多听一点关于我的事？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105210/adv/atlas/stand_a,body:normal,kukuru,0,-210,0.7,0,,,,
+playvoice,1,download/character/105210/adv/sound/fav105210_02_14.mp3
+msg,1,<outline width=2 color=black>「话虽如此，其实能解释的事情也不多。毕竟有各种各样的原因\n……而且其中大部分对你来说都不是什么重要信息」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105210/adv/atlas/stand_a,body:normal,kukuru,0,-210,0.7,0,,,,
+playvoice,1,download/character/105210/adv/sound/fav105210_02_15.mp3
+msg,1,<outline width=2 color=black>「所谓夜刀，就是与塞拉伊诺相通的存在，也是人狩一座之首……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105210/adv/atlas/stand_a,body:surprise,kukuru,0,-210,0.7,0,,,,
+playvoice,1,download/character/105210/adv/sound/fav105210_02_16.mp3
+msg,1,<outline width=2 color=black>「啊，人狩一座在设定上，给人的感觉是个很危险的营利性杀人集团，\n但说白了，我只是挂了个名头而已！」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105210/adv/atlas/stand_a,body:normal,kukuru,0,-210,0.7,0,,,,
+playvoice,1,download/character/105210/adv/sound/fav105210_02_17.mp3
+msg,1,<outline width=2 color=black>「我不敢说自己清正廉洁，但将某个人的故事拦腰斩断，\n这种事我还是会尽可能避免」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105210/adv/atlas/stand_a,body:normal,kukuru,0,-210,0.7,0,,,,
+playvoice,1,download/character/105210/adv/sound/fav105210_02_18.mp3
+msg,1,<outline width=2 color=black>「你看。扮演危险人物的演员，\n不代表本人就真是什么危险分子吧？　差不多就是这种感觉」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105210/adv/atlas/stand_a,body:surprise,kukuru,0,-210,0.7,0,,,,
+playvoice,1,download/character/105210/adv/sound/fav105210_02_19.mp3
+msg,1,<outline width=2 color=black>「嗯？　你问塞拉伊诺原书的事？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105210/adv/atlas/stand_a,body:unique,kukuru,0,-210,0.7,0,,,,
+playvoice,1,download/character/105210/adv/sound/fav105210_02_20.mp3
+msg,1,<outline width=2 color=black>「那个果然还是不方便说啊……要我亲口详细解释，\n实在有点……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105210/adv/atlas/stand_a,body:unique,kukuru,0,-210,0.7,0,,,,
+playvoice,1,download/character/105210/adv/sound/fav105210_02_21.mp3
+msg,1,<outline width=2 color=black>「不过，这个世界的夜刀，还有某个世界的夜刀――与塞拉伊诺\n相通的我们究竟是怎样的存在。只要想想这些，应该就能猜到了吧？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105210/adv/atlas/stand_a,body:smile,kukuru,0,-210,0.7,0,,,,
+playvoice,1,download/character/105210/adv/sound/fav105210_02_22.mp3
+msg,1,<outline width=2 color=black>「就连告诉你这么多，都已经相当接近灰色地带了哦？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/105210/adv/atlas/stand_a,body:unique,kukuru,0,-210,0.7,0,,,,
+playvoice,1,download/character/105210/adv/sound/fav105210_02_23.mp3
+msg,1,<outline width=2 color=black>「如果你还想知道得更详细，那就……嗯，希望在未来的某一天、\n某个机会下，能有人告诉你吧」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+
+fadeinblack,0.5,,,,,,,,,,
+endwait,,,,,,,,,,,
+name,,,,,,,,,,,
+msg,0,,,,,,,,,,,
+spriteoff,all,0.5,,,,,,,,,
+endwait,,,,,,,,,,,
+bgoff,1.0,,,,,,,,,,
+endwait,,,,,,,,,,,
