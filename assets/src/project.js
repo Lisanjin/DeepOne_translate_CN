@@ -1,5 +1,5 @@
-// patch_data: 2026-12-15 16-03-18
-// md5:fee052350204f74e0d9305cfaecf2b2b
+// patch_data: 2026-12-25 23-00-13
+// md5:7cb8db843a11ec87e2fdf977d674803d
 // [Lisanjin/DeepOne_translate_CN](https://github.com/Lisanjin/DeepOne_translate_CN)
 window.__require = function t(e, i, a) {
 function n(r, s) {
@@ -1540,6 +1540,7 @@ if (!a.isDead) {
 var g = 0;
 g = e.getEffectType() === o.PowerType.PER_BY_DEF ? a.getMaxHp() * e.getEffectValue() / 100 : e.getEffectValue();
 g *= 1 + a.get_RecoveryPowerOnHeal();
+g = parseInt(g);
 var f = e.getEffectLimit();
 if (void 0 !== f && f > 0) {
 f += a.get_RecoveryLimitOnHeal();
@@ -1592,6 +1593,7 @@ var p = 0, _ = a.curActionData;
 if (_) for (var m in _.damageArr) _.damageArr.hasOwnProperty(m) && (p += _.damageArr[m]);
 var g = parseInt(p * e.getEffectValue() / 100);
 g *= 1 + o.get_RecoveryPowerOnHeal();
+g = parseInt(g);
 g = n.clamp(g, 1, o.getMaxHp());
 o.isEnemy || (a.drainValue += g);
 o.beHealed(l, g);
@@ -130674,7 +130676,7 @@ n.prototype = Object.create(a.prototype);
 n.prototype.constructor = n;
 n.prototype.OnEndTurn = function(t, e, i, a) {
 var n = Number(this.getDefaultEffectValue(t.getMaxHp())), o = t.get_RecoveryPowerOnHeal();
-e.regeneration += n * (1 + o);
+e.regeneration += parseInt(n * (1 + o));
 e.invoked = !0;
 };
 e.exports = n;
