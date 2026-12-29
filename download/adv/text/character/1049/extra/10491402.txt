@@ -1,0 +1,159 @@
+name,
+stopbgm,,,,,,,,,,,
+fadeinblack,0,,,,,,,,,,
+bg,download/bg/bg_11130300.jpg,0,,,,,,,,
+endwait,,,,,,,,,,,
+fadeoutblack,1.5,,,,,,,,,,
+endwait,,,,,,,,,,,
+playbgm,/download/sound/bgm/bgm202.mp3,0,
+endwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104914/adv/atlas/stand_a,body:normal,maria,0,-120,0.5,0.5,,,,
+endwait,,,,,,,,,,,
+playvoice,1,download/character/104914/adv/sound/fav104914_02_01.mp3
+name,<outline width=2 color=black>玛利亚・塔拉丝库</outline>,
+msg,1,<outline width=2 color=black>「日本人在迎接新的一年时，\n会去神社参拜，向神明许愿什么的吧？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104914/adv/atlas/stand_a,body:normal,maria,0,-120,0.5,0,,,,
+playvoice,1,download/character/104914/adv/sound/fav104914_02_02.mp3
+msg,1,<outline width=2 color=black>「我不相信求神拜佛那一套，\n倒不如说，我不喜欢依赖这种东西的人」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104914/adv/atlas/stand_a,body:normal,maria,0,-120,0.5,0,,,,
+playvoice,1,download/character/104914/adv/sound/fav104914_02_03.mp3
+msg,1,<outline width=2 color=black>「不过，如果你想去向神明许愿，\n我也不至于非要阻止你」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+select,选项1　「要不要一起去？」,选项2　「还是算了吧」
+if,select_===_1,,,,,,,,,
+spriteatlas,download/character/104914/adv/atlas/stand_a,body:anger,maria,0,-120,0.5,0,,,,
+playvoice,1,download/character/104914/adv/sound/fav104914_02_04.mp3
+msg,1,<outline width=2 color=black>「……你有在听我说话吗？　我不喜欢那一套」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104914/adv/atlas/stand_a,body:normal,maria,0,-120,0.5,0,,,,
+playvoice,1,download/character/104914/adv/sound/fav104914_02_05.mp3
+msg,1,<outline width=2 color=black>「世上根本没有只要许愿就会伸出援手的便利神明。\n如果真有那种神，这个世界上的悲伤早就少得多了吧」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104914/adv/atlas/stand_a,body:normal,maria,0,-120,0.5,0,,,,
+playvoice,1,download/character/104914/adv/sound/fav104914_02_06.mp3
+msg,1,<outline width=2 color=black>「我从未感受过神明的存在。所以我不相信。\n一直以来帮助我、支撑着我的，都是姐姐还有……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+elseif,select_===_2,,,,,,,,,
+spriteatlas,download/character/104914/adv/atlas/stand_a,body:normal,maria,0,-120,0.5,0,,,,
+playvoice,1,download/character/104914/adv/sound/fav104914_02_07.mp3
+msg,1,<outline width=2 color=black>「……难道说，你很在意我刚才说的话？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104914/adv/atlas/stand_a,body:normal,maria,0,-120,0.5,0,,,,
+playvoice,1,download/character/104914/adv/sound/fav104914_02_08.mp3
+msg,1,<outline width=2 color=black>「我的确不喜欢一味求神拜佛的人。\n但那只是因为我讨厌只会做着一厢情愿的美梦、却不肯努力的人」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104914/adv/atlas/stand_a,body:normal,maria,0,-120,0.5,0,,,,
+playvoice,1,download/character/104914/adv/sound/fav104914_02_09.mp3
+msg,1,<outline width=2 color=black>「就算向神明许了愿，\n你也不是那种会因此停止努力的人吧」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104914/adv/atlas/stand_a,body:normal,maria,0,-120,0.5,0,,,,
+playvoice,1,download/character/104914/adv/sound/fav104914_02_10.mp3
+msg,1,<outline width=2 color=black>「你不会因为自己能做的事情有限就选择放弃。\n你始终相信，无论多么乱来，只要努力就能跨越难关，并为此前行不止」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104914/adv/atlas/stand_a,body:normal,maria,0,-120,0.5,0,,,,
+playvoice,1,download/character/104914/adv/sound/fav104914_02_11.mp3
+msg,1,<outline width=2 color=black>「我不认为你是那种只会依赖某样东西的人。\n既然如此，许个聊以自慰的愿望也没什么不好吧」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+endif,,,,,,,,,,
+spriteatlas,download/character/104914/adv/atlas/stand_a,body:anger,maria,0,-120,0.5,0,,,,
+playvoice,1,download/character/104914/adv/sound/fav104914_02_12.mp3
+name,<outline width=2 color=black>玛利亚・塔拉丝库</outline>,
+msg,1,<outline width=2 color=black>「……你在那儿傻笑什么呢，这个阴沟里的垃圾混蛋。\n反正肯定又在想什么无聊的事吧」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104914/adv/atlas/stand_a,body:normal,maria,0,-120,0.5,0,,,,
+playvoice,1,download/character/104914/adv/sound/fav104914_02_13.mp3
+msg,1,<outline width=2 color=black>「总之，不用管我，你想怎么做就怎么做吧。\n我会待在这附近……嗯？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104914/adv/atlas/stand_a,body:surprise,maria,0,-120,0.5,0,,,,
+playvoice,1,download/character/104914/adv/sound/fav104914_02_14.mp3
+msg,1,<outline width=2 color=black>「那边那个是什么……木牌？\n挂着那么多，应该不只是装饰吧」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104914/adv/atlas/stand_a,body:surprise,maria,0,-120,0.5,0,,,,
+playvoice,1,download/character/104914/adv/sound/fav104914_02_15.mp3
+msg,1,<outline width=2 color=black>「――绘马？　那个也是用来写愿望的吗？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104914/adv/atlas/stand_a,body:sad,maria,0,-120,0.5,0,,,,
+playvoice,1,download/character/104914/adv/sound/fav104914_02_16.mp3
+msg,1,<outline width=2 color=black>「你为什么对神社这么了解……话说，明明已经向神明许过愿了，\n却还要在那边再许一次……神社是不是让人许太多愿了？」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104914/adv/atlas/stand_a,body:normal,maria,0,-120,0.5,0,,,,
+playvoice,1,download/character/104914/adv/sound/fav104914_02_17.mp3
+msg,1,<outline width=2 color=black>「哦，写下自己的抱负也可以啊……那样的话，倒还行」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104914/adv/atlas/stand_a,body:normal,maria,0,-120,0.5,0,,,,
+playvoice,1,download/character/104914/adv/sound/fav104914_02_18.mp3
+msg,1,<outline width=2 color=black>「抱负吗……如果是我，会写些什么呢」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104914/adv/atlas/stand_a,body:sad,maria,0,-120,0.5,0,,,,
+playvoice,1,download/character/104914/adv/sound/fav104914_02_19.mp3
+msg,1,<outline width=2 color=black>「老实说，我一时还真想不到」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104914/adv/atlas/stand_a,body:sad,maria,0,-120,0.5,0,,,,
+playvoice,1,download/character/104914/adv/sound/fav104914_02_20.mp3
+msg,1,<outline width=2 color=black>「虽然我已经渐渐习惯了这边的世界，但即便如此，要靠自己找到\n新的目标，果然还是需要一点时间……」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104914/adv/atlas/stand_a,body:normal,maria,0,-120,0.5,0,,,,
+playvoice,1,download/character/104914/adv/sound/fav104914_02_21.mp3
+msg,1,<outline width=2 color=black>「可是，如果一直这样漫无目标下去，也会让姐姐\n担心吧，我得再认真考虑一下才行」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+spriteatlas,download/character/104914/adv/atlas/stand_a,body:normal,maria,0,-120,0.5,0,,,,
+playvoice,1,download/character/104914/adv/sound/fav104914_02_22.mp3
+msg,1,<outline width=2 color=black>「首先，就是找到自己的抱负――找到自己在这个世界要走的路。\n或许，这就是我现在的抱负吧」</outline>,,,,,,,,,
+clickwait,,,,,,,,,,,
+
+
+
+fadeinblack,0.5,,,,,,,,,,
+endwait,,,,,,,,,,,
+name,,,,,,,,,,,
+msg,0,,,,,,,,,,,
+spriteoff,all,0.5,,,,,,,,,
+endwait,,,,,,,,,,,
+bgoff,1.0,,,,,,,,,,
+endwait,,,,,,,,,,,
